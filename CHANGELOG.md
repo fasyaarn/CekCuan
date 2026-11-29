@@ -1,0 +1,33 @@
+# Changelog
+
+Semua perubahan penting di Harga Aman dicatat di sini.
+
+Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/).
+
+## Cara mengisi
+
+- Tiap PR yang mengubah perilaku aplikasi **wajib menambah satu baris** di bagian `[Belum Dirilis]`.
+- Tulis dari sudut pandang pengguna atau partner, bukan daftar file. Cantumkan kode fitur (F1–F10) dan nama PJ.
+- Pakai kelompok ini: **Ditambahkan** (fitur baru), **Diubah** (perilaku yang berubah), **Diperbaiki** (bug), **Dihapus**.
+- Saat submit (18 Des) dan saat final (27 Jan), isi `[Belum Dirilis]` dipindah ke versi baru dengan tanggalnya.
+
+## [Belum Dirilis]
+
+### Ditambahkan
+- Changelog ini. (Zikri)
+
+## [0.1.0] - 2026-11-29
+
+Fondasi proyek. (Fasya)
+
+### Ditambahkan
+- Project Next.js (App Router) + TypeScript + Tailwind CSS + ESLint.
+- Kontrak data bersama di `lib/types.ts`: `Bahan`, `Menu`, `BiayaTetap`, `Kanal`, `Usaha`, `CatatanJualan`, `StatusHarga`. Semua uang dalam rupiah bulat, persen ditulis apa adanya (20 = 20%).
+- Mesin hitung `lib/pricing`:
+  - HPP per porsi dari resep bahan dan biaya tersembunyi (gas, listrik, tenaga, alat, lainnya).
+  - Harga minimal per kanal, dihitung mundur dari komisi, pajak, biaya tetap per transaksi, dan kemasan.
+  - Harga saran yang dibulatkan ke atas ke kelipatan Rp500.
+  - Cek kesehatan harga: hijau (untung ≥ target), kuning (untung > 0), merah (impas atau rugi).
+  - Simulasi promo dengan diskon yang ditanggung penjual.
+  - Validasi input: angka negatif, NaN, rupiah berdesimal, komisi + pajak ≥ 100%, dan porsi 0.
+- 26 test Vitest untuk semua angka contoh di dokumen rencana dan kasus ujungnya (`npm test`).
