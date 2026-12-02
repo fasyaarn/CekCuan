@@ -17,6 +17,14 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/).
 - Changelog ini. (Zikri)
 - Design system dan komponen dasar: warna nila dengan warna status hijau/kuning/merah, huruf Plus Jakarta Sans, tombol, kartu, input angka rupiah/persen yang ramah HP, badge status harga, tampilan angka rupiah, dan kerangka halaman mobile. Katalognya bisa dilihat di `/design-system`. (Zikri)
 - F1 Landing page: masalah "Rp17.000 di ojol, untung Rp100" langsung dalam angka, rincian potongan per porsi, tiga langkah cara kerja dengan harga minimal per kanal, penjelasan penyimpanan data, dan tombol "Coba demo". Logo dan ikon tab buatan sendiri menggantikan aset bawaan Next.js. (Zikri)
+- Aturan alur Git di `AGENTS.md`: satu branch per fitur, review PR oleh partner, wajib isi changelog. (Fasya)
+- Database Supabase (Fasya):
+  - Tabel sesuai `lib/types.ts`: `usaha`, `bahan`, `menu`, `item_resep`, `biaya_tetap`, `kanal`, `harga_terpasang`, `catatan_jualan`, `item_jualan`. Satu akun = satu usaha.
+  - Pengaman di database: uang selalu rupiah bulat, angka negatif ditolak, komisi + pajak harus di bawah 100%.
+  - Row Level Security di semua tabel: user hanya bisa membaca dan mengubah data usahanya sendiri.
+  - Data API hanya dibuka untuk user yang sudah login; pengunjung tanpa login ditolak. Etalase publik (F7) belum dibuka.
+  - Fungsi bawaan Supabase `rls_auto_enable()` ditutup dari Data API; Security Advisor bersih.
+- Next.js terhubung ke Supabase: client untuk browser dan server, `proxy.ts` untuk menjaga sesi login di area `/app`, dan tipe TypeScript yang di-generate dari database. (Fasya)
 
 ### Diubah
 - Nama aplikasi berganti dari Harga Aman menjadi CekCuan, di aplikasi, dokumen, dan nama package. (Zikri)
