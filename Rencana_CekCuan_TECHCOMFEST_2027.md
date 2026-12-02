@@ -1,4 +1,4 @@
-# Rencana Proyek: Harga Aman — Asisten Harga Jual untuk UMKM
+# Rencana Proyek: CekCuan — Asisten Harga Jual untuk UMKM
 
 Web Application Competition TECHCOMFEST 2027
 Sub-Tema 2: Economy & Digital Empowerment (UMKM/Ekonomi Kreatif) · SDG 8: Decent Work and Economic Growth
@@ -58,15 +58,15 @@ Banyak UMKM kuliner rumahan rugi tanpa sadar saat masuk ojol dan marketplace:
 
 ## 3. Posisi Produk
 
-> **"Aplikasi kasir dan akuntansi mencatat apa yang sudah terjadi. Harga Aman membantu UMKM rumahan memutuskan harga sebelum jualan di tiap kanal, supaya tidak rugi tanpa sadar."**
+> **"Aplikasi kasir dan akuntansi mencatat apa yang sudah terjadi. CekCuan membantu UMKM rumahan memutuskan harga sebelum jualan di tiap kanal, supaya tidak rugi tanpa sadar."**
 
 - **Pengguna:** UMKM kuliner rumahan (geprek, seblak, kopi) yang baru atau akan masuk ojol, belum pakai POS, dan mencatat di buku atau tidak mencatat sama sekali.
 - **Pertanyaan yang dijawab:** "Sebelum saya pasang harga di GoFood, harga berapa supaya tetap untung?"
-- **Bukan POS.** POS adalah sistem kasir: mencatat per transaksi saat terjadi, menerima pembayaran, dan mengeluarkan struk. Harga Aman tidak melakukan ketiganya. Fitur catat jualan hanya rekap harian, dan bot Telegram hanya jalur input. **Jangan pakai kata "POS"** di landing page, video, dan presentasi.
+- **Bukan POS.** POS adalah sistem kasir: mencatat per transaksi saat terjadi, menerima pembayaran, dan mengeluarkan struk. CekCuan tidak melakukan ketiganya. Fitur catat jualan hanya rekap harian, dan bot Telegram hanya jalur input. **Jangan pakai kata "POS"** di landing page, video, dan presentasi.
 
 ### Perbandingan dengan solusi yang ada
 
-| Aspek | Majoo (POS) | Kledo (akuntansi) | Harga Aman |
+| Aspek | Majoo (POS) | Kledo (akuntansi) | CekCuan |
 | --- | --- | --- | --- |
 | Pengguna | Usaha dengan kasir/outlet | Usaha yang butuh pembukuan & stok | Usaha rumahan, pra-POS |
 | Harga | Rp249rb–999rb/outlet/bulan | Ada paket gratis; Pro Rp159.900/bulan | Gratis, demo tanpa daftar |
@@ -92,7 +92,7 @@ Pembanding lain: kalkulator margin seller gratis yang sudah menghitung harga jua
 
 Etalase WA melengkapinya sebagai kanal tanpa komisi.
 
-> Di video: **jangan sebut atau sindir merek pesaing** (larangan unsur promosi). Tampilkan rumus "modal + markup" sebagai cara yang umum dipakai, lalu bandingkan dengan hasil Harga Aman. Nama vendor disimpan untuk proposal dan sesi tanya jawab final.
+> Di video: **jangan sebut atau sindir merek pesaing** (larangan unsur promosi). Tampilkan rumus "modal + markup" sebagai cara yang umum dipakai, lalu bandingkan dengan hasil CekCuan. Nama vendor disimpan untuk proposal dan sesi tanya jawab final.
 
 ---
 
@@ -169,7 +169,7 @@ Kasir per transaksi, pembayaran, struk, stok detail, multi-outlet, laba rugi, pa
 
 ### Struktur repo
 ```
-harga-aman/
+cekcuan/
 ├── app/
 │   ├── (landing)/            # landing + tombol "Coba Demo"
 │   ├── app/                  # menu, biaya, harga per kanal, catat jualan
@@ -326,7 +326,7 @@ Ketergantungan: F6 dan F9 butuh F4 + F5 (sama-sama di Fasya, jadi tidak saling m
 ## Sumber
 
 - Rulebook Web Application TECHCOMFEST 2027
-- Ringkasan Ide Web App Harga Aman UMKM (29 Nov 2026)
+- Ringkasan Ide Web App CekCuan UMKM (29 Nov 2026)
 - Majoo — halaman harga & fitur: https://majoo.id/harga/detail
 - Majoo — panduan Harga Ojek Online: https://majoo.id/panduan-pengguna/detail/35
 - Majoo — artikel harga menu food delivery: https://majoo.id/blog/detail/bagaimana-menetapkan-harga-menu-pada-food-order-delivery

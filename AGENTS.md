@@ -8,11 +8,47 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
-# Aturan Proyek Harga Aman
+# Aturan Proyek CekCuan
 
 Dipakai oleh Fasya dan Zikri (dan AI masing-masing). Kalau aturan di sini mau diubah, sepakati berdua dulu.
 
-> Aturan stack, desain, dan gaya kode akan ditambahkan Zikri di bagian terpisah.
+## Desain & komponen UI
+
+Katalog hidup ada di `/design-system` (jalankan `npm run dev`). Cek di sana sebelum membuat komponen baru.
+
+### Token (di `app/globals.css`)
+- Pakai kelas token, **jangan tulis hex langsung** di komponen:
+  - Dasar: `kertas` (latar halaman), `permukaan` (kartu/input), `tinta`, `tinta-redup`, `garis`, `garis-tegas`
+  - Utama: `nila`, `nila-tua`, `nila-muda`
+  - Status: `hijau`/`hijau-muda`, `kuning`/`kuning-terang`/`kuning-muda`, `merah`/`merah-muda`
+  - Radius: `rounded-kontrol` (tombol, input), `rounded-kartu` (kartu), `rounded-full` (badge)
+- Hijau/kuning/merah **hanya untuk status harga** (dan merah untuk galat). Aksi dan sorotan pakai nila.
+- Huruf: Plus Jakarta Sans saja. Teks isi minimal 16px (`text-base`), angka pakai `tabular-nums`.
+- Hanya tema terang. Tidak ada dark mode.
+
+### Komponen (`@/components/ui`)
+| Komponen | Pakai untuk |
+| --- | --- |
+| `KerangkaHalaman` | Kerangka tiap layar: judul, tombol kembali, konten maks `max-w-md`, aksi utama menempel di bawah |
+| `Kartu` | Wadah konten. Garis tepi, tanpa bayangan |
+| `Tombol`, `kelasTombol()` | Tombol, dan `<Link>` yang tampil seperti tombol. Satu tombol `utama` per layar |
+| `InputAngka` | **Semua** input uang/angka. Mengembalikan `number` atau `null`, tidak pernah string. `jenis`: `rupiah`, `bulat`, `persen` |
+| `InputTeks` | Input teks biasa |
+| `Rupiah` | **Semua** angka uang di layar. Jangan menulis "Rp" + angka sendiri |
+| `BadgeStatus` | Status harga. Selalu warna + ikon + kata (Aman / Tipis / Rugi) |
+| `Ikon*` | Ikon buatan sendiri. Ikon baru ditambah di `components/ui/ikon.tsx`, jangan pakai pustaka ikon |
+
+Format angka untuk tampilan ada di `lib/format.ts` (`formatRupiah`, `formatAngka`). Hitungan tetap lewat `lib/pricing`.
+
+### Aturan tampilan
+- Mobile-first: desain untuk layar 360–400px dulu, target sentuh minimal 44px.
+- Komponen dibuat sendiri; jangan pasang UI kit atau template (aturan lomba).
+- Bahasa: Indonesia sehari-hari, sapaan "kamu", huruf kapital hanya di awal kalimat. Tombol pakai kata kerja yang jelas ("Simpan harga", bukan "Submit").
+- Pesan galat menjelaskan cara memperbaiki: "Isi komisi. Tulis 0 kalau tidak ada.", bukan "Input tidak valid".
+- Jangan pakai kata "POS" atau "template" di teks aplikasi.
+- Animasi seperlunya, hanya sebagai respons aksi pengguna. `prefers-reduced-motion` sudah dihormati di `globals.css`.
+
+> Aturan stack dan gaya kode akan ditambahkan Zikri di bagian terpisah.
 
 ## Alur Git
 

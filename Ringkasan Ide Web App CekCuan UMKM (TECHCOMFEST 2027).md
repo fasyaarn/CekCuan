@@ -1,4 +1,4 @@
-# Ringkasan Ide: Web App Harga Aman UMKM (TECHCOMFEST 2027)
+# Ringkasan Ide: Web App CekCuan UMKM (TECHCOMFEST 2027)
 
 Nov 29, 2026 · @fasya
 
