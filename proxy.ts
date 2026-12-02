@@ -1,8 +1,8 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
-// Jalan sebelum setiap request ke /app: menyegarkan sesi login yang
-// hampir kedaluwarsa dan menyimpan cookie barunya.
+// Jalan sebelum setiap request ke /app dan /masuk: menyegarkan sesi login
+// yang hampir kedaluwarsa dan menyimpan cookie barunya.
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
 
@@ -31,8 +31,8 @@ export async function proxy(request: NextRequest) {
   return response;
 }
 
-// Hanya area aplikasi. Landing, etalase, dan demo tidak perlu login,
-// jadi tidak ikut diperlambat.
+// Hanya area aplikasi dan halaman masuk. Landing, etalase, dan demo
+// tidak perlu login, jadi tidak ikut diperlambat.
 export const config = {
-  matcher: ["/app/:path*"],
+  matcher: ["/app/:path*", "/masuk"],
 };

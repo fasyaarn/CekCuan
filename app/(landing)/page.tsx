@@ -32,9 +32,14 @@ export default function HalamanLanding() {
     <div className="flex flex-1 flex-col">
       <header className="mx-auto flex w-full max-w-5xl items-center justify-between px-4 py-4 sm:px-6">
         <Logo />
-        <Link href={URL_DEMO} className={kelasTombol("kedua", "kecil")}>
-          Coba demo
-        </Link>
+        <div className="flex items-center gap-1">
+          <Link href="/masuk" className={kelasTombol("hantu", "kecil")}>
+            Masuk
+          </Link>
+          <Link href={URL_DEMO} className={kelasTombol("kedua", "kecil")}>
+            Coba demo
+          </Link>
+        </div>
       </header>
 
       <main className="flex flex-col">
