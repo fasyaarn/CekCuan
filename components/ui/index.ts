@@ -11,5 +11,14 @@ export { InputAngka, type JenisAngka } from "./input-angka";
 export { InputTeks } from "./input-teks";
 export { Bidang } from "./bidang";
 export { KerangkaHalaman } from "./halaman";
-export { IkonCentang, IkonSeru, IkonSilang, IkonKembali, IkonTambah } from "./ikon";
+export { InputPassword } from "./input-password";
+export {
+  IkonCentang,
+  IkonSeru,
+  IkonSilang,
+  IkonKembali,
+  IkonTambah,
+  IkonMata,
+  IkonMataTertutup,
+} from "./ikon";
 export { gabung } from "./gabung";

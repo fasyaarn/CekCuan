@@ -34,6 +34,7 @@ Katalog hidup ada di `/design-system` (jalankan `npm run dev`). Cek di sana sebe
 | `Tombol`, `kelasTombol()` | Tombol, dan `<Link>` yang tampil seperti tombol. Satu tombol `utama` per layar |
 | `InputAngka` | **Semua** input uang/angka. Mengembalikan `number` atau `null`, tidak pernah string. `jenis`: `rupiah`, `bulat`, `persen` |
 | `InputTeks` | Input teks biasa |
+| `InputPassword` | Input password, dengan tombol mata untuk melihat isinya |
 | `Rupiah` | **Semua** angka uang di layar. Jangan menulis "Rp" + angka sendiri |
 | `BadgeStatus` | Status harga. Selalu warna + ikon + kata (Aman / Tipis / Rugi) |
 | `Ikon*` | Ikon buatan sendiri. Ikon baru ditambah di `components/ui/ikon.tsx`, jangan pakai pustaka ikon |

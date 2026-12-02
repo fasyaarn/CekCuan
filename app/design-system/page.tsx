@@ -3,6 +3,7 @@ import Link from "next/link";
 import {
   BadgeStatus,
   IkonTambah,
+  InputPassword,
   KerangkaHalaman,
   Kartu,
   Rupiah,
@@ -82,6 +83,14 @@ export default function HalamanDesignSystem() {
       </Kartu>
 
       <ContohForm />
+
+      <Kartu judul="Password" keterangan="Tombol mata menggantikan kolom ulangi password.">
+        <InputPassword
+          label="Password"
+          autoComplete="new-password"
+          petunjuk="Minimal 8 karakter, ada huruf besar, huruf kecil, dan angka."
+        />
+      </Kartu>
 
       <Kartu judul="Tombol" keterangan="Satu tombol utama per layar. Teksnya kata kerja yang jelas.">
         <div className="flex flex-col gap-3">
