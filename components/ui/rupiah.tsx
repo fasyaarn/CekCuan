@@ -13,7 +13,7 @@ const ukuran: Record<UkuranRupiah, { angka: string; rp: string }> = {
 
 /**
  * Angka rupiah: "Rp" kecil dan redup, angkanya yang menonjol.
- * Ini elemen paling khas Harga Aman, jadi pakai untuk semua angka uang di layar.
+ * Ini elemen paling khas CekCuan, jadi pakai untuk semua angka uang di layar.
  * Pembaca layar membaca utuh, mis. "Rp20.625".
  */
 export function Rupiah({

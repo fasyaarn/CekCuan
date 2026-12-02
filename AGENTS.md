@@ -8,7 +8,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
-# Aturan Proyek Harga Aman
+# Aturan Proyek CekCuan
 
 Dipakai oleh Fasya dan Zikri (dan AI masing-masing). Kalau aturan di sini mau diubah, sepakati berdua dulu.
 

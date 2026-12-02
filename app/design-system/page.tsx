@@ -49,7 +49,7 @@ export default function HalamanDesignSystem() {
   return (
     <KerangkaHalaman
       judul="Design system"
-      keterangan="Token dan komponen dasar Harga Aman. Impor dari @/components/ui."
+      keterangan="Token dan komponen dasar CekCuan. Impor dari @/components/ui."
       kembaliKe="/"
       aksiBawah={<Tombol penuh>Simpan harga</Tombol>}
     >

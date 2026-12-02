@@ -1,5 +1,5 @@
 /**
- * Kontrak data bersama Harga Aman.
+ * Kontrak data bersama CekCuan.
  *
  * Semua fitur (dan semua prompt ke AI) merujuk ke tipe di file ini.
  * Kalau mau mengubah bentuk data, ubah di sini dulu dan minta review partner.

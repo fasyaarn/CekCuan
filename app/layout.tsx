@@ -10,8 +10,8 @@ const jakarta = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   title: {
-    default: "Harga Aman",
-    template: "%s · Harga Aman",
+    default: "CekCuan",
+    template: "%s · CekCuan",
   },
   description:
     "Hitung harga jual per kanal sebelum jualan, supaya usaha kuliner rumahan tidak rugi tanpa sadar.",

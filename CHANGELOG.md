@@ -1,6 +1,6 @@
 # Changelog
 
-Semua perubahan penting di Harga Aman dicatat di sini.
+Semua perubahan penting di CekCuan dicatat di sini.
 
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/).
 
@@ -16,6 +16,10 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/).
 ### Ditambahkan
 - Changelog ini. (Zikri)
 - Design system dan komponen dasar: warna nila dengan warna status hijau/kuning/merah, huruf Plus Jakarta Sans, tombol, kartu, input angka rupiah/persen yang ramah HP, badge status harga, tampilan angka rupiah, dan kerangka halaman mobile. Katalognya bisa dilihat di `/design-system`. (Zikri)
+- F1 Landing page: masalah "Rp17.000 di ojol, untung Rp100" langsung dalam angka, rincian potongan per porsi, tiga langkah cara kerja dengan harga minimal per kanal, penjelasan penyimpanan data, dan tombol "Coba demo". Logo dan ikon tab buatan sendiri menggantikan aset bawaan Next.js. (Zikri)
+
+### Diubah
+- Nama aplikasi berganti dari Harga Aman menjadi CekCuan, di aplikasi, dokumen, dan nama package. (Zikri)
 
 ## [0.1.0] - 2026-11-29
 

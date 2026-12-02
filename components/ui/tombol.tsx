@@ -26,7 +26,7 @@ export function kelasTombol(
   penuh = false,
 ): string {
   return gabung(
-    "inline-flex select-none items-center justify-center gap-2 rounded-kontrol font-semibold",
+    "inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-kontrol font-semibold",
     "transition-colors disabled:pointer-events-none disabled:opacity-50",
     varian[v],
     ukuran[u],

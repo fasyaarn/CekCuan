@@ -1,5 +1,5 @@
 /**
- * Komponen dasar Harga Aman. Impor dari sini:
+ * Komponen dasar CekCuan. Impor dari sini:
  *   import { Tombol, Kartu, InputAngka } from "@/components/ui";
  * Katalog visual: /design-system
  */
