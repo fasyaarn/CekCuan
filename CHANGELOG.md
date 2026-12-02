@@ -15,6 +15,14 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/).
 
 ### Ditambahkan
 - Changelog ini. (Zikri)
+- Aturan alur Git di `AGENTS.md`: satu branch per fitur, review PR oleh partner, wajib isi changelog. (Fasya)
+- Database Supabase (Fasya):
+  - Tabel sesuai `lib/types.ts`: `usaha`, `bahan`, `menu`, `item_resep`, `biaya_tetap`, `kanal`, `harga_terpasang`, `catatan_jualan`, `item_jualan`. Satu akun = satu usaha.
+  - Pengaman di database: uang selalu rupiah bulat, angka negatif ditolak, komisi + pajak harus di bawah 100%.
+  - Row Level Security di semua tabel: user hanya bisa membaca dan mengubah data usahanya sendiri.
+  - Data API hanya dibuka untuk user yang sudah login; pengunjung tanpa login ditolak. Etalase publik (F7) belum dibuka.
+  - Fungsi bawaan Supabase `rls_auto_enable()` ditutup dari Data API; Security Advisor bersih.
+- Next.js terhubung ke Supabase: client untuk browser dan server, `proxy.ts` untuk menjaga sesi login di area `/app`, dan tipe TypeScript yang di-generate dari database. (Fasya)
 
 ## [0.1.0] - 2026-11-29
 
