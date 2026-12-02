@@ -15,6 +15,7 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/).
 
 ### Ditambahkan
 - Changelog ini. (Zikri)
+- Design system dan komponen dasar: warna nila dengan warna status hijau/kuning/merah, huruf Plus Jakarta Sans, tombol, kartu, input angka rupiah/persen yang ramah HP, badge status harga, tampilan angka rupiah, dan kerangka halaman mobile. Katalognya bisa dilihat di `/design-system`. (Zikri)
 
 ## [0.1.0] - 2026-11-29
 

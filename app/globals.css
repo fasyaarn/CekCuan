@@ -1,26 +1,65 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Token desain Harga Aman. Pakai lewat kelas Tailwind, mis. bg-kertas, text-nila,
+ * rounded-kartu. Jangan menulis hex langsung di komponen.
+ *
+ * Warna utama nila (pewarna batik) sengaja bukan hijau/kuning/merah,
+ * supaya tidak tertukar dengan warna status harga.
+ */
+@theme {
+  /* Dasar */
+  --color-kertas: #f4f5f1; /* latar halaman, seperti kertas nota */
+  --color-permukaan: #ffffff; /* kartu, input */
+  --color-tinta: #1b2140; /* teks utama */
+  --color-tinta-redup: #5b6280; /* teks pendukung */
+  --color-garis: #dadde5; /* garis tepi */
+  --color-garis-tegas: #b9bdcc; /* garis input, hover */
+
+  /* Utama */
+  --color-nila: #2e3e9e;
+  --color-nila-tua: #23307d;
+  --color-nila-muda: #e6e9f7;
+
+  /* Status harga: teks/ikon, lalu latar lembutnya */
+  --color-hijau: #1d7a48;
+  --color-hijau-muda: #e3f3ea;
+  --color-kuning: #8a5800;
+  --color-kuning-terang: #e0a21b;
+  --color-kuning-muda: #fdf1d6;
+  --color-merah: #b83227;
+  --color-merah-muda: #fbe6e3;
+
+  /* Radius: makin besar wadahnya, makin besar radiusnya */
+  --radius-kontrol: 0.75rem; /* tombol, input */
+  --radius-kartu: 1.25rem; /* kartu */
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--color-kertas);
+  color: var(--color-tinta);
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+}
+
+/* Fokus keyboard selalu terlihat */
+:focus-visible {
+  outline: 3px solid var(--color-nila);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
