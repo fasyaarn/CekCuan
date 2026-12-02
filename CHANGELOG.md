@@ -21,6 +21,9 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/).
 ### Diubah
 - Nama aplikasi berganti dari Harga Aman menjadi CekCuan, di aplikasi, dokumen, dan nama package. (Zikri)
 
+### Diperbaiki
+- Tombol "Coba demo" tidak lagi berujung error saat Supabase belum disetel. Demo pindah ke `/demo`, terpisah dari area `/app` yang butuh login. (Zikri)
+
 ## [0.1.0] - 2026-11-29
 
 Fondasi proyek. (Fasya)
