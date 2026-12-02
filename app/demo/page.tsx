@@ -4,6 +4,7 @@ import { KerangkaHalaman, Kartu, kelasTombol } from "@/components/ui";
 export const metadata = { title: "Demo" };
 
 // Sementara: tujuan tombol "Coba demo" di landing. Diganti oleh F2 (contoh menu + mode demo).
+// Demo hidup di /demo, bukan /app: tanpa login, data di localStorage, tidak lewat proxy.ts.
 export default function HalamanDemo() {
   return (
     <KerangkaHalaman judul="Demo" kembaliKe="/">

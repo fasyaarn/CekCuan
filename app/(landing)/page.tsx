@@ -11,8 +11,8 @@ import {
 } from "@/lib/demo/geprek";
 import { cekKesehatanHarga, hargaMinimal, hargaSaran, hitungUntung } from "@/lib/pricing";
 
-/** Tujuan tombol "Coba demo" (F2). */
-const URL_DEMO = "/app";
+/** Tujuan tombol "Coba demo" (F2). Sengaja di luar /app: demo tanpa login dan tanpa database, jadi tidak lewat proxy.ts. */
+const URL_DEMO = "/demo";
 
 // Semua angka di halaman ini dihitung lewat lib/pricing dari contoh geprek.
 const kanalOjol = KANAL_CONTOH[2];

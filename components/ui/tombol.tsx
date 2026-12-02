@@ -18,7 +18,7 @@ const ukuran: Record<UkuranTombol, string> = {
 
 /**
  * Kelas tombol. Pakai juga untuk <Link> yang tampil seperti tombol:
- *   <Link href="/app" className={kelasTombol()}>Coba demo</Link>
+ *   <Link href="/demo" className={kelasTombol()}>Coba demo</Link>
  */
 export function kelasTombol(
   v: VarianTombol = "utama",
