@@ -36,6 +36,7 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/).
 - F9 Simulasi promo di `/app/promo`: pilih menu dan kanal, isi harga normal (otomatis diisi harga yang dipasang atau harga minimal) dan diskon yang ditanggung sendiri, lalu langsung terlihat untung atau rugi per porsi dengan rincian dari harga normal sampai uang yang diterima, berapa untung yang hilang karena promo, dan batas aman diskon (supaya tidak rugi dan supaya untung tetap sesuai target). Asumsi komisi dari harga setelah diskon ditulis di layar. Beranda punya kartu "Simulasi promo". `lib/pricing` bertambah `batasDiskon()`. (Fasya)
 
 ### Diubah
+- F6: menu yang belum punya harga sama sekali bisa langsung diisi lewat tombol "Pakai harga minimal" (sekali klik, tersimpan di semua kanal), dan tetap bisa diubah lewat "Ubah harga". (Fasya)
 - Nama aplikasi berganti dari Harga Aman menjadi CekCuan, di aplikasi, dokumen, dan nama package. (Zikri)
 
 ### Diperbaiki
