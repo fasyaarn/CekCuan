@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Bahan, BiayaTetap, Kanal, Menu } from "../types";
 import {
+  batasDiskon,
   cekKesehatanHarga,
   hargaMinimal,
   hargaSaran,
@@ -203,5 +204,14 @@ describe("simulator promo", () => {
 
   it("menolak diskon lebih dari 100%", () => {
     expect(() => simulasiPromo(21_000, 120, HPP, ojol, TARGET)).toThrow(RangeError);
+  });
+
+  it("batas diskon Rp21.000: tidak rugi sampai 19%, tetap capai target sampai 1%", () => {
+    expect(batasDiskon(21_000, HPP, ojol, TARGET)).toEqual({ tidakRugi: 19, capaiTarget: 1 });
+    expect(simulasiPromo(21_000, 19, HPP, ojol, TARGET).untung).toBe(108);
+  });
+
+  it("batas diskon kosong kalau tanpa diskon pun sudah rugi", () => {
+    expect(batasDiskon(15_000, HPP, ojol, TARGET)).toEqual({ tidakRugi: null, capaiTarget: null });
   });
 });

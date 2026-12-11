@@ -14,4 +14,4 @@ export {
   cekKesehatanHarga,
   type RincianUntung,
 } from "./harga";
-export { simulasiPromo } from "./promo";
+export { batasDiskon, simulasiPromo } from "./promo";
