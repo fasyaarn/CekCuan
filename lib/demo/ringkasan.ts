@@ -3,8 +3,19 @@
  * Semua angka dihitung lewat lib/pricing; file ini hanya menyusunnya.
  */
 import { cekKesehatanHarga, hargaSaran, hitungBiayaTersembunyi, hitungModalBahan } from "../pricing";
-import type { BiayaTetap, Kanal, Rupiah, Satuan, StatusHarga } from "../types";
-import type { DataDemo } from "./contoh";
+import type { Bahan, BiayaTetap, Kanal, Menu, Rupiah, Satuan, StatusHarga, Usaha } from "../types";
+
+/**
+ * Data yang dibutuhkan ringkasan. DataDemo (localStorage) memenuhinya,
+ * begitu juga data akun dari Supabase di /app/harga (F6).
+ */
+export interface DataRingkasan {
+  usaha: Pick<Usaha, "targetUntungPerPorsi">;
+  bahan: Bahan[];
+  menu: Menu[];
+  biayaTetap: BiayaTetap[];
+  kanal: Kanal[];
+}
 
 export interface BarisKanal {
   kanal: Kanal;
@@ -40,10 +51,7 @@ export interface RingkasanUsaha {
   hitungStatus: Record<StatusHarga, number>;
 }
 
-/** Bagian data usaha yang dibutuhkan ringkasan. DataDemo cocok; data akun dari Supabase juga bisa disusun ke bentuk ini. */
-export type DataRingkas = Pick<DataDemo, "usaha" | "bahan" | "menu" | "biayaTetap" | "kanal">;
-
-export function ringkasUsaha(data: DataRingkas): RingkasanUsaha {
+export function ringkasUsaha(data: DataRingkasan): RingkasanUsaha {
   const hitungStatus: Record<StatusHarga, number> = { hijau: 0, kuning: 0, merah: 0 };
   const target = data.usaha.targetUntungPerPorsi;
 

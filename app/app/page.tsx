@@ -32,8 +32,9 @@ async function IsiBeranda() {
     ambilProfilKanal(supabase),
     ambilMenuDanBahan(supabase),
   ]);
-  // Satu tombol utama per layar, mengikuti urutan alur: menu, lalu biaya, lalu kanal.
-  const langkahBerikut = menu.length === 0 ? "menu" : biaya.length === 0 ? "biaya" : "kanal";
+  // Satu tombol utama per layar, mengikuti urutan alur: menu, biaya, kanal, lalu cek harga.
+  const langkahBerikut =
+    menu.length === 0 ? "menu" : biaya.length === 0 ? "biaya" : profil.kanal.length === 0 ? "kanal" : "harga";
 
   return (
     <>
@@ -58,6 +59,17 @@ async function IsiBeranda() {
         >
           <Link href="/app/menu/baru" className={kelasTombol("utama", "normal", true)}>
             Tambah menu
+          </Link>
+        </Kartu>
+      )}
+
+      {profil.kanal.length > 0 && (
+        <Kartu
+          judul="Harga per kanal"
+          keterangan="Harga minimal tiap menu di tiap kanal, dan apakah harga yang kamu pasang sudah aman."
+        >
+          <Link href="/app/harga" className={kelasTombol(langkahBerikut === "harga" ? "utama" : "kedua", "normal", true)}>
+            Cek harga
           </Link>
         </Kartu>
       )}
