@@ -1,8 +1,14 @@
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import { connection } from "next/server";
 import type { Database } from "./database.types";
 
 export async function buatClientServer() {
+  // Supabase memakai Date.now() untuk mengecek masa berlaku token login.
+  // Dengan Cache Components, Next.js mencoba merender duluan bagian yang hanya
+  // membaca cookie, lalu protes karena Date.now(). connection() menahan semua
+  // kode Supabase sampai ada request sungguhan.
+  await connection();
   const cookieStore = await cookies();
 
   return createServerClient<Database>(

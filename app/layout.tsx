@@ -23,7 +23,9 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="id" className={`${jakarta.variable} h-full antialiased`}>
+    // suppressHydrationWarning: ekstensi browser suka menambah atribut ke <html>
+    // (mis. jd-enabled) sebelum React jalan. Hanya berlaku untuk atribut <html> ini, bukan isinya.
+    <html lang="id" className={`${jakarta.variable} h-full antialiased`} suppressHydrationWarning>
       <body className="flex min-h-full flex-col">{children}</body>
     </html>
   );
