@@ -29,6 +29,17 @@ async function IsiBeranda() {
 
   return (
     <>
+      {profil.kanal.length > 0 && (
+        <Kartu
+          judul="Harga per kanal"
+          keterangan="Harga minimal tiap menu di tiap kanal, dan apakah harga yang kamu pasang sudah aman."
+        >
+          <Link href="/app/harga" className={kelasTombol("kedua", "normal", true)}>
+            Cek harga
+          </Link>
+        </Kartu>
+      )}
+
       {biaya.length > 0 ? (
         <Kartu
           judul="Biaya tersembunyi"
