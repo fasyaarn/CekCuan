@@ -1,0 +1,41 @@
+# Menjaga proyek Supabase gratis tidak dijeda (dijeda kalau 7 hari tidak dipakai).
+# Memanggil fungsi public.keep_alive() (lihat supabase/migrations/*_keep_alive.sql) tiap hari.
+#
+# Butuh dua secret di GitHub (Settings → Secrets and variables → Actions):
+#   SUPABASE_URL              sama dengan NEXT_PUBLIC_SUPABASE_URL di .env.local
+#   SUPABASE_PUBLISHABLE_KEY  sama dengan NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY di .env.local
+#
+# Bisa juga dijalankan manual dari tab Actions → Keep-alive Supabase → Run workflow.
+
+name: Keep-alive Supabase
+
+on:
+  schedule:
+    # Tiap hari, 09.17 WIB. Supabase menyebut beberapa request sehari "biasanya cukup",
+    # jadi sehari sekali lebih aman daripada tiap beberapa hari.
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Panggil keep_alive()
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_PUBLISHABLE_KEY" ]; then
+            echo "::error::Secret SUPABASE_URL atau SUPABASE_PUBLISHABLE_KEY belum diisi."
+            exit 1
+          fi
+          hasil=$(curl --fail-with-body --silent --show-error --retry 3 --retry-delay 10 \
+            -X POST "$SUPABASE_URL/rest/v1/rpc/keep_alive" \
+            -H "apikey: $SUPABASE_PUBLISHABLE_KEY" \
+            -H "Content-Type: application/json" \
+            -d '{}')
+          echo "Jawaban Supabase: $hasil"
+          [ "$hasil" = "1" ]

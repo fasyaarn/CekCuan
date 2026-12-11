@@ -14,6 +14,7 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/).
 ## [Belum Dirilis]
 
 ### Ditambahkan
+- Keep-alive Supabase: GitHub Actions memanggil fungsi kecil `keep_alive()` di database tiap hari (bisa juga dijalankan manual dari tab Actions), supaya proyek Supabase gratis tidak dijeda saat juri membuka aplikasi. Fungsi itu hanya menjawab angka 1 dan tidak membaca tabel; pengunjung tanpa login tetap tidak bisa mengakses data. (Fasya)
 - Changelog ini. (Zikri)
 - Design system dan komponen dasar: warna nila dengan warna status hijau/kuning/merah, huruf Plus Jakarta Sans, tombol, kartu, input angka rupiah/persen yang ramah HP, badge status harga, tampilan angka rupiah, dan kerangka halaman mobile. Katalognya bisa dilihat di `/design-system`. (Zikri)
 - F1 Landing page: masalah "Rp17.000 di ojol, untung Rp100" langsung dalam angka, rincian potongan per porsi, tiga langkah cara kerja dengan harga minimal per kanal, penjelasan penyimpanan data, dan tombol "Coba demo". Logo dan ikon tab buatan sendiri menggantikan aset bawaan Next.js. (Zikri)
