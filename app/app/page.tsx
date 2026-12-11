@@ -74,6 +74,17 @@ async function IsiBeranda() {
         </Kartu>
       )}
 
+      {profil.kanal.length > 0 && (
+        <Kartu
+          judul="Simulasi promo"
+          keterangan="Mau ikut diskon? Cek dulu masih untung atau malah rugi per porsi."
+        >
+          <Link href="/app/promo" className={kelasTombol("kedua", "normal", true)}>
+            Coba simulasi
+          </Link>
+        </Kartu>
+      )}
+
       {biaya.length > 0 ? (
         <Kartu
           judul="Biaya tersembunyi"
