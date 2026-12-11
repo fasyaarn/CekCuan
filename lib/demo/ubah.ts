@@ -1,6 +1,6 @@
 /**
  * Ubah data usaha (F3: menu dan bahan). Fungsi murni: menerima data, mengembalikan data baru.
- * Tidak tahu soal localStorage atau Supabase, jadi bisa dipakai ulang saat data pindah ke akun.
+ * Tidak tahu soal localStorage atau Supabase: dipakai mode demo dan server action /app/menu.
  */
 import type { Bahan, Menu } from "../types";
 import type { DataDemo } from "./contoh";
@@ -38,7 +38,7 @@ export function simpanBahan(data: DataDemo, bahan: Bahan): DataDemo {
 }
 
 /** Menu yang memakai bahan ini. Bahan yang masih dipakai tidak boleh dihapus. */
-export function menuPemakai(data: DataDemo, bahanId: string): Menu[] {
+export function menuPemakai(data: { menu: Menu[] }, bahanId: string): Menu[] {
   return data.menu.filter((m) => m.resep.some((r) => r.bahanId === bahanId));
 }
 
@@ -61,7 +61,7 @@ export interface IsianBahan {
 
 export type GalatBahan = Partial<Record<"nama" | "hargaBeli" | "isiBeli", string>>;
 
-export function periksaBahan(isian: IsianBahan, data: DataDemo, idSendiri?: string): GalatBahan {
+export function periksaBahan(isian: IsianBahan, data: { bahan: Bahan[] }, idSendiri?: string): GalatBahan {
   const galat: GalatBahan = {};
   const nama = isian.nama.trim();
   if (!nama) galat.nama = "Isi nama bahan, mis. Ayam atau Gula pasir.";
@@ -87,7 +87,7 @@ export interface GalatMenu {
   takaran: Record<string, string>;
 }
 
-export function periksaMenu(isian: IsianMenu, data: DataDemo, idSendiri?: string): GalatMenu {
+export function periksaMenu(isian: IsianMenu, data: { menu: Menu[] }, idSendiri?: string): GalatMenu {
   const galat: GalatMenu = { takaran: {} };
   const nama = isian.nama.trim();
   if (!nama) galat.nama = "Isi nama menu, mis. Ayam geprek.";

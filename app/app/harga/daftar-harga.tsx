@@ -54,7 +54,11 @@ export function DaftarHarga({
         <Kartu
           judul="Belum ada menu"
           keterangan="Tambahkan menu dan bahannya supaya harga minimal di tiap kanal bisa dihitung."
-        />
+        >
+          <Link href="/app/menu/baru" className={kelasTombol("utama", "normal", true)}>
+            Tambah menu
+          </Link>
+        </Kartu>
       ) : (
         <>
           <KalimatStatus hitung={ringkasan.hitungStatus} />

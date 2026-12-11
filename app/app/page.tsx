@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { Kartu, KerangkaHalaman, Rupiah, Tombol, kelasTombol } from "@/components/ui";
+import { formatAngka } from "@/lib/format";
 import { hitungBiayaTersembunyi } from "@/lib/pricing";
 import { ambilBiayaTetap } from "@/lib/supabase/biaya";
 import { ambilProfilKanal } from "@/lib/supabase/kanal";
+import { ambilMenuDanBahan } from "@/lib/supabase/menu";
 import { buatClientServer } from "@/lib/supabase/server";
 import { wajibMasuk } from "@/lib/supabase/sesi";
 import { keluar } from "./aksi";
@@ -25,16 +27,48 @@ export default function BerandaApp() {
 async function IsiBeranda() {
   const user = await wajibMasuk();
   const supabase = await buatClientServer();
-  const [biaya, profil] = await Promise.all([ambilBiayaTetap(supabase), ambilProfilKanal(supabase)]);
+  const [biaya, profil, { menu, bahan }] = await Promise.all([
+    ambilBiayaTetap(supabase),
+    ambilProfilKanal(supabase),
+    ambilMenuDanBahan(supabase),
+  ]);
+  // Satu tombol utama per layar, mengikuti urutan alur: menu, biaya, kanal, lalu cek harga.
+  const langkahBerikut =
+    menu.length === 0 ? "menu" : biaya.length === 0 ? "biaya" : profil.kanal.length === 0 ? "kanal" : "harga";
 
   return (
     <>
+      {menu.length > 0 ? (
+        <Kartu
+          judul="Menu dan bahan"
+          keterangan={menu.map((m) => m.nama).join(", ")}
+          aksi={
+            <Link href="/app/menu" className={kelasTombol("kedua", "kecil")}>
+              Ubah
+            </Link>
+          }
+        >
+          <span className="text-base text-tinta-redup">
+            {formatAngka(menu.length)} menu, {formatAngka(bahan.length)} bahan belanja
+          </span>
+        </Kartu>
+      ) : (
+        <Kartu
+          judul="Tulis menu dan bahannya"
+          keterangan="Takaran bahan tiap porsi jadi dasar modal. Dari sini harga minimal tiap kanal dihitung."
+        >
+          <Link href="/app/menu/baru" className={kelasTombol("utama", "normal", true)}>
+            Tambah menu
+          </Link>
+        </Kartu>
+      )}
+
       {profil.kanal.length > 0 && (
         <Kartu
           judul="Harga per kanal"
           keterangan="Harga minimal tiap menu di tiap kanal, dan apakah harga yang kamu pasang sudah aman."
         >
-          <Link href="/app/harga" className={kelasTombol("kedua", "normal", true)}>
+          <Link href="/app/harga" className={kelasTombol(langkahBerikut === "harga" ? "utama" : "kedua", "normal", true)}>
             Cek harga
           </Link>
         </Kartu>
@@ -58,7 +92,7 @@ async function IsiBeranda() {
           judul="Hitung biaya tersembunyi"
           keterangan="Gas, listrik, tenaga kamu, dan alat jarang masuk hitungan. Jawab beberapa pertanyaan, CekCuan yang menghitung per porsinya."
         >
-          <Link href="/app/biaya" className={kelasTombol("utama", "normal", true)}>
+          <Link href="/app/biaya" className={kelasTombol(langkahBerikut === "biaya" ? "utama" : "kedua", "normal", true)}>
             Mulai hitung
           </Link>
         </Kartu>
@@ -83,8 +117,7 @@ async function IsiBeranda() {
           judul="Atur kanal jualan"
           keterangan="Jual langsung, lewat WA, atau ojol: potongannya beda-beda. Isi komisi dan kemasan tiap kanal supaya harganya bisa dihitung."
         >
-          {/* Satu tombol utama per layar: kalau biaya juga belum diisi, tombol utamanya di kartu biaya. */}
-          <Link href="/app/kanal" className={kelasTombol(biaya.length > 0 ? "utama" : "kedua", "normal", true)}>
+          <Link href="/app/kanal" className={kelasTombol(langkahBerikut === "kanal" ? "utama" : "kedua", "normal", true)}>
             Atur kanal
           </Link>
         </Kartu>
