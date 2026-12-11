@@ -134,6 +134,14 @@ async function IsiBeranda() {
         </Kartu>
       )}
 
+      {profil.kanal.length > 0 && (
+        <Kartu judul="Etalase" keterangan="Bagikan halaman menu kamu, pembeli memesan lewat WhatsApp.">
+          <Link href="/app/etalase" className={kelasTombol("kedua", "normal", true)}>
+            Atur etalase
+          </Link>
+        </Kartu>
+      )}
+
       <Kartu keterangan={`Masuk sebagai ${user.email ?? "pengguna"}.`}>
         <form action={keluar}>
           <Tombol type="submit" varian="kedua" penuh>
