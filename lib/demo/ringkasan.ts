@@ -40,7 +40,10 @@ export interface RingkasanUsaha {
   hitungStatus: Record<StatusHarga, number>;
 }
 
-export function ringkasUsaha(data: DataDemo): RingkasanUsaha {
+/** Bagian data usaha yang dibutuhkan ringkasan. DataDemo cocok; data akun dari Supabase juga bisa disusun ke bentuk ini. */
+export type DataRingkas = Pick<DataDemo, "usaha" | "bahan" | "menu" | "biayaTetap" | "kanal">;
+
+export function ringkasUsaha(data: DataRingkas): RingkasanUsaha {
   const hitungStatus: Record<StatusHarga, number> = { hijau: 0, kuning: 0, merah: 0 };
   const target = data.usaha.targetUntungPerPorsi;
 
