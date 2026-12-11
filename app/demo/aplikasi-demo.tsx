@@ -102,6 +102,13 @@ function RingkasanDemo({ data }: { data: DataDemo }) {
         </>
       }
       kembaliKe="/"
+      aksiBawah={
+        ringkasan.menu.length > 0 && (
+          <Link href="/demo/catat" className={kelasTombol("utama", "normal", true)}>
+            Catat jualan hari ini
+          </Link>
+        )
+      }
     >
       <KalimatStatus hitung={ringkasan.hitungStatus} />
 
