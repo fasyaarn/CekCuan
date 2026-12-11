@@ -149,11 +149,14 @@ function KartuMenu({
       {sedangDiubah ? (
         <FormHarga menu={menu} target={target} selesai={selesai} />
       ) : (
-        <ul className="-mx-4 divide-y divide-garis border-y border-garis sm:-mx-5">
-          {menu.kanal.map((b) => (
-            <BarisHarga key={b.kanal.id} baris={b} />
-          ))}
-        </ul>
+        <>
+          <ul className="-mx-4 divide-y divide-garis border-y border-garis sm:-mx-5">
+            {menu.kanal.map((b) => (
+              <BarisHarga key={b.kanal.id} baris={b} />
+            ))}
+          </ul>
+          {menu.kanal.every((b) => !b.terpasang) && <PakaiMinimal menu={menu} disabled={!bisaDiubah} />}
+        </>
       )}
 
       <details className="group -mx-4 -mb-4 sm:-mx-5 sm:-mb-5">
@@ -187,6 +190,34 @@ function KartuMenu({
         </dl>
       </details>
     </Kartu>
+  );
+}
+
+/** Sekali klik untuk menu yang belum punya harga sama sekali; sesudahnya tetap bisa diubah. */
+function PakaiMinimal({ menu, disabled }: { menu: Extract<RingkasanMenu, { lengkap: true }>; disabled: boolean }) {
+  const [pesan, setPesan] = useState<string>();
+  const [sedangSimpan, mulaiSimpan] = useTransition();
+
+  function simpan() {
+    setPesan(undefined);
+    mulaiSimpan(async () => {
+      const h = await simpanHarga(menu.id, Object.fromEntries(menu.kanal.map((b) => [b.kanal.id, b.hargaMinimal])));
+      if (!("berhasil" in h)) setPesan(h.galat);
+    });
+  }
+
+  return (
+    <div className="mt-4 flex flex-col gap-2">
+      <Tombol varian="kedua" penuh onClick={simpan} disabled={disabled || sedangSimpan}>
+        {sedangSimpan ? "Menyimpan..." : "Pakai harga minimal"}
+      </Tombol>
+      <p className="text-sm text-tinta-redup">Harga jualmu beda? Tekan Ubah harga.</p>
+      {pesan && (
+        <p role="alert" className="text-sm font-medium text-merah">
+          {pesan}
+        </p>
+      )}
+    </div>
   );
 }
 

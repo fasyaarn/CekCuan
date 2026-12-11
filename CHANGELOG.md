@@ -35,6 +35,7 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/).
 - F3 Menu dan bahan untuk akun di `/app/menu`, tersimpan di Supabase: tambah, ubah, dan hapus menu beserta takaran bahan per porsi, dan bahan belanja dengan harga sekali beli. Layarnya sama dengan mode demo (form dipakai bersama), termasuk modal per porsi yang langsung dihitung ulang dan tambah bahan baru dari form menu. Isian diperiksa ulang di server, dan bahan yang masih dipakai di resep tidak bisa dihapus. Beranda menampilkan kartu menu, dan langkah pertama untuk akun baru sekarang "Tambah menu". (Zikri)
 
 ### Diubah
+- F6: menu yang belum punya harga sama sekali bisa langsung diisi lewat tombol "Pakai harga minimal" (sekali klik, tersimpan di semua kanal), dan tetap bisa diubah lewat "Ubah harga". (Fasya)
 - Nama aplikasi berganti dari Harga Aman menjadi CekCuan, di aplikasi, dokumen, dan nama package. (Zikri)
 
 ### Diperbaiki
