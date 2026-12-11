@@ -26,6 +26,7 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/).
   - Fungsi bawaan Supabase `rls_auto_enable()` ditutup dari Data API; Security Advisor bersih.
 - Next.js terhubung ke Supabase: client untuk browser dan server, `proxy.ts` untuk menjaga sesi login di area `/app`, dan tipe TypeScript yang di-generate dari database. (Fasya)
 - Masuk dan daftar dengan email + password di `/masuk`, lewat link Masuk di landing: akun langsung aktif tanpa konfirmasi email, password minimal 8 karakter dengan huruf besar, huruf kecil, dan angka (ada tombol mata untuk melihat isinya), dan pesan galat menjelaskan cara memperbaikinya tanpa menghapus email yang sudah diketik. Beranda `/app` hanya terbuka setelah masuk dan punya tombol keluar. Komponen baru `InputPassword` ada di `/design-system`. (Fasya)
+- F2 Contoh menu dan mode demo di `/demo`, tanpa daftar: pilih usaha contoh (ayam geprek, kedai kopi, atau seblak), lalu langsung terlihat modal per porsi tiap menu, harga minimal dan status Aman/Tipis/Rugi di tiap kanal, rincian bahan dan biaya lain, serta potongan tiap kanal. Data tersimpan di browser (localStorage), tetap ada setelah halaman dibuka ulang, dan bisa dihapus untuk memilih contoh lain. (Zikri)
 
 ### Diubah
 - Nama aplikasi berganti dari Harga Aman menjadi CekCuan, di aplikasi, dokumen, dan nama package. (Zikri)

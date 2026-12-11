@@ -1,6 +1,6 @@
 /**
  * Angka contoh ayam geprek, sama dengan dokumen rencana dan test lib/pricing.
- * Dipakai landing page dan katalog design system. Data demo lengkap (F2) menyusul di folder ini.
+ * Dipakai landing page dan katalog design system. Data demo lengkap ada di contoh.ts.
  *
  * UMKM fiktif. Nama kanal sengaja generik (aturan lomba: tanpa unsur promosi).
  */
