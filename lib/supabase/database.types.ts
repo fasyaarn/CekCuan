@@ -314,6 +314,7 @@ export type Database = {
         Row: {
           dibuat_pada: string
           id: string
+          kanal_etalase_id: string | null
           nama: string
           nomor_wa: string | null
           pemilik_id: string
@@ -324,6 +325,7 @@ export type Database = {
         Insert: {
           dibuat_pada?: string
           id?: string
+          kanal_etalase_id?: string | null
           nama: string
           nomor_wa?: string | null
           pemilik_id?: string
@@ -333,6 +335,7 @@ export type Database = {
         Update: {
           dibuat_pada?: string
           id?: string
+          kanal_etalase_id?: string | null
           nama?: string
           nomor_wa?: string | null
           pemilik_id?: string
@@ -346,7 +349,8 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      ambil_etalase: { Args: { p_slug: string }; Returns: Json }
+      keep_alive: { Args: never; Returns: number }
     }
     Enums: {
       [_ in never]: never
