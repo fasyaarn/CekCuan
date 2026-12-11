@@ -1,7 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState, type ReactNode } from "react";
-import { BadgeStatus, Kartu, KerangkaHalaman, Rupiah, Tombol } from "@/components/ui";
+import { BadgeStatus, Kartu, KerangkaHalaman, Rupiah, Tombol, kelasTombol } from "@/components/ui";
 import { labelStatus } from "@/components/ui/badge-status";
 import { formatAngka } from "@/lib/format";
 import { DAFTAR_CONTOH, salinContoh, type DataDemo, type IdContoh } from "@/lib/demo/contoh";
@@ -104,9 +105,23 @@ function RingkasanDemo({ data }: { data: DataDemo }) {
     >
       <KalimatStatus hitung={ringkasan.hitungStatus} />
 
+      {ringkasan.menu.length === 0 && (
+        <Kartu judul="Belum ada menu" keterangan="Tambahkan menu dan bahannya supaya harga minimal bisa dihitung.">
+          <Link href="/demo/menu/baru" className={kelasTombol("utama", "normal", true)}>
+            Tambah menu
+          </Link>
+        </Kartu>
+      )}
+
       {ringkasan.menu.map((m) => (
         <KartuMenu key={m.id} menu={m} />
       ))}
+
+      {ringkasan.menu.length > 0 && (
+        <Link href="/demo/menu" className={kelasTombol("kedua", "normal", true)}>
+          Ubah menu dan bahan
+        </Link>
+      )}
 
       <Kartu judul="Biaya lain per porsi" keterangan="Dibagi rata ke semua menu.">
         <ul className="flex flex-col gap-3">
@@ -167,9 +182,19 @@ function KalimatStatus({ hitung }: { hitung: Record<StatusHarga, number> }) {
 }
 
 function KartuMenu({ menu }: { menu: RingkasanMenu }) {
+  const ubah = (
+    <Link
+      href={`/demo/menu/${menu.id}`}
+      className={kelasTombol("hantu", "kecil") + " -my-1.5 -mr-2 h-11"}
+      aria-label={`Ubah ${menu.nama}`}
+    >
+      Ubah
+    </Link>
+  );
+
   if (!menu.lengkap) {
     return (
-      <Kartu judul={menu.nama}>
+      <Kartu judul={menu.nama} aksi={ubah}>
         <p className="text-base text-merah">Harga menu ini belum bisa dihitung: {menu.galat}.</p>
       </Kartu>
     );
@@ -177,6 +202,7 @@ function KartuMenu({ menu }: { menu: RingkasanMenu }) {
 
   return (
     <Kartu
+      aksi={ubah}
       judul={menu.nama}
       keterangan={
         <>
