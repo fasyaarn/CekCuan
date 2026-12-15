@@ -1,15 +1,34 @@
 /**
- * Catat cepat (F8): rekap jualan harian per menu × kanal, lalu untung riil hari itu.
+ * Catat jualan (F8), dipakai mode demo dan akun: rekap jualan harian per menu × kanal, lalu untung riil hari itu.
  * Bukan kasir: satu catatan per tanggal, isinya jumlah porsi, tanpa transaksi atau pembayaran.
  * Untung per porsi diambil dari ringkasUsaha (lib/pricing); di sini hanya dikali jumlah dan dijumlah.
  */
 import { cekKesehatanHarga } from "../pricing";
 import type { CatatanJualan, Kanal, Rupiah } from "../types";
 import type { DataDemo } from "./contoh";
-import { ringkasUsaha } from "./ringkasan";
+import { ringkasUsaha, type DataRingkasan } from "./ringkasan";
 import { idBaru } from "./ubah";
 
 export type ItemCatatan = CatatanJualan["items"][number];
+
+/** Yang dibutuhkan layar catat jualan. DataDemo memenuhinya, begitu juga data akun dari Supabase. */
+export interface DataCatat extends DataRingkasan {
+  catatan: CatatanJualan[];
+}
+
+/** Batas wajar porsi per menu per kanal dalam sehari, supaya salah ketik tidak ikut tersimpan. */
+export const MAKS_PORSI = 10_000;
+
+/** Galat isian sebelum disimpan, atau null kalau sudah benar. `hari` = tanggal terakhir yang boleh dicatat. */
+export function periksaCatatan(tanggal: string, items: ItemCatatan[], hari: string): string | null {
+  const d = new Date(`${tanggal}T00:00:00Z`);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(tanggal) || Number.isNaN(d.getTime()) || d.toISOString().slice(0, 10) !== tanggal) {
+    return "Pilih tanggal jualannya dulu.";
+  }
+  if (tanggal > hari) return "Tanggalnya belum lewat. Pilih hari ini atau sebelumnya.";
+  if (items.some((i) => i.jumlah > MAKS_PORSI)) return "Ada jumlah porsi di atas 10.000. Cek lagi angkanya.";
+  return null;
+}
 
 export interface UntungKanal {
   kanal: Kanal;
@@ -59,7 +78,7 @@ export function formatTanggal(tanggal: string): string {
   );
 }
 
-export function catatanPada(data: DataDemo, tanggal: string): CatatanJualan | undefined {
+export function catatanPada(data: Pick<DataCatat, "catatan">, tanggal: string): CatatanJualan | undefined {
   return data.catatan.find((c) => c.tanggal === tanggal);
 }
 
@@ -77,7 +96,7 @@ export function simpanCatatanHari(data: DataDemo, tanggal: string, items: ItemCa
   return { ...data, catatan: catatan.sort((a, b) => b.tanggal.localeCompare(a.tanggal)) };
 }
 
-export function hitungUntungRiil(data: DataDemo, items: ItemCatatan[]): UntungRiil {
+export function hitungUntungRiil(data: DataRingkasan, items: ItemCatatan[]): UntungRiil {
   const ringkasan = new Map(ringkasUsaha(data).menu.map((m) => [m.id, m]));
   const target = data.usaha.targetUntungPerPorsi;
   const perKanal = new Map<string, UntungKanal>();
@@ -139,7 +158,7 @@ export function hitungUntungRiil(data: DataDemo, items: ItemCatatan[]): UntungRi
 }
 
 /** Riwayat catatan untuk daftar "catatan sebelumnya", terbaru dulu. */
-export function riwayatCatatan(data: DataDemo): { tanggal: string; porsi: number; untung: Rupiah }[] {
+export function riwayatCatatan(data: DataCatat): { tanggal: string; porsi: number; untung: Rupiah }[] {
   return [...data.catatan]
     .sort((a, b) => b.tanggal.localeCompare(a.tanggal))
     .map((c) => {

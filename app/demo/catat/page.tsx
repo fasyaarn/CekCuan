@@ -1,7 +1,7 @@
-import { CatatJualan } from "./catat-jualan";
+import { CatatDemo } from "./catat-demo";
 
 export const metadata = { title: "Catat jualan" };
 
 export default function HalamanCatatJualan() {
-  return <CatatJualan />;
+  return <CatatDemo />;
 }

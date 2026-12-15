@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, useTransition, type ReactNode } from "react";
 import { InputAngka, InputTeks, Kartu, KerangkaHalaman, Rupiah, Tombol } from "@/components/ui";
 import { gabung } from "@/components/ui/gabung";
 import {
@@ -8,28 +8,30 @@ import {
   formatTanggal,
   hariIni,
   hitungUntungRiil,
+  periksaCatatan,
   riwayatCatatan,
-  simpanCatatanHari,
+  type DataCatat,
   type ItemCatatan,
   type UntungRiil,
 } from "@/lib/demo/catatan";
-import type { DataDemo } from "@/lib/demo/contoh";
-import { simpanDemo } from "@/lib/demo/penyimpanan";
 import { formatAngka } from "@/lib/format";
-import { DenganDataDemo } from "../bagian";
 
-export function CatatJualan() {
-  return (
-    <DenganDataDemo judul="Catat jualan" kembaliKe="/demo">
-      {(data) => <PilihTanggal data={data} />}
-    </DenganDataDemo>
-  );
+interface PropsCatat {
+  data: DataCatat;
+  kembaliKe: string;
+  /** Simpan catatan satu tanggal (items kosong = hapus). Mengembalikan teks galat kalau gagal. */
+  onSimpan: (tanggal: string, items: ItemCatatan[]) => string | void | Promise<string | void>;
+  /** Pesan di atas isian, mis. biaya yang belum dihitung. */
+  pengumuman?: ReactNode;
 }
 
-/** Ganti tanggal = isian dibaca ulang dari catatan tanggal itu (key ikut tanggal). */
-function PilihTanggal({ data }: { data: DataDemo }) {
+/**
+ * Layar catat jualan, dipakai mode demo dan akun. Render hanya di browser: "hari ini" ikut tanggal HP.
+ * Ganti tanggal = isian dibaca ulang dari catatan tanggal itu (key ikut tanggal).
+ */
+export function CatatJualan(props: PropsCatat) {
   const [tanggal, setTanggal] = useState(hariIni);
-  return <FormCatat key={tanggal} data={data} tanggal={tanggal} gantiTanggal={setTanggal} />;
+  return <FormCatat key={tanggal} {...props} tanggal={tanggal} gantiTanggal={setTanggal} />;
 }
 
 type Draf = Record<string, number | null>;
@@ -38,10 +40,12 @@ type Pesan = { jenis: "info" | "galat"; teks: string };
 
 function FormCatat({
   data,
+  kembaliKe,
+  onSimpan,
+  pengumuman,
   tanggal,
   gantiTanggal,
-}: {
-  data: DataDemo;
+}: PropsCatat & {
   tanggal: string;
   gantiTanggal: (t: string) => void;
 }) {
@@ -49,6 +53,7 @@ function FormCatat({
     Object.fromEntries((catatanPada(data, tanggal)?.items ?? []).map((i) => [kunci(i.menuId, i.kanalId), i.jumlah])),
   );
   const [pesan, setPesan] = useState<Pesan | null>(null);
+  const [sibuk, mulai] = useTransition();
 
   const items = useMemo<ItemCatatan[]>(
     () =>
@@ -76,14 +81,25 @@ function FormCatat({
       setPesan({ jenis: "galat", teks: "Isi dulu berapa porsi yang terjual, minimal satu kanal." });
       return;
     }
-    if (!simpanDemo(simpanCatatanHari(data, tanggal, items))) {
-      setPesan({
-        jenis: "galat",
-        teks: "Catatan belum tersimpan karena browser menolak. Matikan mode penyamaran, lalu coba lagi.",
-      });
+    const galat = periksaCatatan(tanggal, items, hari);
+    if (galat) {
+      setPesan({ jenis: "galat", teks: galat });
       return;
     }
-    setPesan({ jenis: "info", teks: items.length > 0 ? "Catatan tersimpan." : "Catatan tanggal ini dihapus." });
+    setPesan(null);
+    mulai(async () => {
+      let gagal: string | void;
+      try {
+        gagal = await onSimpan(tanggal, items);
+      } catch {
+        gagal = "Catatan belum tersimpan. Cek koneksi internet kamu, lalu coba lagi.";
+      }
+      setPesan(
+        gagal
+          ? { jenis: "galat", teks: gagal }
+          : { jenis: "info", teks: items.length > 0 ? "Catatan tersimpan." : "Catatan tanggal ini dihapus." },
+      );
+    });
   }
 
   function bukaTanggal(t: string) {
@@ -95,7 +111,7 @@ function FormCatat({
     <KerangkaHalaman
       judul="Catat jualan"
       keterangan="Tulis berapa porsi yang terjual di tiap kanal. Untungnya langsung dihitung."
-      kembaliKe="/demo"
+      kembaliKe={kembaliKe}
       aksiBawah={
         <div className="flex flex-col gap-2">
           {pesan && (
@@ -111,88 +127,95 @@ function FormCatat({
               <p className="text-sm text-tinta-redup tabular-nums">Untung dari {formatAngka(untung.porsi)} porsi</p>
               <Rupiah nilai={untung.untung} ukuran="sedang" className={untung.untung < 0 ? "text-merah" : undefined} />
             </div>
-            <Tombol onClick={simpan}>Simpan catatan</Tombol>
+            <Tombol onClick={simpan} disabled={sibuk}>
+              {sibuk ? "Menyimpan..." : "Simpan catatan"}
+            </Tombol>
           </div>
         </div>
       }
     >
-      <InputTeks
-        type="date"
-        label="Tanggal"
-        value={tanggal}
-        max={hari}
-        onChange={(e) => e.target.value && gantiTanggal(e.target.value)}
-        petunjuk={
-          [tanggal === hari && "Hari ini.", sudahAda && "Sudah ada catatan, angkanya bisa kamu ubah."]
-            .filter(Boolean)
-            .join(" ") || undefined
-        }
-      />
+      {pengumuman}
 
-      {data.menu.length === 0 && (
-        <Kartu judul="Belum ada menu" keterangan="Tambahkan menu dulu di halaman menu dan bahan." />
-      )}
+      {/* Dikunci selama menyimpan, supaya isian di layar sama dengan yang tersimpan. */}
+      <fieldset disabled={sibuk} className="contents">
+        <InputTeks
+          type="date"
+          label="Tanggal"
+          value={tanggal}
+          max={hari}
+          onChange={(e) => e.target.value && gantiTanggal(e.target.value)}
+          petunjuk={
+            [tanggal === hari && "Hari ini.", sudahAda && "Sudah ada catatan, angkanya bisa kamu ubah."]
+              .filter(Boolean)
+              .join(" ") || undefined
+          }
+        />
 
-      {data.menu.map((m) => (
-        <Kartu key={m.id} judul={m.nama}>
-          <div className="flex flex-col gap-3">
-            {data.kanal.map((k) => {
-              const harga = m.hargaTerpasang?.[k.id];
-              return (
-                <InputAngka
-                  key={k.id}
-                  jenis="bulat"
-                  label={
-                    harga === undefined ? (
-                      <>
-                        <span className="sr-only">{m.nama}, </span>
-                        {k.nama}
-                      </>
-                    ) : (
-                      <>
-                        <span className="sr-only">{m.nama}, </span>
-                        {k.nama} <span className="font-normal text-tinta-redup">· <Rupiah nilai={harga} /></span>
-                      </>
-                    )
-                  }
-                  akhiran="porsi"
-                  nilai={draf[kunci(m.id, k.id)] ?? null}
-                  onUbah={(n) => ubah(m.id, k.id, n)}
-                  petunjuk={
-                    harga === undefined ? "Harga di kanal ini belum dipasang, jadi untungnya belum dihitung." : undefined
-                  }
-                />
-              );
-            })}
-          </div>
-        </Kartu>
-      ))}
+        {data.menu.length === 0 && (
+          <Kartu judul="Belum ada menu" keterangan="Tambahkan menu dulu di halaman menu dan bahan." />
+        )}
 
-      <KartuUntung untung={untung} judul={tanggal === hari ? "Untung riil hari ini" : `Untung riil ${formatTanggal(tanggal)}`} />
+        {data.menu.map((m) => (
+          <Kartu key={m.id} judul={m.nama}>
+            <div className="flex flex-col gap-3">
+              {data.kanal.map((k) => {
+                const harga = m.hargaTerpasang?.[k.id];
+                return (
+                  <InputAngka
+                    key={k.id}
+                    jenis="bulat"
+                    label={
+                      harga === undefined ? (
+                        <>
+                          <span className="sr-only">{m.nama}, </span>
+                          {k.nama}
+                        </>
+                      ) : (
+                        <>
+                          <span className="sr-only">{m.nama}, </span>
+                          {k.nama} <span className="font-normal text-tinta-redup">· <Rupiah nilai={harga} /></span>
+                        </>
+                      )
+                    }
+                    akhiran="porsi"
+                    nilai={draf[kunci(m.id, k.id)] ?? null}
+                    onUbah={(n) => ubah(m.id, k.id, n)}
+                    petunjuk={
+                      harga === undefined ? "Harga di kanal ini belum dipasang, jadi untungnya belum dihitung." : undefined
+                    }
+                  />
+                );
+              })}
+            </div>
+          </Kartu>
+        ))}
 
-      {untung.saran.length > 0 && <KartuSaran untung={untung} target={data.usaha.targetUntungPerPorsi} />}
+        <KartuUntung untung={untung} judul={tanggal === hari ? "Untung riil hari ini" : `Untung riil ${formatTanggal(tanggal)}`} />
 
-      {riwayat.length > 0 && (
-        <Kartu judul="Catatan sebelumnya">
-          <ul className="-mx-2 flex flex-col">
-            {riwayat.map((r) => (
-              <li key={r.tanggal}>
-                <button
-                  type="button"
-                  onClick={() => bukaTanggal(r.tanggal)}
-                  className="flex min-h-11 w-full items-center justify-between gap-3 rounded-kontrol px-2 py-2 text-left hover:bg-nila-muda"
-                >
-                  <span className="min-w-0">
-                    <span className="block font-semibold">{formatTanggal(r.tanggal)}</span>
-                    <span className="block text-sm text-tinta-redup tabular-nums">{formatAngka(r.porsi)} porsi</span>
-                  </span>
-                  <Rupiah nilai={r.untung} />
-                </button>
-              </li>
-            ))}
-          </ul>
-        </Kartu>
-      )}
+        {untung.saran.length > 0 && <KartuSaran untung={untung} target={data.usaha.targetUntungPerPorsi} />}
+
+        {riwayat.length > 0 && (
+          <Kartu judul="Catatan sebelumnya">
+            <ul className="-mx-2 flex flex-col">
+              {riwayat.map((r) => (
+                <li key={r.tanggal}>
+                  <button
+                    type="button"
+                    onClick={() => bukaTanggal(r.tanggal)}
+                    className="flex min-h-11 w-full items-center justify-between gap-3 rounded-kontrol px-2 py-2 text-left hover:bg-nila-muda"
+                  >
+                    <span className="min-w-0">
+                      <span className="block font-semibold">{formatTanggal(r.tanggal)}</span>
+                      <span className="block text-sm text-tinta-redup tabular-nums">{formatAngka(r.porsi)} porsi</span>
+                    </span>
+                    <Rupiah nilai={r.untung} />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </Kartu>
+        )}
+      </fieldset>
     </KerangkaHalaman>
   );
 }
