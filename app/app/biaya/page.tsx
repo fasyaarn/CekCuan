@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { Kartu, KerangkaHalaman } from "@/components/ui";
+import { KerangkaHalaman, Memuat } from "@/components/ui";
 import { dariBiayaTetap } from "@/lib/biaya/jawaban";
 import { ambilBiayaTetap } from "@/lib/supabase/biaya";
 import { buatClientServer } from "@/lib/supabase/server";
@@ -13,8 +13,8 @@ export default function HalamanBiaya() {
   return (
     <Suspense
       fallback={
-        <KerangkaHalaman judul="Biaya tersembunyi" kembaliKe="/app">
-          <Kartu judul="Memuat biaya kamu..." />
+        <KerangkaHalaman judul="Biaya tersembunyi" kembaliKe="/app/usaha" lebar>
+          <Memuat teks="Memuat biaya kamu" />
         </KerangkaHalaman>
       }
     >

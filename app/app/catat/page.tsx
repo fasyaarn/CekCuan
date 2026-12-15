@@ -48,7 +48,7 @@ async function IsiCatat() {
 
 function BelumSiap({ judul, keterangan, href, tombol }: { judul: string; keterangan: string; href: string; tombol: string }) {
   return (
-    <KerangkaHalaman judul="Catat jualan" kembaliKe="/app">
+    <KerangkaHalaman judul="Catat jualan" kembaliKe="/app" lebar>
       <Kartu judul={judul} keterangan={keterangan}>
         <Link href={href} className={kelasTombol("utama", "normal", true)}>
           {tombol}

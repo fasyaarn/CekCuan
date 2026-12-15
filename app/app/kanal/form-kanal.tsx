@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useTransition, type ReactNode } from "react";
-import { IkonTambah, InputAngka, InputTeks, Kartu, KerangkaHalaman, Rupiah, Tombol } from "@/components/ui";
+import { IkonTambah, InputAngka, InputTeks, Kartu, KerangkaHalaman, Kisi, Rupiah, Tombol } from "@/components/ui";
 import {
   MAKS_KANAL,
   kanalKosong,
@@ -91,7 +91,8 @@ export function FormKanal({ awal, masihContoh }: { awal: IsianProfil; masihConto
     <KerangkaHalaman
       judul="Kanal jualan"
       keterangan="Potongan di tiap tempat kamu jualan. Dipakai untuk menghitung harga per kanal."
-      kembaliKe="/app"
+      kembaliKe="/app/usaha"
+      lebar
       aksiBawah={
         <Tombol penuh onClick={simpan} disabled={sedangSimpan}>
           {sedangSimpan ? "Menyimpan..." : "Simpan kanal"}
@@ -105,7 +106,7 @@ export function FormKanal({ awal, masihContoh }: { awal: IsianProfil; masihConto
         </p>
       )}
 
-      <Kartu>
+      <Kartu className="md:max-w-md">
         <InputAngka
           label="Mau untung berapa per porsi?"
           nilai={isian.targetUntung}
@@ -118,30 +119,32 @@ export function FormKanal({ awal, masihContoh }: { awal: IsianProfil; masihConto
         />
       </Kartu>
 
-      {isian.kanal.map((k) =>
-        dihapus.has(k.id) ? (
-          <Kartu
-            key={k.id}
-            judul={<span className="text-tinta-redup line-through">{k.nama || "Kanal"}</span>}
-            keterangan="Dihapus saat kamu menyimpan. Harga dan catatan jualan di kanal ini ikut terhapus."
-            aksi={
-              <Tombol varian="hantu" ukuran="kecil" onClick={() => batalHapus(k.id)}>
-                Batal hapus
-              </Tombol>
-            }
-          />
-        ) : (
-          <KartuKanal
-            key={k.id}
-            kanal={k}
-            indeks={indeksKirim.get(k.id)!}
-            galat={galat}
-            bisaDihapus={aktif.length > 1}
-            onUbah={(kolom, nilai) => ubahKanal(k.id, kolom, nilai)}
-            onHapus={() => hapus(k)}
-          />
-        ),
-      )}
+      <Kisi>
+        {isian.kanal.map((k) =>
+          dihapus.has(k.id) ? (
+            <Kartu
+              key={k.id}
+              judul={<span className="text-tinta-redup line-through">{k.nama || "Kanal"}</span>}
+              keterangan="Dihapus saat kamu menyimpan. Harga dan catatan jualan di kanal ini ikut terhapus."
+              aksi={
+                <Tombol varian="hantu" ukuran="kecil" onClick={() => batalHapus(k.id)}>
+                  Batal hapus
+                </Tombol>
+              }
+            />
+          ) : (
+            <KartuKanal
+              key={k.id}
+              kanal={k}
+              indeks={indeksKirim.get(k.id)!}
+              galat={galat}
+              bisaDihapus={aktif.length > 1}
+              onUbah={(kolom, nilai) => ubahKanal(k.id, kolom, nilai)}
+              onHapus={() => hapus(k)}
+            />
+          ),
+        )}
+      </Kisi>
 
       {galat.kanal && (
         <p role="alert" className="text-sm font-medium text-merah">
@@ -152,6 +155,7 @@ export function FormKanal({ awal, masihContoh }: { awal: IsianProfil; masihConto
       <Tombol
         varian="kedua"
         penuh
+        className="md:w-auto md:self-start"
         disabled={aktif.length >= MAKS_KANAL}
         onClick={() => setIsian((p) => ({ ...p, kanal: [...p.kanal, kanalKosong()] }))}
       >

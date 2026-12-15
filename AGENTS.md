@@ -29,20 +29,25 @@ Katalog hidup ada di `/design-system` (jalankan `npm run dev`). Cek di sana sebe
 ### Komponen (`@/components/ui`)
 | Komponen | Pakai untuk |
 | --- | --- |
-| `KerangkaHalaman` | Kerangka tiap layar: judul, tombol kembali, konten maks `max-w-md`, aksi utama menempel di bawah |
+| `KerangkaHalaman` | Kerangka tiap layar: judul, tombol kembali, aksi utama menempel di bawah. Beri `lebar` untuk layar berisi banyak data; form pendek biarkan sempit |
+| `tab` di `KerangkaHalaman` | Navigasi utama (bawah di HP, atas di desktop). Hanya untuk Beranda, Harga, Simulasi, Usaha. Layar isian memakai `kembaliKe` dan `aksiBawah`, tanpa tab |
+| `Memuat` | Kerangka saat data dimuat. Jangan menulis "Memuat..." sendiri |
+| `Pilihan` | Pindah antara 2–3 tampilan setara, mis. periode 7 hari / 4 minggu |
+| `Kisi`, `DuaKolom` | Susunan isi layar `lebar`. `Kisi` untuk kartu setara, `DuaKolom` untuk form + ringkasan. Di HP otomatis satu kolom |
 | `Kartu` | Wadah konten. Garis tepi, tanpa bayangan |
 | `Tombol`, `kelasTombol()` | Tombol, dan `<Link>` yang tampil seperti tombol. Satu tombol `utama` per layar |
 | `InputAngka` | **Semua** input uang/angka. Mengembalikan `number` atau `null`, tidak pernah string. `jenis`: `rupiah`, `bulat`, `persen` |
 | `InputTeks` | Input teks biasa |
 | `InputPassword` | Input password, dengan tombol mata untuk melihat isinya |
 | `Rupiah` | **Semua** angka uang di layar. Jangan menulis "Rp" + angka sendiri |
+| `BatangHarga` | Pembagian harga jual: potongan, kemasan, modal, untung. `KunciBatang` dan `TitikBagian` untuk arti warnanya |
 | `BadgeStatus` | Status harga. Selalu warna + ikon + kata (Aman / Tipis / Rugi) |
 | `Ikon*` | Ikon buatan sendiri. Ikon baru ditambah di `components/ui/ikon.tsx`, jangan pakai pustaka ikon |
 
 Format angka untuk tampilan ada di `lib/format.ts` (`formatRupiah`, `formatAngka`). Hitungan tetap lewat `lib/pricing`.
 
 ### Aturan tampilan
-- Mobile-first: desain untuk layar 360–400px dulu, target sentuh minimal 44px.
+- Mobile-first: desain untuk layar 360–400px dulu, target sentuh minimal 44px. Lalu cek di 1280px: jangan biarkan kolom HP di tengah layar kosong.
 - Komponen dibuat sendiri; jangan pasang UI kit atau template (aturan lomba).
 - Bahasa: Indonesia sehari-hari, sapaan "kamu", huruf kapital hanya di awal kalimat. Tombol pakai kata kerja yang jelas ("Simpan harga", bukan "Submit").
 - Pesan galat menjelaskan cara memperbaiki: "Isi komisi. Tulis 0 kalau tidak ada.", bukan "Input tidak valid".

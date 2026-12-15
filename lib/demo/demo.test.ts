@@ -25,7 +25,12 @@ describe("contoh usaha", () => {
     expect(geprek.modalBahan).toBe(MODAL_BAHAN_GEPREK);
     expect(geprek.hpp).toBe(HPP_GEPREK);
     const ojol = geprek.kanal.find((k) => k.kanal.id === "ojol")!;
-    expect(ojol.terpasang).toEqual({ harga: 17_000, untung: 100, status: "kuning" });
+    expect(ojol.terpasang).toMatchObject({
+      harga: 17_000,
+      untung: 100,
+      status: "kuning",
+      rincian: { hargaJual: 17_000, komisi: 3_400, kemasan: 1_500, hpp: 12_000, untung: 100 },
+    });
     expect(ojol.hargaMinimal).toBe(21_000);
   });
 

@@ -269,3 +269,41 @@ export function salinContoh(id: IdContoh): DataDemo {
   if (!contoh) throw new Error(`Contoh "${id}" tidak ada`);
   return structuredClone(contoh.data);
 }
+
+/** Porsi per hari di tiap kanal (urutan daftar kanal) untuk tiap urutan menu. */
+const PORSI_CONTOH = [
+  [12, 6, 18],
+  [5, 3, 8],
+  [10, 4, 6],
+];
+/** Ramai-sepinya 27 hari sebelum hari ini, dalam persen. Tiap baris berakhir di hari yang sama dengan hari ini. */
+const RAMAI_CONTOH = [
+  ...[70, 80, 60, 95, 110, 100, 75],
+  ...[75, 85, 65, 100, 115, 110, 80],
+  ...[70, 90, 70, 105, 120, 115, 85],
+  ...[80, 95, 70, 110, 130, 120],
+];
+
+/**
+ * Contoh yang siap dipakai di demo: ditambah catatan jualan empat minggu terakhir, supaya rekapan
+ * beranda langsung berisi. Hari ini sengaja kosong, untuk dicoba pengunjung.
+ */
+export function mulaiContoh(id: IdContoh, hariIni: string): DataDemo {
+  const data = salinContoh(id);
+  data.catatan = RAMAI_CONTOH.map((persen, i): CatatanJualan => {
+    const tanggal = new Date(`${hariIni}T00:00:00Z`);
+    tanggal.setUTCDate(tanggal.getUTCDate() - (RAMAI_CONTOH.length - i));
+    return {
+      id: `contoh-${i + 1}`,
+      tanggal: tanggal.toISOString().slice(0, 10),
+      items: data.menu.flatMap((m, mi) =>
+        data.kanal.map((k, ki) => ({
+          menuId: m.id,
+          kanalId: k.id,
+          jumlah: Math.max(1, Math.round(((PORSI_CONTOH[mi]?.[ki] ?? 4) * persen) / 100)),
+        })),
+      ),
+    };
+  }).reverse();
+  return data;
+}

@@ -2,6 +2,7 @@
 
 import { useState, useTransition, type ReactNode } from "react";
 import {
+  DuaKolom,
   IkonTambah,
   InputAngka,
   InputTeks,
@@ -131,30 +132,8 @@ export function WizardBiaya({ awal, sudahPernahIsi }: { awal: Jawaban; sudahPern
     lainnya: "Tidak ada",
   };
 
-  return (
-    <KerangkaHalaman
-      judul={JUDUL[langkah].judul}
-      keterangan={JUDUL[langkah].keterangan}
-      kembaliKe="/app"
-      aksiBawah={
-        <div className="flex gap-3">
-          {indeks > 0 && (
-            <Tombol varian="kedua" onClick={() => pindah(indeks - 1)} disabled={sedangSimpan}>
-              Kembali
-            </Tombol>
-          )}
-          {terakhir ? (
-            <Tombol penuh onClick={simpan} disabled={sedangSimpan}>
-              {sedangSimpan ? "Menyimpan..." : "Simpan biaya"}
-            </Tombol>
-          ) : (
-            <Tombol penuh onClick={lanjut}>
-              Lanjut
-            </Tombol>
-          )}
-        </div>
-      }
-    >
+  const isi = (
+    <>
       <Kemajuan ke={indeks + 1} dari={LANGKAH.length} />
 
       {langkah === "jualan" && (
@@ -354,6 +333,35 @@ export function WizardBiaya({ awal, sudahPernahIsi }: { awal: Jawaban; sudahPern
           {hasil.galat}
         </p>
       )}
+    </>
+  );
+
+  return (
+    <KerangkaHalaman
+      judul={JUDUL[langkah].judul}
+      keterangan={JUDUL[langkah].keterangan}
+      kembaliKe="/app/usaha"
+      lebar={!terakhir}
+      aksiBawah={
+        <div className="flex gap-3">
+          {indeks > 0 && (
+            <Tombol varian="kedua" onClick={() => pindah(indeks - 1)} disabled={sedangSimpan}>
+              Kembali
+            </Tombol>
+          )}
+          {terakhir ? (
+            <Tombol penuh onClick={simpan} disabled={sedangSimpan}>
+              {sedangSimpan ? "Menyimpan..." : "Simpan biaya"}
+            </Tombol>
+          ) : (
+            <Tombol penuh onClick={lanjut}>
+              Lanjut
+            </Tombol>
+          )}
+        </div>
+      }
+    >
+      {terakhir ? isi : <DuaKolom menempel kiri={isi} kanan={<SejauhIni daftar={semua} />} />}
     </KerangkaHalaman>
   );
 }
@@ -390,6 +398,30 @@ function Pratinjau({ label, nilai }: { label: string; nilai: number | null }) {
       <span className="text-base">{label} per porsi</span>
       <Rupiah nilai={nilai} ukuran="sedang" />
     </div>
+  );
+}
+
+/** Total berjalan di samping pertanyaan. Di HP disembunyikan: tiap langkah sudah punya pratinjau sendiri. */
+function SejauhIni({ daftar }: { daftar: BiayaTetap[] }) {
+  const terhitung = daftar.filter((b) => totalPerPorsi([b]) !== null);
+  const total = totalPerPorsi(terhitung);
+  return (
+    <Kartu judul="Biaya per porsi sejauh ini" className="hidden lg:block">
+      {total === null ? (
+        <p className="text-base text-tinta-redup">Isi jumlah porsi dan satu biaya, totalnya muncul di sini.</p>
+      ) : (
+        <>
+          <Rupiah nilai={total} ukuran="besar" />
+          <ul className="mt-4 flex flex-col divide-y divide-garis border-t border-garis">
+            {terhitung.map((b) => (
+              <Baris key={b.id} label={labelBiaya(b)}>
+                <Rupiah nilai={totalPerPorsi([b]) ?? 0} />
+              </Baris>
+            ))}
+          </ul>
+        </>
+      )}
+    </Kartu>
   );
 }
 

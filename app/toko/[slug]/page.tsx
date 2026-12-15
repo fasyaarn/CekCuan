@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { Kartu, KerangkaHalaman } from "@/components/ui";
+import { Kartu, KerangkaHalaman, Memuat } from "@/components/ui";
 import type { Etalase } from "@/lib/etalase/pesan";
 import { buatClientServer } from "@/lib/supabase/server";
 import { Pesanan } from "./pesanan";
@@ -11,8 +11,8 @@ export default function HalamanToko({ params }: PageProps<"/toko/[slug]">) {
   return (
     <Suspense
       fallback={
-        <KerangkaHalaman judul="Menu">
-          <Kartu judul="Memuat menu..." />
+        <KerangkaHalaman judul="Menu" lebar>
+          <Memuat teks="Memuat menu" kartu={4} baris={1} />
         </KerangkaHalaman>
       }
     >

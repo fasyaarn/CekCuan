@@ -15,6 +15,16 @@ export function formatRupiah(n: number): string {
   return n < 0 ? `−Rp${angka.format(-n)}` : `Rp${angka.format(n)}`;
 }
 
+/** Angka pendek untuk label grafik: 850 → "850", 215400 → "215rb", -1250000 → "−1,3jt". */
+export function formatPendek(n: number): string {
+  const mutlak = Math.abs(n);
+  const tanda = n < 0 ? "−" : "";
+  if (mutlak < 1_000) return tanda + angka.format(mutlak);
+  // 999.500 ke atas dibulatkan jadi 1jt, bukan "1.000rb".
+  if (mutlak < 999_500) return `${tanda}${angka.format(Math.round(mutlak / 1_000))}rb`;
+  return `${tanda}${angka.format(Math.round(mutlak / 100_000) / 10)}jt`;
+}
+
 /** Batas digit supaya angka tidak melewati batas aman JavaScript. */
 const MAKS_DIGIT = 12;
 

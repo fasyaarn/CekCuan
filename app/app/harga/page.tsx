@@ -1,10 +1,11 @@
 import { Suspense } from "react";
-import { Kartu, KerangkaHalaman } from "@/components/ui";
+import { DaftarHarga } from "@/components/harga/daftar-harga";
+import { KerangkaHalaman, Memuat } from "@/components/ui";
 import { ringkasUsaha } from "@/lib/demo/ringkasan";
 import { ambilDataHarga } from "@/lib/supabase/harga";
 import { buatClientServer } from "@/lib/supabase/server";
 import { wajibMasuk } from "@/lib/supabase/sesi";
-import { DaftarHarga } from "./daftar-harga";
+import { simpanHarga } from "./aksi";
 
 export const metadata = { title: "Harga per kanal" };
 
@@ -14,9 +15,10 @@ export default function HalamanHarga() {
     <KerangkaHalaman
       judul="Harga per kanal"
       keterangan="Harga minimal tiap menu di tiap kanal, dan apakah harga yang kamu pasang sudah aman."
-      kembaliKe="/app"
+      tab={{ dasar: "/app", aktif: "harga" }}
+      lebar
     >
-      <Suspense fallback={<Kartu judul="Menghitung harga kamu..." />}>
+      <Suspense fallback={<Memuat teks="Menghitung harga kamu" baris={4} />}>
         <IsiHarga />
       </Suspense>
     </KerangkaHalaman>
@@ -34,6 +36,8 @@ async function IsiHarga() {
       target={data.usaha.targetUntungPerPorsi}
       adaKanal={data.kanal.length > 0}
       adaBiaya={data.biayaTetap.length > 0}
+      dasar="/app"
+      simpanHarga={simpanHarga}
     />
   );
 }

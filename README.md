@@ -20,7 +20,7 @@ CekCuan menghitung mundur dari potongan tiap kanal. Untuk untung Rp3.000 per por
 
 ## Coba tanpa daftar
 
-Buka halaman depan, tekan **Coba demo**, lalu pilih usaha contoh: ayam geprek, kedai kopi, atau seblak. Semua usaha contoh fiktif. Data demo hanya disimpan di browser.
+Buka halaman depan, tekan **Coba demo**, lalu pilih usaha contoh: ayam geprek, kedai kopi, atau seblak. Semua usaha contoh fiktif dan sudah berisi catatan jualan empat minggu, jadi rekapan di Beranda langsung terlihat. Data demo hanya disimpan di browser.
 
 ## Fitur
 
@@ -29,9 +29,10 @@ Buka halaman depan, tekan **Coba demo**, lalu pilih usaha contoh: ayam geprek, k
 | Menu, bahan, dan modal per porsi | `/demo/menu` | `/app/menu` |
 | Biaya tersembunyi: gas, listrik, tenaga, alat | Dari usaha contoh | `/app/biaya` |
 | Kanal jualan: komisi, pajak, kemasan, target untung | Dari usaha contoh | `/app/kanal` |
-| Harga minimal per kanal dan status Aman, Tipis, atau Rugi | `/demo` | `/app/harga` |
+| Harga minimal per kanal dan status Aman, Tipis, atau Rugi | `/demo/harga` | `/app/harga` |
 | Catat jualan harian dan untung riil | `/demo/catat` | `/app/catat` |
-| Simulasi promo | – | `/app/promo` |
+| Beranda: rekapan untung 7 hari atau 4 minggu, per kanal, per menu, dan harga yang perlu dinaikkan | `/demo` | `/app` |
+| Simulasi promo dan bahan naik | `/demo/simulasi` | `/app/simulasi` |
 | Etalase publik dengan pesanan lewat WhatsApp | – | `/app/etalase`, tampil di `/toko/[alamat]` |
 
 CekCuan bukan aplikasi kasir: tidak ada transaksi satu per satu, pembayaran, atau struk.
@@ -120,13 +121,18 @@ app/
   app/              halaman untuk akun
   toko/[slug]/      etalase publik
   design-system/    katalog komponen
-components/         komponen bersama
+components/
+  ui/               komponen dasar (dipakai semua layar)
+  beranda/ …        layar yang dipakai bersama oleh demo dan akun
 lib/
   types.ts          bentuk data bersama
   pricing/          semua rumus harga
-  demo/             usaha contoh, ringkasan, dan catatan jualan
+  demo/             usaha contoh, ringkasan, catatan jualan, dan rekapan beranda
+  harga/            isian harga dan pembagian harga untuk digambar
+  simulasi/         simulasi harga bahan naik
   supabase/         baca data dan sesi login
 supabase/migrations/  skema database dan aturan akses
+docs/plans/         rencana fitur
 ```
 
 ## Keamanan data
@@ -147,6 +153,6 @@ Aturan yang sama untuk kami dan AI ditulis di [`AGENTS.md`](AGENTS.md), misalnya
 | | Fitur utama |
 | --- | --- |
 | **Fasya** | Database dan login, mesin hitung harga, biaya tersembunyi, kanal, harga per kanal, etalase, simulasi promo |
-| **Zikri** | Design system, halaman depan, mode demo, menu dan bahan, catat jualan |
+| **Zikri** | Design system, halaman depan, mode demo, menu dan bahan, catat jualan, rekapan beranda, simulasi bahan naik |
 
 Riwayat perubahan ada di [`CHANGELOG.md`](CHANGELOG.md).

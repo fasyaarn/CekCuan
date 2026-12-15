@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { Kartu, KerangkaHalaman, kelasTombol } from "@/components/ui";
+import { Kartu, KerangkaHalaman, Memuat, kelasTombol, type IdTab } from "@/components/ui";
 import type { DataDemo } from "@/lib/demo/contoh";
 import { simpanDemo } from "@/lib/demo/penyimpanan";
 import { useDataDemo } from "@/lib/demo/use-data-demo";
@@ -10,19 +10,20 @@ import { useDataDemo } from "@/lib/demo/use-data-demo";
 export function DenganDataDemo({
   judul,
   kembaliKe,
+  tab,
   children,
 }: {
   judul: string;
-  kembaliKe: string;
+  /** Untuk layar isian. Layar utama memakai `tab`. */
+  kembaliKe?: string;
+  tab?: IdTab;
   children: (data: DataDemo) => ReactNode;
 }) {
   const data = useDataDemo();
   if (data === undefined) {
     return (
-      <KerangkaHalaman judul={judul} kembaliKe={kembaliKe}>
-        <p className="sr-only" role="status">
-          Membuka data demo
-        </p>
+      <KerangkaHalaman judul={judul} kembaliKe={kembaliKe} tab={tab && { dasar: "/demo", aktif: tab }} lebar>
+        <Memuat teks="Membuka data demo" />
       </KerangkaHalaman>
     );
   }

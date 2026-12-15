@@ -6,19 +6,28 @@
 export { Tombol, kelasTombol, type VarianTombol, type UkuranTombol } from "./tombol";
 export { Kartu } from "./kartu";
 export { BadgeStatus, labelStatus } from "./badge-status";
+export { BatangHarga, KunciBatang, TitikBagian, type PropsBatangHarga } from "./batang-harga";
 export { Rupiah, type UkuranRupiah } from "./rupiah";
 export { InputAngka, type JenisAngka } from "./input-angka";
 export { InputTeks } from "./input-teks";
 export { Bidang } from "./bidang";
-export { KerangkaHalaman } from "./halaman";
+export { DuaKolom, KerangkaHalaman, Kisi } from "./halaman";
+export { Memuat } from "./memuat";
+export { Pilihan } from "./pilihan";
+export { type IdTab, type PropsTab } from "./tab";
 export { InputPassword } from "./input-password";
 export {
   IkonCentang,
   IkonSeru,
   IkonSilang,
   IkonKembali,
+  IkonBuka,
   IkonTambah,
   IkonMata,
   IkonMataTertutup,
+  IkonBeranda,
+  IkonHarga,
+  IkonSimulasi,
+  IkonUsaha,
 } from "./ikon";
 export { gabung } from "./gabung";

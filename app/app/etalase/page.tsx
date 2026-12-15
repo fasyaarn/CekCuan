@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { Kartu, KerangkaHalaman } from "@/components/ui";
+import { KerangkaHalaman, Memuat } from "@/components/ui";
 import { ambilProfilKanal } from "@/lib/supabase/kanal";
 import { buatClientServer } from "@/lib/supabase/server";
 import { wajibMasuk } from "@/lib/supabase/sesi";
@@ -12,9 +12,10 @@ export default function HalamanEtalase() {
     <KerangkaHalaman
       judul="Etalase"
       keterangan="Halaman menu yang bisa kamu bagikan. Pembeli memesan lewat WhatsApp."
-      kembaliKe="/app"
+      kembaliKe="/app/usaha"
+      lebar
     >
-      <Suspense fallback={<Kartu judul="Memuat etalase kamu..." />}>
+      <Suspense fallback={<Memuat teks="Memuat etalase kamu" baris={4} />}>
         <IsiEtalase />
       </Suspense>
     </KerangkaHalaman>

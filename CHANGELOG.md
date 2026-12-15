@@ -14,6 +14,10 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/).
 ## [Belum Dirilis]
 
 ### Ditambahkan
+- Beranda menjadi dashboard rekapan 7 hari atau 4 minggu: untung, uang dari pembeli, porsi terjual, grafik untung, ke mana uangnya pergi, untung per kanal dan per menu, harga yang perlu dinaikkan, dan perkiraan untung yang bisa ditambah. Akun baru melihat langkah persiapannya. (Zikri)
+- Simulasi bahan naik: lihat harga mana yang jadi tipis atau rugi kalau satu bahan naik, sebelum mengubah data. (Zikri)
+- Mode demo: contoh langsung berisi catatan empat minggu, harga per kanal bisa diubah, dan simulasi promo tersedia. (Zikri)
+- Halaman tidak ditemukan dan halaman galat dengan bahasa CekCuan. (Zikri)
 - Keep-alive Supabase: GitHub Actions memanggil fungsi kecil `keep_alive()` di database tiap hari (bisa juga dijalankan manual dari tab Actions), supaya proyek Supabase gratis tidak dijeda saat juri membuka aplikasi. Fungsi itu hanya menjawab angka 1 dan tidak membaca tabel; pengunjung tanpa login tetap tidak bisa mengakses data. (Fasya)
 - Changelog ini. (Zikri)
 - Design system dan komponen dasar: warna nila dengan warna status hijau/kuning/merah, huruf Plus Jakarta Sans, tombol, kartu, input angka rupiah/persen yang ramah HP, badge status harga, tampilan angka rupiah, dan kerangka halaman mobile. Katalognya bisa dilihat di `/design-system`. (Zikri)
@@ -39,10 +43,16 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/).
 - F7 Etalase digital: atur nama usaha, alamat, nomor WhatsApp, dan kanal harga di `/app/etalase`, lalu bagikan `/toko/[alamat]`. Pembeli tanpa login memilih jumlah, melihat total, dan mengirim pesanan lewat WhatsApp. Etalase mati sampai diaktifkan, dan yang terbaca publik hanya nama usaha, nomor WA, nama menu, dan harga jual (lewat fungsi database `ambil_etalase`). **Perlu menerapkan migrasi `etalase`.** Dikerjakan Fasya, menggantikan Zikri.
 
 ### Diubah
+- Navigasi utama Beranda, Harga, Simulasi, dan Usaha: di bawah layar pada HP, di atas pada desktop. Pengaturan menu, biaya, kanal, dan etalase pindah ke Usaha. `/app/promo` menjadi `/app/simulasi`. (Zikri)
+- Kerangka pemuatan menggantikan teks "Memuat...". (Zikri)
+- Tampilan desktop: beranda, harga, promo, kanal, menu, catat, biaya, etalase, toko, dan demo memakai lebar layar dengan beberapa kolom. Ringkasan modal, untung, dan biaya ikut terlihat di samping isian. Di HP susunannya tetap satu kolom. (Zikri)
+- Harga jual sekarang digambar sebagai batang: berapa yang habis untuk potongan kanal, kemasan, dan modal, dan berapa yang jadi untung. Kalau rugi, bagian yang belum tertutup terlihat merah. Ada di harga per kanal, demo, simulasi promo (dibandingkan dengan tanpa promo), dan halaman depan. Kartu menu di demo dan akun sekarang satu komponen. (Zikri)
 - F6: menu yang belum punya harga sama sekali bisa langsung diisi lewat tombol "Pakai harga minimal" (sekali klik, tersimpan di semua kanal), dan tetap bisa diubah lewat "Ubah harga". (Fasya)
 - Nama aplikasi berganti dari Harga Aman menjadi CekCuan, di aplikasi, dokumen, dan nama package. (Zikri)
 
 ### Diperbaiki
+- Angka rugi di simulasi dan rincian harga sekarang benar-benar merah; sebelumnya tampil hitam. (Zikri)
+- Tombol "Simpan harga" tidak lagi keluar dari layar HP kecil saat bersebelahan dengan tombol lain. (Zikri)
 - Halaman yang butuh login (`/masuk`, `/app`) tidak lagi memunculkan galat `Date.now()` di mode dev, dan peringatan hydration karena ekstensi browser di `<html>` dibungkam. (Fasya)
 - Tombol "Coba demo" tidak lagi berujung error saat Supabase belum disetel. Demo pindah ke `/demo`, terpisah dari area `/app` yang butuh login. (Zikri)
 

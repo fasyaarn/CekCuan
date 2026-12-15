@@ -23,7 +23,7 @@ export function BadgeStatus({ status, className }: { status: StatusHarga; classN
   return (
     <span
       className={gabung(
-        "inline-flex h-7 items-center gap-1 rounded-full pl-2 pr-3 text-sm font-bold",
+        "inline-flex h-7 items-center gap-1 rounded-full pl-2 pr-3 text-sm font-bold transition-colors duration-200",
         kelas,
         className,
       )}

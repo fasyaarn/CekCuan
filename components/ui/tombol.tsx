@@ -26,11 +26,12 @@ export function kelasTombol(
   penuh = false,
 ): string {
   return gabung(
-    "inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-kontrol font-semibold",
+    "inline-flex select-none items-center justify-center gap-2 whitespace-nowrap rounded-kontrol font-semibold",
     "transition-colors disabled:pointer-events-none disabled:opacity-50",
     varian[v],
     ukuran[u],
-    penuh && "w-full",
+    // Tombol penuh boleh menyusut, supaya muat di sebelah tombol lain (mis. Batal).
+    penuh ? "w-full min-w-0 shrink" : "shrink-0",
   );
 }
 

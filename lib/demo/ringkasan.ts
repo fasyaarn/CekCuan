@@ -2,7 +2,13 @@
  * Ringkasan satu usaha untuk layar: HPP tiap menu, harga minimal dan status tiap kanal.
  * Semua angka dihitung lewat lib/pricing; file ini hanya menyusunnya.
  */
-import { cekKesehatanHarga, hargaSaran, hitungBiayaTersembunyi, hitungModalBahan } from "../pricing";
+import {
+  cekKesehatanHarga,
+  hargaSaran,
+  hitungBiayaTersembunyi,
+  hitungModalBahan,
+  type RincianUntung,
+} from "../pricing";
 import type { Bahan, BiayaTetap, Kanal, Menu, Rupiah, Satuan, StatusHarga, Usaha } from "../types";
 
 /**
@@ -22,7 +28,7 @@ export interface BarisKanal {
   /** Harga minimal yang sudah dibulatkan, siap dipasang. */
   hargaMinimal: Rupiah;
   /** Kosong kalau harga di kanal ini belum diisi. */
-  terpasang?: { harga: Rupiah; untung: Rupiah; status: StatusHarga };
+  terpasang?: { harga: Rupiah; untung: Rupiah; status: StatusHarga; rincian: RincianUntung };
 }
 
 export interface BarisBahan {
@@ -82,8 +88,8 @@ export function ringkasUsaha(data: DataRingkasan): RingkasanUsaha {
         const harga = m.hargaTerpasang?.[k.id];
         const baris: BarisKanal = { kanal: k, hargaMinimal: hargaSaran(hpp, k, target) };
         if (harga !== undefined) {
-          const { untung, status } = cekKesehatanHarga(harga, hpp, k, target);
-          baris.terpasang = { harga, untung, status };
+          const { status, ...rincian } = cekKesehatanHarga(harga, hpp, k, target);
+          baris.terpasang = { harga, untung: rincian.untung, status, rincian };
           hitungStatus[status] += 1;
         }
         return baris;
