@@ -74,6 +74,17 @@ async function IsiBeranda() {
         </Kartu>
       )}
 
+      {menu.length > 0 && profil.kanal.length > 0 && (
+        <Kartu
+          judul="Catat jualan"
+          keterangan="Tulis berapa porsi yang terjual hari ini, lalu lihat untung riilnya."
+        >
+          <Link href="/app/catat" className={kelasTombol("kedua", "normal", true)}>
+            Catat jualan hari ini
+          </Link>
+        </Kartu>
+      )}
+
       {profil.kanal.length > 0 && (
         <Kartu
           judul="Simulasi promo"

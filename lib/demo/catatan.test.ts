@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { catatanPada, formatTanggal, hariIni, hitungUntungRiil, riwayatCatatan, simpanCatatanHari } from "./catatan";
+import { catatanPada, formatTanggal, hariIni, hitungUntungRiil, periksaCatatan, riwayatCatatan, simpanCatatanHari } from "./catatan";
 import { salinContoh } from "./contoh";
 
 // Geprek: HPP Rp12.000, semua kanal Rp17.000, target untung Rp3.000.
@@ -80,5 +80,23 @@ describe("tanggal", () => {
   it("hari ini memakai tanggal lokal, dan ditulis lengkap dalam bahasa Indonesia", () => {
     expect(hariIni(new Date(2026, 11, 1, 23, 30))).toBe("2026-12-01");
     expect(formatTanggal("2026-12-11")).toBe("Jumat, 11 Desember 2026");
+  });
+});
+
+describe("periksa catatan", () => {
+  const item = (jumlah: number) => [{ menuId: "geprek", kanalId: "wa", jumlah }];
+
+  it("menerima hari ini dan sebelumnya, menolak tanggal yang belum lewat atau tidak ada", () => {
+    expect(periksaCatatan("2026-12-15", item(5), "2026-12-15")).toBeNull();
+    expect(periksaCatatan("2026-12-01", [], "2026-12-15")).toBeNull();
+    expect(periksaCatatan("2026-12-16", item(5), "2026-12-15")).toMatch("belum lewat");
+    for (const t of ["", "2026-02-30", "15-12-2026"]) {
+      expect(periksaCatatan(t, item(5), "2026-12-15")).toMatch("Pilih tanggal");
+    }
+  });
+
+  it("menolak jumlah porsi yang tidak wajar", () => {
+    expect(periksaCatatan("2026-12-15", item(10_000), "2026-12-15")).toBeNull();
+    expect(periksaCatatan("2026-12-15", item(10_001), "2026-12-15")).toMatch("10.000");
   });
 });
