@@ -1,36 +1,152 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CekCuan
 
-## Getting Started
+CekCuan membantu UMKM kuliner rumahan menentukan harga jual di tiap kanal (jual langsung, WhatsApp, ojol) **sebelum** harga itu dipasang, supaya tidak rugi tanpa sadar.
 
-First, run the development server:
+Dibuat oleh Fasya dan Zikri untuk Web Application Competition TECHCOMFEST 2027, sub-tema Economy & Digital Empowerment (SDG 8).
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Masalah yang diselesaikan
+
+Banyak penjual memasang satu harga untuk semua kanal. Contoh seporsi ayam geprek dengan modal Rp12.000, dijual Rp17.000 di ojol:
+
+| | |
+| --- | ---: |
+| Harga jual | Rp17.000 |
+| Komisi ojol (contoh 20%) | −Rp3.400 |
+| Kemasan | −Rp1.500 |
+| Modal per porsi, termasuk gas, listrik, dan tenaga | −Rp12.000 |
+| **Untung** | **Rp100** |
+
+CekCuan menghitung mundur dari potongan tiap kanal. Untuk untung Rp3.000 per porsi, geprek ini perlu dijual minimal Rp15.000 secara langsung, Rp16.500 lewat WhatsApp, dan Rp21.000 di ojol.
+
+## Coba tanpa daftar
+
+Buka halaman depan, tekan **Coba demo**, lalu pilih usaha contoh: ayam geprek, kedai kopi, atau seblak. Semua usaha contoh fiktif. Data demo hanya disimpan di browser.
+
+## Fitur
+
+| Fitur | Mode demo | Akun |
+| --- | --- | --- |
+| Menu, bahan, dan modal per porsi | `/demo/menu` | `/app/menu` |
+| Biaya tersembunyi: gas, listrik, tenaga, alat | Dari usaha contoh | `/app/biaya` |
+| Kanal jualan: komisi, pajak, kemasan, target untung | Dari usaha contoh | `/app/kanal` |
+| Harga minimal per kanal dan status Aman, Tipis, atau Rugi | `/demo` | `/app/harga` |
+| Catat jualan harian dan untung riil | `/demo/catat` | `/app/catat` |
+| Simulasi promo | – | `/app/promo` |
+| Etalase publik dengan pesanan lewat WhatsApp | – | `/app/etalase`, tampil di `/toko/[alamat]` |
+
+CekCuan bukan aplikasi kasir: tidak ada transaksi satu per satu, pembayaran, atau struk.
+
+## Cara menghitung harga
+
+```
+harga minimal = (modal + kemasan + biaya tetap per transaksi + target untung)
+                ÷ (1 − komisi% − pajak%)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- Hasilnya dibulatkan ke atas ke kelipatan Rp500.
+- Semua uang disimpan dan dihitung sebagai rupiah bulat.
+- Status **Aman** berarti untung mencapai target, **Tipis** berarti untung di bawah target, dan **Rugi** berarti impas atau minus.
+- Simulasi promo menganggap komisi dihitung dari harga setelah diskon.
+- Untung pada catatan jualan lama dihitung dari harga dan modal yang berlaku sekarang.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Semua rumus ada di [`lib/pricing`](lib/pricing) dan diuji dengan Vitest. Angka komisi di aplikasi hanya contoh dan bisa diubah, karena tarif tiap platform bisa berbeda dan berubah.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Menjalankan di komputer sendiri
 
-## Learn More
+Butuh Node.js 22.12 atau lebih baru.
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+git clone https://github.com/fasyaarn/CekCuan.git
+cd CekCuan
+npm ci
+npm run dev
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Buka [http://localhost:3000](http://localhost:3000). Halaman depan dan mode demo langsung bisa dipakai tanpa database.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Mengaktifkan akun dan etalase
 
-## Deploy on Vercel
+Halaman `/masuk`, `/app`, dan `/toko` butuh proyek [Supabase](https://supabase.com).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Buat proyek Supabase, lalu buat file `.env.local` di folder utama:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+   ```
+   NEXT_PUBLIC_SUPABASE_URL=https://<id-proyek>.supabase.co
+   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=<publishable key>
+   ```
+
+2. Terapkan semua migrasi di `supabase/migrations`:
+
+   ```bash
+   npx supabase login
+   npx supabase link --project-ref <id-proyek>
+   npx supabase db push --remote
+   ```
+
+   Migrasi `tutup_fungsi_rls_auto_enable` menganggap fungsi `rls_auto_enable()` sudah ada di proyek. Kalau `db push` berhenti karena fungsi itu tidak ditemukan, migrasi tersebut tidak diperlukan. Tandai sebagai selesai, lalu ulangi `db push`:
+
+   ```bash
+   npx supabase migration repair --remote --status applied 20261202071609
+   ```
+
+3. Di pengaturan Auth Supabase, matikan konfirmasi email supaya akun baru langsung aktif.
+4. Jalankan ulang `npm run dev`.
+
+### Perintah
+
+| Perintah | Kegunaan |
+| --- | --- |
+| `npm run dev` | Server pengembangan |
+| `npm test` | Semua test |
+| `npm run lint` | Cek ESLint |
+| `npm run build` | Build produksi |
+| `npm start` | Menjalankan hasil build |
+
+## Teknologi
+
+- **Next.js 16** (App Router), **React 19**, dan **TypeScript**
+- **Tailwind CSS 4**. Komponen dan ikon dibuat sendiri, tanpa template atau UI kit. Katalognya ada di `/design-system`.
+- **Supabase**: database Postgres dan login
+- **Vitest** untuk test
+- **GitHub Actions** memanggil Supabase tiap hari supaya proyek gratisnya tidak dijeda. Butuh secret `SUPABASE_URL` dan `SUPABASE_PUBLISHABLE_KEY`.
+
+## Struktur folder
+
+```
+app/
+  (landing)/        halaman depan
+  demo/             mode demo tanpa login
+  masuk/            masuk dan daftar
+  app/              halaman untuk akun
+  toko/[slug]/      etalase publik
+  design-system/    katalog komponen
+components/         komponen bersama
+lib/
+  types.ts          bentuk data bersama
+  pricing/          semua rumus harga
+  demo/             usaha contoh, ringkasan, dan catatan jualan
+  supabase/         baca data dan sesi login
+supabase/migrations/  skema database dan aturan akses
+```
+
+## Keamanan data
+
+- **Mode demo:** menu, harga, dan catatan tersimpan di `localStorage` browser dan tidak dikirim ke server.
+- **Akun:** Row Level Security aktif di semua tabel, jadi tiap akun hanya bisa membaca dan mengubah data usahanya sendiri. Isian juga diperiksa ulang di server sebelum disimpan.
+- **Etalase:** mati sampai diaktifkan pemilik. Pengunjung hanya bisa membaca nama usaha, nomor WhatsApp, nama menu, dan harga jual. Modal, resep, dan biaya tidak ikut terbuka.
+- **Password** dikelola Supabase Auth dan tidak disimpan di tabel aplikasi.
+
+## Penggunaan AI
+
+Kami memakai asisten AI untuk membantu menulis kode, test, dan dokumentasi di seluruh bagian aplikasi. Masalah yang diangkat, cakupan fitur, dan pembagian kerja disusun tim di [dokumen rencana](Rencana_CekCuan_TECHCOMFEST_2027.md).
+
+Aturan yang sama untuk kami dan AI ditulis di [`AGENTS.md`](AGENTS.md), misalnya semua hitungan harga harus lewat `lib/pricing` dan tidak boleh memakai template. Aplikasinya sendiri tidak memakai AI dan tidak mengirim data pengguna ke layanan AI.
+
+## Tim
+
+| | Fitur utama |
+| --- | --- |
+| **Fasya** | Database dan login, mesin hitung harga, biaya tersembunyi, kanal, harga per kanal, etalase, simulasi promo |
+| **Zikri** | Design system, halaman depan, mode demo, menu dan bahan, catat jualan |
+
+Riwayat perubahan ada di [`CHANGELOG.md`](CHANGELOG.md).
