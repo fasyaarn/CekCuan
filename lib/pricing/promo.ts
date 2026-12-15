@@ -30,3 +30,33 @@ export function simulasiPromo(
     status: statusHarga(rincian.untung, targetUntung),
   };
 }
+
+/**
+ * Diskon terbesar (persen bulat 0–100) yang masih aman untuk satu harga.
+ * - tidakRugi  : untung masih di atas 0 (bukan merah)
+ * - capaiTarget: untung masih mencapai target (hijau)
+ * null = tanpa diskon pun sudah tidak memenuhi syarat itu.
+ *
+ * Dicek naik dari 0% dan berhenti di persen pertama yang gagal,
+ * supaya pembulatan rupiah tidak membuat hasilnya meloncat.
+ */
+export function batasDiskon(
+  hargaJual: Rupiah,
+  hpp: Rupiah,
+  kanal: Kanal,
+  targetUntung: Rupiah,
+): { tidakRugi: Persen | null; capaiTarget: Persen | null } {
+  let tidakRugi: Persen | null = null;
+  let capaiTarget: Persen | null = null;
+  let masihTarget = true;
+
+  for (let d = 0; d <= 100; d++) {
+    const { status } = simulasiPromo(hargaJual, d, hpp, kanal, targetUntung);
+    if (status === "merah") break;
+    tidakRugi = d;
+    if (masihTarget && status === "hijau") capaiTarget = d;
+    else masihTarget = false;
+  }
+
+  return { tidakRugi, capaiTarget };
+}
