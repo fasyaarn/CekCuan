@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import { Pilihan } from "@/components/menu/bagian";
-import { BadgeStatus, InputAngka, Kartu, Rupiah, kelasTombol } from "@/components/ui";
+import { BadgeStatus, BatangHarga, DuaKolom, InputAngka, Kartu, Rupiah, kelasTombol } from "@/components/ui";
 import type { BarisKanal } from "@/lib/demo/ringkasan";
 import { formatAngka } from "@/lib/format";
 import { batasDiskon, simulasiPromo } from "@/lib/pricing";
@@ -34,10 +34,12 @@ export function SimulatorPromo({
   menu,
   target,
   adaKanal,
+  dasar,
 }: {
   menu: MenuPromo[];
   target: TipeRupiah;
   adaKanal: boolean;
+  dasar: string;
 }) {
   const [menuId, setMenuId] = useState(menu[0]?.id ?? "");
   const menuDipilih = menu.find((m) => m.id === menuId);
@@ -52,7 +54,7 @@ export function SimulatorPromo({
         judul="Atur kanal jualan dulu"
         keterangan="Potongan promo bergantung pada komisi kanalnya. Isi komisi dan kemasan tempat kamu jualan."
       >
-        <Link href="/app/kanal" className={kelasTombol("utama", "normal", true)}>
+        <Link href={`${dasar}/kanal`} className={kelasTombol("utama", "normal", true)}>
           Atur kanal
         </Link>
       </Kartu>
@@ -65,7 +67,7 @@ export function SimulatorPromo({
         judul="Belum ada menu"
         keterangan="Tambahkan menu dan bahannya dulu supaya modal per porsinya bisa dihitung."
       >
-        <Link href="/app/menu/baru" className={kelasTombol("utama", "normal", true)}>
+        <Link href={`${dasar}/menu/baru`} className={kelasTombol("utama", "normal", true)}>
           Tambah menu
         </Link>
       </Kartu>
@@ -89,59 +91,66 @@ export function SimulatorPromo({
   const galat = periksaPromo({ harga, diskon });
 
   return (
-    <>
-      <Kartu judul="Promo yang mau dicek">
-        <div className="flex flex-col gap-4">
-          <Pilihan label="Menu" value={menuId} onChange={(e) => pilihMenu(e.target.value)}>
-            {menu.map((m) => (
-              <option key={m.id} value={m.id}>
-                {m.nama}
-              </option>
-            ))}
-          </Pilihan>
+    <DuaKolom
+      sempit="kiri"
+      menempel
+      kiri={
+        <Kartu judul="Promo yang mau dicek">
+          <div className="flex flex-col gap-4">
+            <Pilihan label="Menu" value={menuId} onChange={(e) => pilihMenu(e.target.value)}>
+              {menu.map((m) => (
+                <option key={m.id} value={m.id}>
+                  {m.nama}
+                </option>
+              ))}
+            </Pilihan>
 
-          <Pilihan label="Kanal" value={kanalId} onChange={(e) => pilihKanal(e.target.value)}>
-            {menuDipilih.kanal.map((b) => (
-              <option key={b.kanal.id} value={b.kanal.id}>
-                {b.kanal.nama}
-              </option>
-            ))}
-          </Pilihan>
+            <Pilihan label="Kanal" value={kanalId} onChange={(e) => pilihKanal(e.target.value)}>
+              {menuDipilih.kanal.map((b) => (
+                <option key={b.kanal.id} value={b.kanal.id}>
+                  {b.kanal.nama}
+                </option>
+              ))}
+            </Pilihan>
 
-          <InputAngka
-            label="Harga normal"
-            nilai={harga}
-            onUbah={setHarga}
-            petunjuk={
-              baris?.terpasang
-                ? "Harga yang sekarang kamu pasang di kanal ini."
-                : "Belum ada harga di kanal ini, jadi diisi harga minimal."
-            }
-            galat={harga === null ? undefined : galat.harga}
-          />
+            <InputAngka
+              label="Harga normal"
+              nilai={harga}
+              onUbah={setHarga}
+              petunjuk={
+                baris?.terpasang
+                  ? "Harga yang sekarang kamu pasang di kanal ini."
+                  : "Belum ada harga di kanal ini, jadi diisi harga minimal."
+              }
+              galat={harga === null ? undefined : galat.harga}
+            />
 
-          <InputAngka
-            label="Diskon yang kamu tanggung"
-            jenis="persen"
-            nilai={diskon}
-            onUbah={setDiskon}
-            petunjuk="Bagian diskon yang dibayar dari uang kamu, bukan dari platform."
-            galat={diskon === null ? undefined : galat.diskon}
-          />
-        </div>
-      </Kartu>
+            <InputAngka
+              label="Diskon yang kamu tanggung"
+              jenis="persen"
+              nilai={diskon}
+              onUbah={setDiskon}
+              petunjuk="Bagian diskon yang dibayar dari uang kamu, bukan dari platform."
+              galat={diskon === null ? undefined : galat.diskon}
+            />
+          </div>
+        </Kartu>
+      }
+      kanan={
+        <>
+          {baris && harga !== null && diskon !== null && Object.keys(galat).length === 0 ? (
+            <Hasil baris={baris} hpp={menuDipilih.hpp} harga={harga} diskon={diskon} target={target} dasar={dasar} />
+          ) : (
+            <Kartu keterangan="Isi harga normal dan besar diskon untuk melihat hasilnya." />
+          )}
 
-      {baris && harga !== null && diskon !== null && Object.keys(galat).length === 0 ? (
-        <Hasil baris={baris} hpp={menuDipilih.hpp} harga={harga} diskon={diskon} target={target} />
-      ) : (
-        <Kartu keterangan="Isi harga normal dan besar diskon untuk melihat hasilnya." />
-      )}
-
-      <p className="px-1 text-sm text-tinta-redup">
-        Hitungan ini menganggap komisi dipotong dari harga setelah diskon. Aturan tiap platform bisa beda, jadi cek
-        lagi di aplikasi mitra kamu.
-      </p>
-    </>
+          <p className="px-1 text-sm text-tinta-redup">
+            Hitungan ini menganggap komisi dipotong dari harga setelah diskon. Aturan tiap platform bisa beda, jadi cek
+            lagi di aplikasi mitra kamu.
+          </p>
+        </>
+      }
+    />
   );
 }
 
@@ -151,12 +160,14 @@ function Hasil({
   harga,
   diskon,
   target,
+  dasar,
 }: {
   baris: BarisKanal;
   hpp: TipeRupiah;
   harga: TipeRupiah;
   diskon: number;
   target: TipeRupiah;
+  dasar: string;
 }) {
   let hasil, tanpaPromo, batas;
   try {
@@ -176,6 +187,11 @@ function Hasil({
 
   const rugi = hasil.untung < 0;
   const selisih = tanpaPromo.untung - hasil.untung;
+  const rincianPromo = { ...hasil, hargaJual: hasil.hargaSetelahDiskon };
+  const skala = Math.max(
+    harga + Math.max(0, -tanpaPromo.untung),
+    hasil.hargaSetelahDiskon + Math.max(0, -hasil.untung),
+  );
 
   return (
     <>
@@ -192,6 +208,18 @@ function Hasil({
               <Rupiah nilai={selisih} /> per porsi.
             </p>
           )}
+        </div>
+
+        {/* Skala sama: batang promo lebih pendek sebesar diskonnya. */}
+        <div className="mt-4 flex flex-col gap-4 border-t border-garis pt-4">
+          <div>
+            <p className="mb-2 text-sm font-semibold">Tanpa promo</p>
+            <BatangHarga rincian={tanpaPromo} status={tanpaPromo.status} skala={skala} legenda={false} />
+          </div>
+          <div>
+            <p className="mb-2 text-sm font-semibold">Dengan promo</p>
+            <BatangHarga rincian={rincianPromo} status={hasil.status} skala={skala} />
+          </div>
         </div>
 
         <dl className="mt-4 flex flex-col gap-2 border-t border-garis pt-4 text-base">
@@ -249,7 +277,7 @@ function Hasil({
             <p className="text-base">
               Tanpa diskon pun harga ini sudah tidak menutup biaya. Naikkan harganya dulu sebelum ikut promo.
             </p>
-            <Link href="/app/harga" className={kelasTombol("kedua", "normal", true)}>
+            <Link href={`${dasar}/harga`} className={kelasTombol("kedua", "normal", true)}>
               Cek harga per kanal
             </Link>
           </div>

@@ -4,6 +4,8 @@
  */
 export type IsianHarga = Record<string, number | null>;
 
+export type HasilSimpanHarga = { galat: string; galatKolom?: Record<string, string> } | { berhasil: true };
+
 /** Batas atas supaya salah ketik (mis. kelebihan nol) tidak tersimpan. */
 export const HARGA_MAKS = 10_000_000;
 

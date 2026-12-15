@@ -3,10 +3,10 @@
  * Bukan kasir: satu catatan per tanggal, isinya jumlah porsi, tanpa transaksi atau pembayaran.
  * Untung per porsi diambil dari ringkasUsaha (lib/pricing); di sini hanya dikali jumlah dan dijumlah.
  */
-import { cekKesehatanHarga } from "../pricing";
-import type { CatatanJualan, Kanal, Rupiah } from "../types";
+import { cekKesehatanHarga, type RincianUntung } from "../pricing";
+import type { CatatanJualan, Kanal, Rupiah, StatusHarga } from "../types";
 import type { DataDemo } from "./contoh";
-import { ringkasUsaha, type DataRingkasan } from "./ringkasan";
+import { ringkasUsaha, type DataRingkasan, type RingkasanUsaha } from "./ringkasan";
 import { idBaru } from "./ubah";
 
 export type ItemCatatan = CatatanJualan["items"][number];
@@ -38,6 +38,13 @@ export interface UntungKanal {
   untung: Rupiah;
 }
 
+export interface UntungMenu {
+  id: string;
+  nama: string;
+  porsi: number;
+  untung: Rupiah;
+}
+
 export interface SaranHarga {
   menuNama: string;
   kanalNama: string;
@@ -56,6 +63,10 @@ export interface UntungRiil {
   untung: Rupiah;
   /** Hanya kanal yang ada jualannya. */
   perKanal: UntungKanal[];
+  /** Hanya menu yang ada jualannya, paling menghasilkan dulu. */
+  perMenu: UntungMenu[];
+  /** Ke mana uang dari pembeli pergi, jumlah dari semua porsi. */
+  rincian: RincianUntung;
   /** Menu × kanal yang terjual di bawah target untung, paling besar selisihnya dulu. */
   saran: SaranHarga[];
   /** Terjual tapi harganya belum dipasang atau modalnya belum bisa dihitung: tidak ikut dijumlah. */
@@ -100,9 +111,15 @@ export function hitungUntungRiil(data: DataRingkasan, items: ItemCatatan[]): Unt
   const ringkasan = new Map(ringkasUsaha(data).menu.map((m) => [m.id, m]));
   const target = data.usaha.targetUntungPerPorsi;
   const perKanal = new Map<string, UntungKanal>();
+  const perMenu = new Map<string, UntungMenu>();
   const saran = new Map<string, SaranHarga>();
   const belumDihitung = new Map<string, { menuNama: string; kanalNama: string; porsi: number }>();
-  const hasil: UntungRiil = { porsi: 0, penjualan: 0, untung: 0, perKanal: [], saran: [], belumDihitung: [] };
+  const rincian: RincianUntung = {
+    hargaJual: 0, komisi: 0, pajak: 0, biayaTetap: 0, diterima: 0, kemasan: 0, hpp: 0, untung: 0,
+  };
+  const hasil: UntungRiil = {
+    porsi: 0, penjualan: 0, untung: 0, perKanal: [], perMenu: [], rincian, saran: [], belumDihitung: [],
+  };
 
   for (const item of items) {
     const menu = ringkasan.get(item.menuId);
@@ -124,12 +141,20 @@ export function hitungUntungRiil(data: DataRingkasan, items: ItemCatatan[]): Unt
     const untung = terpasang.untung * item.jumlah;
     hasil.penjualan += penjualan;
     hasil.untung += untung;
+    for (const bagian of Object.keys(rincian) as (keyof RincianUntung)[]) {
+      rincian[bagian] += terpasang.rincian[bagian] * item.jumlah;
+    }
 
     const k = perKanal.get(kanal.id) ?? { kanal, porsi: 0, penjualan: 0, untung: 0 };
     k.porsi += item.jumlah;
     k.penjualan += penjualan;
     k.untung += untung;
     perKanal.set(kanal.id, k);
+
+    const m = perMenu.get(menu.id) ?? { id: menu.id, nama: menu.nama, porsi: 0, untung: 0 };
+    m.porsi += item.jumlah;
+    m.untung += untung;
+    perMenu.set(menu.id, m);
 
     if (terpasang.status !== "hijau" && baris.hargaMinimal > terpasang.harga) {
       const s = saran.get(kunci) ?? {
@@ -150,6 +175,7 @@ export function hitungUntungRiil(data: DataRingkasan, items: ItemCatatan[]): Unt
 
   // Urutan kanal mengikuti daftar kanal usaha, supaya tidak lompat-lompat saat angka diubah.
   hasil.perKanal = data.kanal.flatMap((k) => perKanal.get(k.id) ?? []);
+  hasil.perMenu = [...perMenu.values()].sort((a, b) => b.untung - a.untung);
   hasil.saran = [...saran.values()].sort(
     (a, b) => b.untungDiHargaMinimal - b.untungSekarang - (a.untungDiHargaMinimal - a.untungSekarang),
   );
@@ -165,4 +191,112 @@ export function riwayatCatatan(data: DataCatat): { tanggal: string; porsi: numbe
       const u = hitungUntungRiil(data, c.items);
       return { tanggal: c.tanggal, porsi: u.porsi, untung: u.untung };
     });
+}
+
+/** Tanggal `n` hari sebelum `tanggal`, format YYYY-MM-DD. */
+export function mundurHari(tanggal: string, n: number): string {
+  const d = new Date(`${tanggal}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() - n);
+  return d.toISOString().slice(0, 10);
+}
+
+export type Periode = "7hari" | "4minggu";
+
+/** Satu batang grafik: satu hari, atau tujuh hari untuk periode 4 minggu. */
+export interface BatangUntung {
+  awal: string;
+  /** Sama dengan `awal` kalau batangnya satu hari. */
+  akhir: string;
+  /** 0 = belum ada catatan; beda dengan untung Rp0. */
+  hariTercatat: number;
+  porsi: number;
+  untung: Rupiah;
+}
+
+export interface RingkasanPeriode {
+  /** Yang paling lama dulu; batang terakhir berisi hari ini. */
+  batang: BatangUntung[];
+  hariTercatat: number;
+  total: UntungRiil;
+  /** Rata-rata dari porsi yang ikut dihitung. null kalau belum ada. */
+  untungPerPorsi: Rupiah | null;
+  /** Perkiraan tambahan untung kalau porsi yang sama dijual di harga minimal. */
+  tambahan: Rupiah;
+  /** Porsi yang harganya belum dipasang, jadi tidak ikut dijumlah. */
+  porsiBelumDihitung: number;
+  /** Periode sepanjang ini tepat sebelumnya. null kalau tidak ada catatan. */
+  sebelumnya: { untung: Rupiah; hariTercatat: number } | null;
+}
+
+/** Rata-rata untung per porsi, dibulatkan ke rupiah terdekat. */
+export function rataPerPorsi(untung: Rupiah, porsi: number): Rupiah | null {
+  return porsi > 0 ? Math.round(untung / porsi) : null;
+}
+
+/** Rekapan beranda. Empat minggu, bukan sebulan, supaya jumlah akhir pekannya selalu sama. */
+export function ringkasPeriode(data: DataCatat, hariTerakhir: string, periode: Periode): RingkasanPeriode {
+  const [jumlahBatang, hariPerBatang] = periode === "7hari" ? [7, 1] : [4, 7];
+  const panjang = jumlahBatang * hariPerBatang;
+
+  const rentang = (awal: string, akhir: string) => {
+    const catatan = data.catatan.filter((c) => c.tanggal >= awal && c.tanggal <= akhir);
+    return { hariTercatat: catatan.length, total: hitungUntungRiil(data, catatan.flatMap((c) => c.items)) };
+  };
+
+  const batang = Array.from({ length: jumlahBatang }, (_, i): BatangUntung => {
+    const akhir = mundurHari(hariTerakhir, (jumlahBatang - 1 - i) * hariPerBatang);
+    const awal = mundurHari(akhir, hariPerBatang - 1);
+    const { hariTercatat, total } = rentang(awal, akhir);
+    return { awal, akhir, hariTercatat, porsi: total.porsi, untung: total.untung };
+  });
+
+  const { hariTercatat, total } = rentang(batang[0].awal, hariTerakhir);
+  const lalu = rentang(mundurHari(hariTerakhir, 2 * panjang - 1), mundurHari(hariTerakhir, panjang));
+  const porsiBelumDihitung = total.belumDihitung.reduce((n, b) => n + b.porsi, 0);
+  return {
+    batang,
+    hariTercatat,
+    total,
+    untungPerPorsi: rataPerPorsi(total.untung, total.porsi - porsiBelumDihitung),
+    tambahan: total.saran.reduce((n, s) => n + s.untungDiHargaMinimal - s.untungSekarang, 0),
+    porsiBelumDihitung,
+    sebelumnya: lalu.hariTercatat > 0 ? { untung: lalu.total.untung, hariTercatat: lalu.hariTercatat } : null,
+  };
+}
+
+export interface HargaBermasalah {
+  menuId: string;
+  menuNama: string;
+  kanalId: string;
+  kanalNama: string;
+  status: StatusHarga;
+  harga: Rupiah;
+  hargaMinimal: Rupiah;
+  untung: Rupiah;
+}
+
+/** Harga terpasang yang rugi atau tipis, untung per porsi paling kecil dulu. */
+export function hargaBermasalah(ringkasan: RingkasanUsaha): HargaBermasalah[] {
+  return ringkasan.menu
+    .flatMap((m) =>
+      m.lengkap
+        ? m.kanal.flatMap((b) =>
+            b.terpasang && b.terpasang.status !== "hijau"
+              ? [
+                  {
+                    menuId: m.id,
+                    menuNama: m.nama,
+                    kanalId: b.kanal.id,
+                    kanalNama: b.kanal.nama,
+                    status: b.terpasang.status,
+                    harga: b.terpasang.harga,
+                    hargaMinimal: b.hargaMinimal,
+                    untung: b.terpasang.untung,
+                  },
+                ]
+              : [],
+          )
+        : [],
+    )
+    .sort((a, b) => a.untung - b.untung);
 }

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import { CatatJualan } from "@/components/catat/form-catat";
-import { Kartu, KerangkaHalaman } from "@/components/ui";
+import { KerangkaHalaman, Memuat } from "@/components/ui";
 import type { DataCatat } from "@/lib/demo/catatan";
 import { simpanCatatan } from "./aksi";
 
@@ -35,8 +35,8 @@ export function CatatAkun({ data }: { data: DataCatat }) {
 
 export function MemuatCatatan() {
   return (
-    <KerangkaHalaman judul="Catat jualan" kembaliKe="/app">
-      <Kartu judul="Memuat catatan kamu..." />
+    <KerangkaHalaman judul="Catat jualan" kembaliKe="/app" lebar>
+      <Memuat teks="Memuat catatan kamu" />
     </KerangkaHalaman>
   );
 }

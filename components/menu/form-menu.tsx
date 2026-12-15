@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { IkonSilang, InputAngka, InputTeks, Kartu, KerangkaHalaman, Rupiah, Tombol } from "@/components/ui";
+import { IkonSilang, InputAngka, InputTeks, Kartu, DuaKolom, KerangkaHalaman, Rupiah, Tombol } from "@/components/ui";
 import { adaGalat, idBaru, periksaMenu, type GalatMenu, type IsianMenu } from "@/lib/demo/ubah";
 import { hitungBiayaTersembunyi, hitungModalBahan } from "@/lib/pricing";
 import type { Bahan, BiayaTetap, Menu } from "@/lib/types";
@@ -135,145 +135,156 @@ export function FormMenu({
     <KerangkaHalaman
       judul={awal ? "Ubah menu" : "Menu baru"}
       kembaliKe={kembaliKe}
+      lebar
       aksiBawah={
         <Tombol penuh onClick={simpan} disabled={sibuk}>
           {sibuk ? "Menyimpan..." : "Simpan menu"}
         </Tombol>
       }
     >
-      <InputTeks
-        label="Nama menu"
-        value={isian.nama}
-        onChange={(e) => ubah({ ...isian, nama: e.target.value })}
-        maxLength={100}
-        autoComplete="off"
-        galat={galat.nama}
-      />
+      <DuaKolom
+        menempel
+        kiri={
+          <>
+            <InputTeks
+              label="Nama menu"
+              value={isian.nama}
+              onChange={(e) => ubah({ ...isian, nama: e.target.value })}
+              maxLength={100}
+              autoComplete="off"
+              galat={galat.nama}
+            />
 
-      <Kartu judul="Bahan untuk satu porsi" keterangan="Tulis takaran yang dipakai untuk satu porsi saja.">
-        <div className="flex flex-col gap-4">
-          {isian.resep.length === 0 && (
-            <p
-              data-galat={galat.resep ? "" : undefined}
-              className={galat.resep ? "text-base font-medium text-merah" : "text-base text-tinta-redup"}
-            >
-              {galat.resep ??
-                (semuaBahan.length === 0
-                  ? "Belum ada bahan belanja. Tambahkan bahan pertamamu di bawah."
-                  : "Belum ada bahan. Pilih bahan di bawah.")}
-            </p>
-          )}
+            <Kartu judul="Bahan untuk satu porsi" keterangan="Tulis takaran yang dipakai untuk satu porsi saja.">
+              <div className="flex flex-col gap-4">
+                {isian.resep.length === 0 && (
+                  <p
+                    data-galat={galat.resep ? "" : undefined}
+                    className={galat.resep ? "text-base font-medium text-merah" : "text-base text-tinta-redup"}
+                  >
+                    {galat.resep ??
+                      (semuaBahan.length === 0
+                        ? "Belum ada bahan belanja. Tambahkan bahan pertamamu di bawah."
+                        : "Belum ada bahan. Pilih bahan di bawah.")}
+                  </p>
+                )}
 
-          {isian.resep.map((r) => {
-            const bahan = semuaBahan.find((b) => b.id === r.bahanId);
-            if (!bahan) return null;
-            const biaya = biayaBaris(r.bahanId, r.takaran, semuaBahan);
-            return (
-              <div key={r.bahanId} className="flex items-start gap-2">
-                <div className="min-w-0 flex-1">
-                  <InputAngka
-                    label={bahan.nama}
-                    jenis="bulat"
-                    nilai={r.takaran}
-                    onUbah={(n) => ubahTakaran(r.bahanId, n)}
-                    akhiran={singkatanSatuan[bahan.satuan]}
-                    galat={galat.takaran[r.bahanId]}
-                    petunjuk={
-                      biaya !== null ? (
-                        <>
-                          Modal <Rupiah nilai={biaya} /> per porsi
-                        </>
-                      ) : undefined
-                    }
-                  />
+                {isian.resep.map((r) => {
+                  const bahan = semuaBahan.find((b) => b.id === r.bahanId);
+                  if (!bahan) return null;
+                  const biaya = biayaBaris(r.bahanId, r.takaran, semuaBahan);
+                  return (
+                    <div key={r.bahanId} className="flex items-start gap-2">
+                      <div className="min-w-0 flex-1">
+                        <InputAngka
+                          label={bahan.nama}
+                          jenis="bulat"
+                          nilai={r.takaran}
+                          onUbah={(n) => ubahTakaran(r.bahanId, n)}
+                          akhiran={singkatanSatuan[bahan.satuan]}
+                          galat={galat.takaran[r.bahanId]}
+                          petunjuk={
+                            biaya !== null ? (
+                              <>
+                                Modal <Rupiah nilai={biaya} /> per porsi
+                              </>
+                            ) : undefined
+                          }
+                        />
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => buangDariResep(r.bahanId)}
+                        aria-label={`Keluarkan ${bahan.nama} dari resep`}
+                        className="mt-7 inline-flex size-12 shrink-0 items-center justify-center rounded-kontrol text-tinta-redup hover:bg-merah-muda hover:text-merah"
+                      >
+                        <IkonSilang ukuran={20} />
+                      </button>
+                    </div>
+                  );
+                })}
+
+                {bahanTersisa.length > 0 && (
+                  <Pilihan label="Tambah bahan" value="" onChange={(e) => tambahKeResep(e.target.value)}>
+                    <option value="" disabled>
+                      Pilih dari bahan belanja
+                    </option>
+                    {bahanTersisa.map((b) => (
+                      <option key={b.id} value={b.id}>
+                        {b.nama}
+                      </option>
+                    ))}
+                  </Pilihan>
+                )}
+
+                {bahanBaru ? (
+                  <div className="rounded-kontrol border border-garis bg-kertas p-4">
+                    <p className="mb-3 font-bold">Bahan baru</p>
+                    <FormBahan
+                      daftarBahan={semuaBahan}
+                      tombolSimpan="Simpan dan tambahkan"
+                      varianSimpan="kedua"
+                      sibuk={sibuk}
+                      onSimpan={simpanBahanBaru}
+                      onBatal={() => setBahanBaru(false)}
+                    />
+                  </div>
+                ) : (
+                  <Tombol varian="kedua" penuh onClick={() => setBahanBaru(true)}>
+                    Bahan belum ada di daftar
+                  </Tombol>
+                )}
+              </div>
+            </Kartu>
+          </>
+        }
+        kanan={
+          <>
+            <Kartu judul="Modal per porsi">
+              <dl className="flex flex-col gap-2 text-base">
+                <div className="flex items-baseline justify-between gap-3">
+                  <dt className="text-tinta-redup">Bahan</dt>
+                  <dd>
+                    <Rupiah nilai={modalBahan} />
+                  </dd>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => buangDariResep(r.bahanId)}
-                  aria-label={`Keluarkan ${bahan.nama} dari resep`}
-                  className="mt-7 inline-flex size-12 shrink-0 items-center justify-center rounded-kontrol text-tinta-redup hover:bg-merah-muda hover:text-merah"
-                >
-                  <IkonSilang ukuran={20} />
-                </button>
+                {biayaLain !== null ? (
+                  <>
+                    <div className="flex items-baseline justify-between gap-3">
+                      <dt className="text-tinta-redup">Biaya lain (gas, tenaga, alat)</dt>
+                      <dd>
+                        <Rupiah nilai={biayaLain} />
+                      </dd>
+                    </div>
+                    <div className="mt-1 flex items-baseline justify-between gap-3 border-t border-garis pt-2.5 font-semibold">
+                      <dt>Total</dt>
+                      <dd>
+                        <Rupiah nilai={modalBahan + biayaLain} ukuran="sedang" />
+                      </dd>
+                    </div>
+                  </>
+                ) : (
+                  <p className="text-sm text-tinta-redup">Biaya lain (gas, tenaga, alat) belum dihitung.</p>
+                )}
+              </dl>
+            </Kartu>
+
+            <GalatSimpan pesan={galatSimpan} />
+
+            {awal && (
+              <div className="mt-2 border-t border-garis pt-5">
+                <KonfirmasiHapus
+                  pertanyaan={`Hapus ${awal.nama}? Harga dan catatan jualan menu ini ikut hilang.`}
+                  labelTombol="Hapus menu"
+                  labelYakin="Hapus menu"
+                  sibuk={sibuk}
+                  onHapus={hapus}
+                />
               </div>
-            );
-          })}
-
-          {bahanTersisa.length > 0 && (
-            <Pilihan label="Tambah bahan" value="" onChange={(e) => tambahKeResep(e.target.value)}>
-              <option value="" disabled>
-                Pilih dari bahan belanja
-              </option>
-              {bahanTersisa.map((b) => (
-                <option key={b.id} value={b.id}>
-                  {b.nama}
-                </option>
-              ))}
-            </Pilihan>
-          )}
-
-          {bahanBaru ? (
-            <div className="rounded-kontrol border border-garis bg-kertas p-4">
-              <p className="mb-3 font-bold">Bahan baru</p>
-              <FormBahan
-                daftarBahan={semuaBahan}
-                tombolSimpan="Simpan dan tambahkan"
-                varianSimpan="kedua"
-                sibuk={sibuk}
-                onSimpan={simpanBahanBaru}
-                onBatal={() => setBahanBaru(false)}
-              />
-            </div>
-          ) : (
-            <Tombol varian="kedua" penuh onClick={() => setBahanBaru(true)}>
-              Bahan belum ada di daftar
-            </Tombol>
-          )}
-        </div>
-      </Kartu>
-
-      <Kartu judul="Modal per porsi">
-        <dl className="flex flex-col gap-2 text-base">
-          <div className="flex items-baseline justify-between gap-3">
-            <dt className="text-tinta-redup">Bahan</dt>
-            <dd>
-              <Rupiah nilai={modalBahan} />
-            </dd>
-          </div>
-          {biayaLain !== null ? (
-            <>
-              <div className="flex items-baseline justify-between gap-3">
-                <dt className="text-tinta-redup">Biaya lain (gas, tenaga, alat)</dt>
-                <dd>
-                  <Rupiah nilai={biayaLain} />
-                </dd>
-              </div>
-              <div className="mt-1 flex items-baseline justify-between gap-3 border-t border-garis pt-2.5 font-semibold">
-                <dt>Total</dt>
-                <dd>
-                  <Rupiah nilai={modalBahan + biayaLain} ukuran="sedang" />
-                </dd>
-              </div>
-            </>
-          ) : (
-            <p className="text-sm text-tinta-redup">Biaya lain (gas, tenaga, alat) belum dihitung.</p>
-          )}
-        </dl>
-      </Kartu>
-
-      <GalatSimpan pesan={galatSimpan} />
-
-      {awal && (
-        <div className="mt-2 border-t border-garis pt-5">
-          <KonfirmasiHapus
-            pertanyaan={`Hapus ${awal.nama}? Harga dan catatan jualan menu ini ikut hilang.`}
-            labelTombol="Hapus menu"
-            labelYakin="Hapus menu"
-            sibuk={sibuk}
-            onHapus={hapus}
-          />
-        </div>
-      )}
+            )}
+          </>
+        }
+      />
     </KerangkaHalaman>
   );
 }

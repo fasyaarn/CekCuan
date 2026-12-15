@@ -107,3 +107,11 @@ export function adaGalat(galat: GalatBahan | GalatMenu): boolean {
     k === "takaran" ? Object.keys(v as Record<string, string>).length > 0 : Boolean(v),
   );
 }
+
+/** Pasang harga satu menu per kanal; null = tidak dijual di kanal itu. */
+export function pasangHarga(data: DataDemo, menuId: string, isian: Record<string, number | null>): DataDemo {
+  const hargaTerpasang = Object.fromEntries(
+    Object.entries(isian).filter((e): e is [string, number] => e[1] !== null && data.kanal.some((k) => k.id === e[0])),
+  );
+  return { ...data, menu: data.menu.map((m) => (m.id === menuId ? { ...m, hargaTerpasang } : m)) };
+}

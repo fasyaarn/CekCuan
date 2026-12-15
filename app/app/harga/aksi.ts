@@ -1,11 +1,9 @@
 "use server";
 
 import { refresh } from "next/cache";
-import { periksaHarga, rencanaSimpanHarga, type IsianHarga } from "@/lib/harga/form";
+import { periksaHarga, rencanaSimpanHarga, type HasilSimpanHarga, type IsianHarga } from "@/lib/harga/form";
 import { buatClientServer } from "@/lib/supabase/server";
 import { wajibMasuk } from "@/lib/supabase/sesi";
-
-export type HasilSimpanHarga = { galat: string; galatKolom?: Record<string, string> } | { berhasil: true };
 
 export async function simpanHarga(menuId: string, isian: IsianHarga): Promise<HasilSimpanHarga> {
   await wajibMasuk();

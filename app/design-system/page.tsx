@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import {
   BadgeStatus,
+  BatangHarga,
   IkonTambah,
   InputPassword,
   KerangkaHalaman,
@@ -13,6 +14,7 @@ import {
 import { cekKesehatanHarga } from "@/lib/pricing";
 import type { Kanal } from "@/lib/types";
 import { ContohForm } from "./contoh-form";
+import { ContohPilihan } from "./contoh-pilihan";
 
 export const metadata: Metadata = {
   title: "Design system",
@@ -82,7 +84,28 @@ export default function HalamanDesignSystem() {
         </ul>
       </Kartu>
 
+      <Kartu
+        judul="Pembagian harga"
+        keterangan="Ke mana harga jual pergi. Biaya netral, hanya untung yang berwarna status."
+      >
+        <div className="flex flex-col gap-5">
+          {[21_000, 17_000, 14_000].map((harga) => {
+            const cek = cekKesehatanHarga(harga, HPP, kanal[2], TARGET);
+            return (
+              <div key={harga}>
+                <p className="mb-2 font-semibold">
+                  Ojol A, dijual <Rupiah nilai={harga} />
+                </p>
+                <BatangHarga rincian={cek} status={cek.status} />
+              </div>
+            );
+          })}
+        </div>
+      </Kartu>
+
       <ContohForm />
+
+      <ContohPilihan />
 
       <Kartu judul="Password" keterangan="Tombol mata menggantikan kolom ulangi password.">
         <InputPassword

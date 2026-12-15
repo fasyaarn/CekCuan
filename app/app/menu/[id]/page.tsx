@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { FormMenu } from "@/components/menu/form-menu";
-import { Kartu, KerangkaHalaman } from "@/components/ui";
+import { KerangkaHalaman, Memuat } from "@/components/ui";
 import { ambilBiayaTetap } from "@/lib/supabase/biaya";
 import { ambilMenuDanBahan } from "@/lib/supabase/menu";
 import { buatClientServer } from "@/lib/supabase/server";
@@ -14,8 +14,8 @@ export default function HalamanUbahMenu({ params }: PageProps<"/app/menu/[id]">)
   return (
     <Suspense
       fallback={
-        <KerangkaHalaman judul="Menu" kembaliKe="/app/menu">
-          <Kartu judul="Memuat menu..." />
+        <KerangkaHalaman judul="Menu" kembaliKe="/app/menu" lebar>
+          <Memuat teks="Memuat menu" />
         </KerangkaHalaman>
       }
     >

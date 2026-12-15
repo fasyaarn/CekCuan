@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { Kartu, KerangkaHalaman } from "@/components/ui";
+import { KerangkaHalaman, Memuat } from "@/components/ui";
 import { dariKanal, profilContoh } from "@/lib/kanal/form";
 import { ambilProfilKanal } from "@/lib/supabase/kanal";
 import { buatClientServer } from "@/lib/supabase/server";
@@ -13,8 +13,8 @@ export default function HalamanKanal() {
   return (
     <Suspense
       fallback={
-        <KerangkaHalaman judul="Kanal jualan" kembaliKe="/app">
-          <Kartu judul="Memuat kanal kamu..." />
+        <KerangkaHalaman judul="Kanal jualan" kembaliKe="/app/usaha" lebar>
+          <Memuat teks="Memuat kanal kamu" baris={5} />
         </KerangkaHalaman>
       }
     >

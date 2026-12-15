@@ -6,7 +6,8 @@ export type UkuranRupiah = "biasa" | "sedang" | "besar";
 
 const ukuran: Record<UkuranRupiah, { angka: string; rp: string }> = {
   // biasa: ikut ukuran teks di sekitarnya, aman dipakai di tengah kalimat
-  biasa: { angka: "font-semibold text-tinta", rp: "text-[0.75em] font-semibold" },
+  // :where() supaya warna dari className (mis. text-merah) selalu menang
+  biasa: { angka: "font-semibold [:where(&)]:text-tinta", rp: "text-[0.75em] font-semibold" },
   sedang: { angka: "text-2xl font-bold tracking-tight", rp: "text-sm font-semibold" },
   besar: { angka: "text-5xl font-extrabold tracking-tighter", rp: "text-lg font-bold" },
 };

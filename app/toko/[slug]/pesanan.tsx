@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Kartu, KerangkaHalaman, Rupiah, Tombol, kelasTombol } from "@/components/ui";
+import { Kartu, KerangkaHalaman, Kisi, Rupiah, Tombol, kelasTombol } from "@/components/ui";
 import { tautanPesan, totalPesanan, type Etalase } from "@/lib/etalase/pesan";
 
 const MAKS_PORSI = 99;
@@ -18,6 +18,7 @@ export function Pesanan({ etalase }: { etalase: Etalase }) {
     <KerangkaHalaman
       judul={etalase.nama}
       keterangan="Pilih menu, lalu kirim pesanan lewat WhatsApp."
+      lebar
       aksiBawah={
         total > 0 ? (
           <div className="flex flex-col gap-2">
@@ -37,38 +38,40 @@ export function Pesanan({ etalase }: { etalase: Etalase }) {
       }
     >
       {etalase.menu.length === 0 && <Kartu keterangan="Belum ada menu yang bisa dipesan." />}
-      {etalase.menu.map((m) => (
-        <Kartu key={m.id}>
-          <div className="flex items-center justify-between gap-3">
-            <div className="min-w-0">
-              <h2 className="font-semibold">{m.nama}</h2>
-              <Rupiah nilai={m.harga} />
+      <Kisi>
+        {etalase.menu.map((m) => (
+          <Kartu key={m.id}>
+            <div className="flex items-center justify-between gap-3">
+              <div className="min-w-0">
+                <h2 className="font-semibold">{m.nama}</h2>
+                <Rupiah nilai={m.harga} />
+              </div>
+              <div className="flex shrink-0 items-center gap-2">
+                <Tombol
+                  varian="kedua"
+                  className="size-11 px-0"
+                  onClick={() => ubah(m.id, -1)}
+                  disabled={!jumlah[m.id]}
+                  aria-label={`Kurangi ${m.nama}`}
+                >
+                  −
+                </Tombol>
+                <span className="w-7 text-center font-semibold tabular-nums" aria-live="polite">
+                  {jumlah[m.id] ?? 0}
+                </span>
+                <Tombol
+                  varian="kedua"
+                  className="size-11 px-0"
+                  onClick={() => ubah(m.id, 1)}
+                  aria-label={`Tambah ${m.nama}`}
+                >
+                  +
+                </Tombol>
+              </div>
             </div>
-            <div className="flex shrink-0 items-center gap-2">
-              <Tombol
-                varian="kedua"
-                className="size-11 px-0"
-                onClick={() => ubah(m.id, -1)}
-                disabled={!jumlah[m.id]}
-                aria-label={`Kurangi ${m.nama}`}
-              >
-                −
-              </Tombol>
-              <span className="w-7 text-center font-semibold tabular-nums" aria-live="polite">
-                {jumlah[m.id] ?? 0}
-              </span>
-              <Tombol
-                varian="kedua"
-                className="size-11 px-0"
-                onClick={() => ubah(m.id, 1)}
-                aria-label={`Tambah ${m.nama}`}
-              >
-                +
-              </Tombol>
-            </div>
-          </div>
-        </Kartu>
-      ))}
+          </Kartu>
+        ))}
+      </Kisi>
     </KerangkaHalaman>
   );
 }
