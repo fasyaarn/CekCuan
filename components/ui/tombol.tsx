@@ -5,10 +5,10 @@ export type VarianTombol = "utama" | "kedua" | "hantu" | "bahaya";
 export type UkuranTombol = "normal" | "kecil";
 
 const varian: Record<VarianTombol, string> = {
-  utama: "bg-nila text-white hover:bg-nila-tua active:bg-nila-tua",
-  kedua: "bg-permukaan text-nila border border-garis-tegas hover:border-nila hover:bg-nila-muda",
-  hantu: "text-nila hover:bg-nila-muda",
-  bahaya: "bg-permukaan text-merah border border-merah/40 hover:bg-merah-muda",
+  utama: "bg-nila-tua text-white hover:brightness-125 active:brightness-90",
+  kedua: "bg-nila-sedang text-tinta hover:brightness-95 active:brightness-90",
+  hantu: "text-nila-tua hover:bg-nila-sedang/50",
+  bahaya: "bg-merah-muda text-merah hover:brightness-95 active:brightness-90",
 };
 
 const ukuran: Record<UkuranTombol, string> = {
@@ -26,8 +26,8 @@ export function kelasTombol(
   penuh = false,
 ): string {
   return gabung(
-    "inline-flex select-none items-center justify-center gap-2 whitespace-nowrap rounded-kontrol font-semibold",
-    "transition-colors disabled:pointer-events-none disabled:opacity-50",
+    "inline-flex select-none items-center justify-center gap-2 whitespace-nowrap rounded-full font-semibold",
+    "transition disabled:pointer-events-none disabled:opacity-50",
     varian[v],
     ukuran[u],
     // Tombol penuh boleh menyusut, supaya muat di sebelah tombol lain (mis. Batal).

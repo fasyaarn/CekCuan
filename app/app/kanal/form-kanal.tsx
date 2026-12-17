@@ -265,7 +265,7 @@ function Pratinjau({ kanal }: { kanal: IsianKanal }) {
   ].filter((p) => p.nilai > 0);
 
   return (
-    <div className="rounded-kartu bg-nila-muda px-4 py-3" aria-live="polite">
+    <div className="rounded-kontrol bg-kertas px-4 py-3" aria-live="polite">
       <p className="text-sm font-semibold text-tinta-redup">Contoh hitungan per porsi</p>
       <dl className="mt-2 flex flex-col gap-1 text-base">
         <BarisRincian label="Harga jual">
@@ -276,7 +276,7 @@ function Pratinjau({ kanal }: { kanal: IsianKanal }) {
             <Rupiah nilai={-p.nilai} />
           </BarisRincian>
         ))}
-        <div className="mt-1 border-t border-garis-tegas pt-2">
+        <div className="mt-1 pt-2">
           <BarisRincian label="Sisa untuk modal dan untung">
             <Rupiah nilai={r.untung} ukuran="sedang" />
           </BarisRincian>

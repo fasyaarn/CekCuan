@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState, useSyncExternalStore } from "react";
 import { DaftarBermasalah } from "@/components/harga/daftar-bermasalah";
-import { DuaKolom, Kartu, Kisi, Memuat, Pilihan, Rupiah, kelasTombol } from "@/components/ui";
+import { DuaKolom, Kartu, Memuat, Pilihan, Rupiah, kelasTombol } from "@/components/ui";
 import {
   hargaBermasalah,
   hariIni,
@@ -61,34 +61,32 @@ export function RingkasanBeranda({ data, dasar }: { data: DataCatat; dasar: "/ap
           }
           kanan={saran}
         />
-      </>
+        </>
     );
   }
 
   const { perKanal, perMenu } = r.total;
-  // Tanpa saran harga, kolom kanan hampir kosong di desktop: kartu ini pindah ke sana.
-  const uangKeMana = <UangKeMana r={r} target={data.usaha.targetUntungPerPorsi} />;
   return (
     <>
       {pilihPeriode}
       <AngkaUtama r={r} />
       <DuaKolom
         kiri={
-          <>
-            <Kartu
-              judul={periode === "7hari" ? "Untung tiap hari" : "Untung tiap minggu"}
-              keterangan={`${formatAngka(r.hariTercatat)} dari ${periode === "7hari" ? 7 : 28} hari tercatat.`}
-            >
-              <GrafikUntung batang={r.batang} dasar={dasar} />
-              {tombolCatat}
-            </Kartu>
-            {masalah.length > 0 && uangKeMana}
-          </>
+          <Kartu
+            judul={periode === "7hari" ? "Untung tiap hari" : "Untung tiap minggu"}
+            keterangan={`${formatAngka(r.hariTercatat)} dari ${periode === "7hari" ? 7 : 28} hari tercatat.`}
+          >
+            <GrafikUntung batang={r.batang} dasar={dasar} />
+            {tombolCatat}
+          </Kartu>
         }
-        kanan={
+        kanan={<UangKeMana r={r} target={data.usaha.targetUntungPerPorsi} />}
+      />
+      <DuaKolom
+        sempit="kiri"
+        kiri={
           <>
             {saran}
-            {masalah.length === 0 && uangKeMana}
             {r.tambahan > 0 && (
               <Kartu judul="Untung yang bisa ditambah">
                 <p className="flex items-baseline gap-1.5 text-base text-tinta-redup">
@@ -102,14 +100,14 @@ export function RingkasanBeranda({ data, dasar }: { data: DataCatat; dasar: "/ap
             )}
           </>
         }
+        kanan={
+          <>
+            {/* Kalau hanya satu kanal atau satu menu, isinya sama dengan angka utama. */}
+            {perKanal.length > 1 && <PerKanal kanal={perKanal} />}
+            {perMenu.length > 1 && <PerMenu menu={perMenu} />}
+          </>
+        }
       />
-      {/* Kalau hanya satu kanal atau satu menu, isinya sama dengan angka utama. */}
-      {(perKanal.length > 1 || perMenu.length > 1) && (
-        <Kisi>
-          {perKanal.length > 1 && <PerKanal kanal={perKanal} />}
-          {perMenu.length > 1 && <PerMenu menu={perMenu} />}
-        </Kisi>
-      )}
     </>
   );
 }

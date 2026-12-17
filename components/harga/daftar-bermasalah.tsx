@@ -4,7 +4,7 @@ import type { HargaBermasalah } from "@/lib/demo/catatan";
 /** Harga yang perlu dinaikkan: menu, kanal, harga sekarang, dan harga minimalnya. Ditaruh di dalam Kartu. */
 export function DaftarBermasalah({ harga }: { harga: HargaBermasalah[] }) {
   return (
-    <ul className="-mx-4 divide-y divide-garis border-y border-garis sm:-mx-5">
+    <ul className="-mx-4 sm:-mx-5">
       {harga.map((h) => (
         <li key={`${h.menuId}|${h.kanalId}`} className="flex items-start justify-between gap-3 px-4 py-3 sm:px-5">
           <div className="min-w-0">

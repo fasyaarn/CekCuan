@@ -51,7 +51,7 @@ function PilihContoh() {
         {DAFTAR_CONTOH.map((c) => (
           <label
             key={c.id}
-            className="flex min-h-16 cursor-pointer items-center gap-3.5 rounded-kartu border border-garis bg-permukaan px-4 py-3.5 transition-colors hover:border-garis-tegas has-checked:border-nila has-checked:bg-nila-muda"
+            className="group flex min-h-16 cursor-pointer items-center gap-3.5 rounded-kartu bg-permukaan px-4 py-3.5 transition-colors hover:bg-nila-sedang/50 has-checked:bg-nila-tua has-checked:text-white"
           >
             <input
               type="radio"
@@ -59,11 +59,11 @@ function PilihContoh() {
               value={c.id}
               checked={pilihan === c.id}
               onChange={() => setPilihan(c.id)}
-              className="size-5 shrink-0 accent-nila"
+              className="size-5 shrink-0 accent-nila-tua group-has-checked:accent-white"
             />
             <span className="min-w-0">
               <span className="block font-bold">{c.label}</span>
-              <span className="block text-sm text-tinta-redup">{c.keterangan}</span>
+              <span className="block text-sm text-tinta-redup group-has-checked:text-white">{c.keterangan}</span>
             </span>
           </label>
         ))}

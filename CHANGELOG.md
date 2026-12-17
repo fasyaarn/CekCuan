@@ -45,6 +45,7 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/).
 - F7 Etalase digital: atur nama usaha, alamat, nomor WhatsApp, dan kanal harga di `/app/etalase`, lalu bagikan `/toko/[alamat]`. Pembeli tanpa login memilih jumlah, melihat total, dan mengirim pesanan lewat WhatsApp. Etalase mati sampai diaktifkan, dan yang terbaca publik hanya nama usaha, nomor WA, nama menu, dan harga jual (lewat fungsi database `ambil_etalase`). **Perlu menerapkan migrasi `etalase`.** Dikerjakan Fasya, menggantikan Zikri.
 
 ### Diubah
+- Tampilan baru bertema terang berpalet biru: latar putih, kartu biru muda, tanpa border dan tanpa gradasi. Di desktop ada sidebar ikon di dalam bingkai biru tua (Beranda, Harga, Simulasi, Usaha, dan keluar); di HP navigasinya di bawah. Beranda punya empat kartu angka dengan untung di kartu biru tua, grafik untung dengan batang datar, dan donat "Uangnya ke mana". Jalan pintas ke menu, biaya, kanal, dan etalase ada di halaman Usaha. (Fasya)
 - Navigasi utama Beranda, Harga, Simulasi, dan Usaha: di bawah layar pada HP, di atas pada desktop. Pengaturan menu, biaya, kanal, dan etalase pindah ke Usaha. `/app/promo` menjadi `/app/simulasi`. (Zikri)
 - Kerangka pemuatan menggantikan teks "Memuat...". (Zikri)
 - Tampilan desktop: beranda, harga, promo, kanal, menu, catat, biaya, etalase, toko, dan demo memakai lebar layar dengan beberapa kolom. Ringkasan modal, untung, dan biaya ikut terlihat di samping isian. Di HP susunannya tetap satu kolom. (Zikri)

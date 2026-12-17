@@ -18,29 +18,31 @@ Katalog hidup ada di `/design-system` (jalankan `npm run dev`). Cek di sana sebe
 
 ### Token (di `app/globals.css`)
 - Pakai kelas token, **jangan tulis hex langsung** di komponen:
-  - Dasar: `kertas` (latar halaman), `permukaan` (kartu/input), `tinta`, `tinta-redup`, `garis`, `garis-tegas`
-  - Utama: `nila`, `nila-tua`, `nila-muda`
+  - Dasar: `kertas` (latar halaman putih, isi input di dalam kartu), `permukaan` (kartu, biru muda E3F2FD), `tinta`, `tinta-redup`, `garis` (sumbu grafik dan kerangka pemuatan saja)
+  - Biru: `nila-tua` (0D47A1: tombol utama, sidebar, teks yang menonjol), `nila` (2196F3: grafik dan penanda, terlalu terang untuk teks kecil), `nila-sedang` (90CAF9: tombol kedua, ikon sidebar), `nila-muda` (E3F2FD: sorotan lembut)
   - Status: `hijau`/`hijau-muda`, `kuning`/`kuning-terang`/`kuning-muda`, `merah`/`merah-muda`
-  - Radius: `rounded-kontrol` (tombol, input), `rounded-kartu` (kartu), `rounded-full` (badge)
-- Hijau/kuning/merah **hanya untuk status harga** (dan merah untuk galat). Aksi dan sorotan pakai nila.
+  - Radius: `rounded-kontrol` (input, daftar), `rounded-kartu` (kartu), `rounded-full` (tombol, badge)
+- Hijau/kuning/merah **hanya untuk status harga** (dan merah untuk galat). Aksi dan sorotan pakai biru.
+- **Tanpa border dan tanpa gradasi.** Bidang dibedakan oleh warna isinya: kartu biru muda di atas putih, kolom isian putih di dalam kartu. Kartu `gelap` (biru tua) untuk satu angka terpenting per layar. Cincin fokus keyboard tetap ada.
 - Huruf: Plus Jakarta Sans saja. Teks isi minimal 16px (`text-base`), angka pakai `tabular-nums`.
-- Hanya tema terang. Tidak ada dark mode.
+- Hanya tema terang berpalet biru. Tidak ada dark mode.
 
 ### Komponen (`@/components/ui`)
 | Komponen | Pakai untuk |
 | --- | --- |
 | `KerangkaHalaman` | Kerangka tiap layar: judul, tombol kembali, aksi utama menempel di bawah. Beri `lebar` untuk layar berisi banyak data; form pendek biarkan sempit |
-| `tab` di `KerangkaHalaman` | Navigasi utama (bawah di HP, atas di desktop). Hanya untuk Beranda, Harga, Simulasi, Usaha. Layar isian memakai `kembaliKe` dan `aksiBawah`, tanpa tab |
+| `tab` di `KerangkaHalaman` | Navigasi bawah (biru tua) di HP dan tablet. Hanya untuk Beranda, Harga, Simulasi, Usaha. Layar isian memakai `kembaliKe` dan `aksiBawah`, tanpa tab |
+| `DenganSidebar` | Bingkai biru tua berisi sidebar ikon dan panel putih di desktop, dipasang sekali di `app/app/layout.tsx` dan `app/demo/layout.tsx`. Ikon tambahan lewat `TautanSamping` atau `KeteranganSamping` |
 | `Memuat` | Kerangka saat data dimuat. Jangan menulis "Memuat..." sendiri |
 | `Pilihan` | Pindah antara 2–3 tampilan setara, mis. periode 7 hari / 4 minggu |
 | `Kisi`, `DuaKolom` | Susunan isi layar `lebar`. `Kisi` untuk kartu setara, `DuaKolom` untuk form + ringkasan. Di HP otomatis satu kolom |
-| `Kartu` | Wadah konten. Garis tepi, tanpa bayangan |
+| `Kartu` | Wadah konten. Biru muda, tanpa garis tepi dan tanpa bayangan. `gelap` untuk kartu biru tua |
 | `Tombol`, `kelasTombol()` | Tombol, dan `<Link>` yang tampil seperti tombol. Satu tombol `utama` per layar |
 | `InputAngka` | **Semua** input uang/angka. Mengembalikan `number` atau `null`, tidak pernah string. `jenis`: `rupiah`, `bulat`, `persen` |
 | `InputTeks` | Input teks biasa |
 | `InputPassword` | Input password, dengan tombol mata untuk melihat isinya |
 | `Rupiah` | **Semua** angka uang di layar. Jangan menulis "Rp" + angka sendiri |
-| `BatangHarga` | Pembagian harga jual: potongan, kemasan, modal, untung. `KunciBatang` dan `TitikBagian` untuk arti warnanya |
+| `BatangHarga` | Pembagian harga jual: potongan, kemasan, modal, untung. `KunciBatang` dan `TitikBagian` untuk arti warnanya. `DonatHarga` untuk satu ringkasan besar |
 | `BadgeStatus` | Status harga. Selalu warna + ikon + kata (Aman / Tipis / Rugi) |
 | `Ikon*` | Ikon buatan sendiri. Ikon baru ditambah di `components/ui/ikon.tsx`, jangan pakai pustaka ikon |
 

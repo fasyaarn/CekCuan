@@ -24,7 +24,7 @@ export function LangkahAwal({ langkah }: { langkah: Langkah[] }) {
               aria-hidden="true"
               className={gabung(
                 "inline-flex size-8 shrink-0 items-center justify-center rounded-full text-base font-bold tabular-nums",
-                l.selesai ? "bg-nila text-white" : i === berikut ? "bg-nila-muda text-nila" : "border border-garis-tegas text-tinta-redup",
+                l.selesai ? "bg-nila-tua text-white" : i === berikut ? "bg-nila-sedang text-tinta" : "bg-nila-muda text-tinta-redup",
               )}
             >
               {l.selesai ? <IkonCentang ukuran={18} strokeWidth={3} /> : i + 1}

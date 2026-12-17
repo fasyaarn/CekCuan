@@ -23,7 +23,7 @@ export function CatatAkun({ data }: { data: DataCatat }) {
         data.biayaTetap.length === 0 && (
           <p className="rounded-kartu bg-nila-muda px-4 py-3 text-base">
             Biaya gas, listrik, dan tenaga belum dihitung, jadi untungnya terlihat lebih besar dari yang sebenarnya.{" "}
-            <Link href="/app/biaya" className="font-semibold text-nila underline underline-offset-2">
+            <Link href="/app/biaya" className="font-semibold text-nila-tua underline underline-offset-2">
               Hitung biaya tersembunyi
             </Link>
           </p>

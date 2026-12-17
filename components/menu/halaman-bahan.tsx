@@ -115,7 +115,7 @@ export function HalamanBahan({
             Bahan ini belum bisa dihapus karena masih ada di resep. Keluarkan dulu dari menu yang memakainya.
           </p>
         ) : (
-          <div className="mt-2 border-t border-garis pt-5">
+          <div className="mt-2 pt-5">
             <KonfirmasiHapus
               pertanyaan={`Hapus ${awal.nama} dari bahan belanja?`}
               labelTombol="Hapus bahan"

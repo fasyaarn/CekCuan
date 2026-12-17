@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { gabung } from "./gabung";
 import { IkonKembali } from "./ikon";
-import { TabAtas, TabBawah, type PropsTab } from "./tab";
+import { TabBawah, type PropsTab } from "./tab";
 
 /**
  * Kerangka satu layar aplikasi, mobile-first. Di desktop, layar berisi banyak data memakai `lebar`
@@ -35,7 +35,7 @@ export function KerangkaHalaman({
   /** Manfaatkan lebar layar desktop. Di HP tidak ada bedanya. */
   lebar?: boolean;
   /**
-   * Navigasi utama, untuk layar paling atas saja. Layar isian tetap fokus: tombol kembali dan aksiBawah,
+   * Navigasi bawah di HP dan tablet, untuk layar paling atas saja. Layar isian tetap fokus: tombol kembali dan aksiBawah,
    * tanpa tab, supaya tombol simpan tidak pernah tertutup.
    */
   tab?: PropsTab;
@@ -48,8 +48,6 @@ export function KerangkaHalaman({
 
   return (
     <div className="flex min-h-full flex-1 flex-col">
-      {tab && <TabAtas {...tab} wadah={wadah} />}
-
       <header className={gabung(wadah, "flex items-start gap-2 pt-5 pb-4 md:pt-8 md:pb-6")}>
         {kembaliKe && (
           <Link
@@ -61,7 +59,7 @@ export function KerangkaHalaman({
           </Link>
         )}
         <div className="min-w-0 pt-1">
-          <h1 className="text-2xl font-extrabold leading-tight tracking-tight md:text-3xl">{judul}</h1>
+          <h1 className="text-2xl font-semibold leading-tight tracking-tight md:text-3xl">{judul}</h1>
           {keterangan && <p className="mt-1 text-sm text-tinta-redup">{keterangan}</p>}
         </div>
       </header>
@@ -69,7 +67,7 @@ export function KerangkaHalaman({
       <main className={gabung(wadah, "flex flex-1 flex-col gap-4 pb-8 md:gap-6 md:pb-12")}>{children}</main>
 
       {aksiBawah && (
-        <div className="sticky bottom-0 border-t border-garis bg-kertas/95 backdrop-blur-sm">
+        <div className="sticky bottom-0 bg-kertas shadow-[0_-8px_16px_-8px_rgb(13_71_161/0.18)]">
           <div className={gabung(wadah, "pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]")}>
             {/* Di layar lebar tombolnya tidak ikut melar. */}
             <div className={lebar ? "md:ml-auto md:max-w-sm" : undefined}>{aksiBawah}</div>

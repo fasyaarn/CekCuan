@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { BatangHarga, Kartu, Rupiah, Tombol } from "@/components/ui";
+import { DonatHarga, Kartu, Rupiah, Tombol } from "@/components/ui";
 import { rataPerPorsi, type RingkasanPeriode, type UntungKanal, type UntungMenu } from "@/lib/demo/catatan";
 import { formatAngka } from "@/lib/format";
 import { statusHarga } from "@/lib/pricing";
@@ -7,52 +7,60 @@ import { statusHarga } from "@/lib/pricing";
 /** Menu teratas yang langsung tampil; sisanya dibuka lewat tombol. */
 const MENU_AWAL = 5;
 
-/** Hasil periode ini dalam empat angka: untung paling besar, tiga lainnya sebagai penjelas. */
+/** Hasil periode ini dalam empat kartu angka. */
 export function AngkaUtama({ r }: { r: RingkasanPeriode }) {
   const { untung, porsi, penjualan } = r.total;
   const rugi = untung < 0;
   return (
-    <Kartu>
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-10">
-        <div className="min-w-0">
-          <h2 className="text-base font-semibold">{rugi ? "Rugi" : "Untung"}</h2>
-          <Rupiah nilai={Math.abs(untung)} ukuran="besar" className={rugi ? "text-merah" : undefined} />
-          <p className="mt-2 text-sm text-tinta-redup">
-            {r.sebelumnya && (
-              <>
-                Periode sebelumnya {r.sebelumnya.untung < 0 ? "rugi" : "untung"}{" "}
-                <Rupiah nilai={Math.abs(r.sebelumnya.untung)} /> dari {formatAngka(r.sebelumnya.hariTercatat)} hari
-                tercatat.{" "}
-              </>
-            )}
-            Dihitung dengan harga dan modal sekarang.
-          </p>
-        </div>
-        <dl className="divide-y divide-garis border-t border-garis lg:flex lg:divide-x lg:divide-y-0 lg:border-t-0">
-          <Angka nama="Uang dari pembeli">
-            <Rupiah nilai={penjualan} />
-          </Angka>
-          <Angka nama="Porsi terjual">{formatAngka(porsi)}</Angka>
-          <Angka nama={rugi ? "Rata-rata rugi per porsi" : "Rata-rata untung per porsi"}>
-            {r.untungPerPorsi === null ? "Belum ada" : <Rupiah nilai={Math.abs(r.untungPerPorsi)} />}
-          </Angka>
-        </dl>
+    <div>
+      <div className="grid grid-cols-2 gap-4 md:gap-6 lg:grid-cols-4">
+        {/* Di HP dua angka terpanjang mendapat satu baris penuh. */}
+        <Angka nama={rugi ? "Rugi" : "Untung"} gelap={!rugi} className="col-span-2 sm:col-span-1">
+          <Rupiah nilai={Math.abs(untung)} ukuran="sedang" className={rugi ? "text-merah" : undefined} />
+        </Angka>
+        <Angka nama="Uang dari pembeli" className="col-span-2 sm:col-span-1">
+          <Rupiah nilai={penjualan} ukuran="sedang" />
+        </Angka>
+        <Angka nama="Porsi terjual">{formatAngka(porsi)}</Angka>
+        <Angka nama={rugi ? "Rata-rata rugi per porsi" : "Rata-rata untung per porsi"}>
+          {r.untungPerPorsi === null ? "Belum ada" : <Rupiah nilai={Math.abs(r.untungPerPorsi)} ukuran="sedang" />}
+        </Angka>
       </div>
-      {r.porsiBelumDihitung > 0 && (
-        <p className="mt-3 text-sm text-tinta-redup">
-          {formatAngka(r.porsiBelumDihitung)} porsi belum dihitung uangnya karena harganya belum dipasang.
-        </p>
-      )}
-    </Kartu>
+      <p className="mt-3 text-sm text-tinta-redup">
+        {r.sebelumnya && (
+          <>
+            Periode sebelumnya {r.sebelumnya.untung < 0 ? "rugi" : "untung"}{" "}
+            <Rupiah nilai={Math.abs(r.sebelumnya.untung)} /> dari {formatAngka(r.sebelumnya.hariTercatat)} hari
+            tercatat.{" "}
+          </>
+        )}
+        Dihitung dengan harga dan modal sekarang.
+        {r.porsiBelumDihitung > 0 && (
+          <> {formatAngka(r.porsiBelumDihitung)} porsi belum dihitung uangnya karena harganya belum dipasang.</>
+        )}
+      </p>
+    </div>
   );
 }
 
-function Angka({ nama, children }: { nama: string; children: ReactNode }) {
+function Angka({
+  nama,
+  gelap,
+  className,
+  children,
+}: {
+  nama: string;
+  gelap?: boolean;
+  className?: string;
+  children: ReactNode;
+}) {
   return (
-    <div className="flex items-baseline justify-between gap-3 py-2.5 last:pb-0 lg:flex-col lg:justify-start lg:gap-1 lg:px-6 lg:py-1 lg:first:pl-0 lg:last:pr-0">
-      <dt className="text-sm text-tinta-redup">{nama}</dt>
-      <dd className="text-lg font-bold whitespace-nowrap tabular-nums lg:text-xl">{children}</dd>
-    </div>
+    <Kartu gelap={gelap} className={className}>
+      <dl className="flex h-full flex-col justify-between gap-1.5">
+        <dt className="text-sm text-tinta-redup">{nama}</dt>
+        <dd className="text-2xl font-semibold tracking-tight tabular-nums">{children}</dd>
+      </dl>
+    </Kartu>
   );
 }
 
@@ -76,7 +84,7 @@ export function UangKeMana({ r, target }: { r: RingkasanPeriode; target: number 
         </>
       }
     >
-      <BatangHarga rincian={rincian} status={statusHarga(r.untungPerPorsi ?? 0, target)} />
+      <DonatHarga rincian={rincian} status={statusHarga(r.untungPerPorsi ?? 0, target)} />
     </Kartu>
   );
 }
@@ -106,7 +114,7 @@ export function PerMenu({ menu }: { menu: UntungMenu[] }) {
 
 function Daftar({ baris }: { baris: UntungMenu[] }) {
   return (
-    <ul className="-mx-4 divide-y divide-garis border-t border-garis sm:-mx-5">
+    <ul className="-mx-4 sm:-mx-5">
       {baris.map((b) => {
         const warna = b.untung < 0 ? "text-merah" : undefined;
         return (

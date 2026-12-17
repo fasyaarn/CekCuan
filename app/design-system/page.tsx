@@ -36,12 +36,14 @@ const kanal: Kanal[] = [
 ];
 
 const warna = [
-  ["kertas", "bg-kertas", "Latar halaman"],
-  ["permukaan", "bg-permukaan", "Kartu, input"],
+  ["kertas", "bg-kertas", "Latar halaman, isi input di kartu"],
+  ["permukaan", "bg-permukaan", "Kartu"],
   ["tinta", "bg-tinta", "Teks utama"],
   ["tinta-redup", "bg-tinta-redup", "Teks pendukung"],
-  ["garis", "bg-garis", "Garis tepi"],
-  ["nila", "bg-nila", "Warna utama, aksi"],
+  ["garis", "bg-garis", "Sumbu grafik, kerangka pemuatan"],
+  ["nila", "bg-nila", "Grafik, penanda"],
+  ["nila-tua", "bg-nila-tua", "Tombol utama, sidebar, teks menonjol"],
+  ["nila-sedang", "bg-nila-sedang", "Tombol kedua, ikon sidebar"],
   ["nila-muda", "bg-nila-muda", "Sorotan lembut"],
   ["hijau", "bg-hijau", "Status aman"],
   ["kuning-terang", "bg-kuning-terang", "Status tipis"],
@@ -66,7 +68,7 @@ export default function HalamanDesignSystem() {
       </Kartu>
 
       <Kartu judul="Ayam geprek, Rp17.000 di semua kanal" keterangan="Contoh kartu hasil cek kesehatan harga.">
-        <ul className="-mx-4 divide-y divide-garis sm:-mx-5">
+        <ul className="-mx-4 sm:-mx-5">
           {kanal.map((k) => {
             const cek = cekKesehatanHarga(17_000, HPP, k, TARGET);
             return (
@@ -86,7 +88,7 @@ export default function HalamanDesignSystem() {
 
       <Kartu
         judul="Pembagian harga"
-        keterangan="Ke mana harga jual pergi. Biaya netral, hanya untung yang berwarna status."
+        keterangan="Ke mana harga jual pergi. Biaya biru dan abu-abu, hanya untung yang berwarna status."
       >
         <div className="flex flex-col gap-5">
           {[21_000, 17_000, 14_000].map((harga) => {
@@ -158,7 +160,7 @@ export default function HalamanDesignSystem() {
         <ul className="grid grid-cols-2 gap-3">
           {warna.map(([nama, kelas, guna]) => (
             <li key={nama} className="flex items-center gap-2.5">
-              <span className={`size-9 shrink-0 rounded-kontrol border border-garis ${kelas}`} />
+              <span className={`size-9 shrink-0 rounded-kontrol ${kelas}`} />
               <span className="min-w-0 text-sm leading-tight">
                 <span className="block font-semibold">{nama}</span>
                 <span className="text-tinta-redup">{guna}</span>

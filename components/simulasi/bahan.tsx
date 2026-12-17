@@ -121,7 +121,7 @@ export function SimulatorBahan({
                 value={Math.min(100, Math.max(0, persen))}
                 onChange={(e) => ubahHarga(hargaNaik(bahan.hargaBeli, Number(e.target.value)))}
                 aria-valuetext={`${formatAngka(Math.round(persen))} persen`}
-                className="h-11 w-full cursor-pointer accent-nila"
+                className="h-11 w-full cursor-pointer accent-nila-tua"
               />
             </div>
 
@@ -188,7 +188,7 @@ function KartuDampak({ menu }: { menu: DampakMenu }) {
         </>
       }
     >
-      <ul className="-mx-4 -mb-4 divide-y divide-garis border-t border-garis sm:-mx-5 sm:-mb-5">
+      <ul className="-mx-4 -mb-4 sm:-mx-5 sm:-mb-5">
         {menu.kanal.map((k) => (
           <BarisDampak key={k.sebelum.kanal.id} dampak={k} />
         ))}
@@ -223,8 +223,8 @@ function BarisDampak({ dampak: { sebelum, sesudah } }: { dampak: DampakKanal }) 
       ) : (
         <p className="text-sm text-tinta-redup">Belum ada harga</p>
       )}
-      <p className={kurang ? "mt-1 text-sm font-semibold text-nila" : "mt-1 text-sm text-tinta-redup"}>
-        Harga minimal baru <Rupiah nilai={sesudah.hargaMinimal} className={kurang ? "text-nila" : undefined} />
+      <p className={kurang ? "mt-1 text-sm font-semibold text-nila-tua" : "mt-1 text-sm text-tinta-redup"}>
+        Harga minimal baru <Rupiah nilai={sesudah.hargaMinimal} className={kurang ? "text-nila-tua" : undefined} />
       </p>
     </li>
   );

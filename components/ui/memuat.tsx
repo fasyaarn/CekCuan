@@ -4,7 +4,7 @@ import { Kisi } from "./halaman";
 /** Satu kartu kosong yang bentuknya mirip isi yang sedang dimuat. */
 function KartuMemuat({ baris }: { baris: number }) {
   return (
-    <div className="rounded-kartu border border-garis bg-permukaan p-4 sm:p-5">
+    <div className="rounded-kartu bg-permukaan p-4 sm:p-5">
       <Garis className="h-5 w-2/5" />
       <Garis className="mt-2 h-3.5 w-3/5" />
       <div className="mt-5 flex flex-col gap-4">

@@ -45,4 +45,4 @@ export function idKeterangan(id: string, petunjuk?: ReactNode, galat?: ReactNode
 
 /** Kelas kotak input bersama. */
 export const kelasKotakInput =
-  "flex h-12 items-center rounded-kontrol border bg-permukaan transition-colors focus-within:border-nila focus-within:ring-2 focus-within:ring-nila/25";
+  "flex h-12 items-center rounded-kontrol bg-[var(--isi-input,var(--color-permukaan))] transition-shadow focus-within:ring-2 focus-within:ring-nila-tua";

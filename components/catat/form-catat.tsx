@@ -255,7 +255,7 @@ function KartuUntung({ untung, judul }: { untung: UntungRiil; judul: string }) {
           </p>
 
           {untung.perKanal.length > 0 && (
-            <ul className="mt-4 divide-y divide-garis border-t border-garis">
+            <ul className="mt-4 ">
               {untung.perKanal.map((k) => (
                 <li key={k.kanal.id} className="flex items-baseline justify-between gap-3 py-2.5">
                   <span className="min-w-0">
@@ -292,7 +292,7 @@ function KartuSaran({ untung, target }: { untung: UntungRiil; target: number }) 
     >
       <ul className="flex flex-col gap-3">
         {untung.saran.map((s) => (
-          <li key={`${s.menuNama}|${s.kanalNama}`} className="rounded-kontrol bg-nila-muda p-3.5">
+          <li key={`${s.menuNama}|${s.kanalNama}`} className="rounded-kontrol bg-kertas p-3.5">
             <p className="font-semibold">
               {s.menuNama} di {s.kanalNama}
             </p>

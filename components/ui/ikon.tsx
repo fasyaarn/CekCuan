@@ -5,6 +5,7 @@
 import type { SVGProps } from "react";
 
 type PropsIkon = SVGProps<SVGSVGElement> & { ukuran?: number };
+export type IkonProps = PropsIkon;
 
 function Svg({ ukuran = 20, children, ...props }: PropsIkon) {
   return (
@@ -120,6 +121,26 @@ export function IkonSimulasi(props: PropsIkon) {
       <path d="M4 8h7M16 8h4M4 16h4M13 16h7" />
       <circle cx="13.5" cy="8" r="2.5" />
       <circle cx="10.5" cy="16" r="2.5" />
+    </Svg>
+  );
+}
+
+/** Panah keluar dari pintu. */
+export function IkonKeluar(props: PropsIkon) {
+  return (
+    <Svg {...props}>
+      <path d="M10 4.5H6.5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1H10" />
+      <path d="M15 8l4 4-4 4M19 12H9.5" />
+    </Svg>
+  );
+}
+
+/** Kepala dan bahu satu orang. */
+export function IkonPengguna(props: PropsIkon) {
+  return (
+    <Svg {...props}>
+      <circle cx="12" cy="8.5" r="3.5" />
+      <path d="M5 19.5c.6-3.6 3.4-5.5 7-5.5s6.4 1.9 7 5.5" />
     </Svg>
   );
 }
