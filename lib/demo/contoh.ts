@@ -276,8 +276,13 @@ const PORSI_CONTOH = [
   [5, 3, 8],
   [10, 4, 6],
 ];
-/** Ramai-sepinya 27 hari sebelum hari ini, dalam persen. Tiap baris berakhir di hari yang sama dengan hari ini. */
+/**
+ * Ramai-sepinya 89 hari sebelum hari ini, dalam persen, supaya grafik "Per bulan" (3 × 30 hari) terisi.
+ * Tiap baris mingguan berakhir di hari yang sama dengan hari ini.
+ */
+const MINGGU_LAMA = [65, 75, 55, 90, 105, 95, 70];
 const RAMAI_CONTOH = [
+  ...Array.from({ length: 62 }, (_, i) => MINGGU_LAMA[(i + 1) % 7]),
   ...[70, 80, 60, 95, 110, 100, 75],
   ...[75, 85, 65, 100, 115, 110, 80],
   ...[70, 90, 70, 105, 120, 115, 85],
@@ -285,7 +290,7 @@ const RAMAI_CONTOH = [
 ];
 
 /**
- * Contoh yang siap dipakai di demo: ditambah catatan jualan empat minggu terakhir, supaya rekapan
+ * Contoh yang siap dipakai di demo: ditambah catatan jualan tiga bulan terakhir, supaya rekapan
  * beranda langsung berisi. Hari ini sengaja kosong, untuk dicoba pengunjung.
  */
 export function mulaiContoh(id: IdContoh, hariIni: string): DataDemo {

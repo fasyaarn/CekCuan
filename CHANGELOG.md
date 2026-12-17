@@ -55,6 +55,7 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/).
 - Nama aplikasi berganti dari Harga Aman menjadi CekCuan, di aplikasi, dokumen, dan nama package. (Zikri)
 
 ### Diperbaiki
+- Rekapan "Per bulan" di mode demo sekarang terisi: usaha contoh berisi catatan jualan tiga bulan. Demo yang sudah pernah dibuka perlu "Ganti contoh usaha" di halaman Usaha. (Fasya)
 - Angka rugi di simulasi dan rincian harga sekarang benar-benar merah; sebelumnya tampil hitam. (Zikri)
 - Tombol "Simpan harga" tidak lagi keluar dari layar HP kecil saat bersebelahan dengan tombol lain. (Zikri)
 - Halaman yang butuh login (`/masuk`, `/app`) tidak lagi memunculkan galat `Date.now()` di mode dev, dan peringatan hydration karena ekstensi browser di `<html>` dibungkam. (Fasya)

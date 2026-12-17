@@ -20,7 +20,7 @@ CekCuan menghitung mundur dari potongan tiap kanal. Untuk untung Rp3.000 per por
 
 ## Coba tanpa daftar
 
-Buka halaman depan, tekan **Coba demo**, lalu pilih usaha contoh: ayam geprek, kedai kopi, atau seblak. Semua usaha contoh fiktif dan sudah berisi catatan jualan empat minggu, jadi rekapan di Beranda langsung terlihat. Data demo hanya disimpan di browser.
+Buka halaman depan, tekan **Coba demo**, lalu pilih usaha contoh: ayam geprek, kedai kopi, atau seblak. Semua usaha contoh fiktif dan sudah berisi catatan jualan tiga bulan, jadi rekapan di Beranda langsung terlihat. Data demo hanya disimpan di browser.
 
 ## Fitur
 
@@ -31,7 +31,7 @@ Buka halaman depan, tekan **Coba demo**, lalu pilih usaha contoh: ayam geprek, k
 | Kanal jualan: komisi, pajak, kemasan, target untung | Dari usaha contoh | `/app/kanal` |
 | Harga minimal per kanal dan status Aman, Tipis, atau Rugi | `/demo/harga` | `/app/harga` |
 | Catat jualan harian dan untung riil | `/demo/catat` | `/app/catat` |
-| Beranda: rekapan untung 7 hari atau 4 minggu, per kanal, per menu, dan harga yang perlu dinaikkan | `/demo` | `/app` |
+| Beranda: rekapan untung per hari, minggu, atau bulan, per kanal, per menu, dan harga yang perlu dinaikkan | `/demo` | `/app` |
 | Simulasi promo dan bahan naik | `/demo/simulasi` | `/app/simulasi` |
 | Etalase publik dengan pesanan lewat WhatsApp | – | `/app/etalase`, tampil di `/toko/[alamat]` |
 

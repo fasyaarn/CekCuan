@@ -131,7 +131,7 @@ describe("rekapan", () => {
 });
 
 describe("contoh demo", () => {
-  it("kedua periode terisi di semua contoh, hari ini kosong", () => {
+  it("semua periode terisi di semua contoh, hari ini kosong", () => {
     for (const c of DAFTAR_CONTOH) {
       const data = mulaiContoh(c.id, HARI);
       const m = ringkasPeriode(data, HARI, "7hari");
@@ -139,7 +139,9 @@ describe("contoh demo", () => {
       expect(m.sebelumnya?.hariTercatat).toBe(7);
       const b = ringkasPeriode(data, HARI, "4minggu");
       expect(b.batang.map((h) => h.hariTercatat)).toEqual([7, 7, 7, 6]);
-      for (const p of [m, b]) {
+      const t = ringkasPeriode(data, HARI, "3bulan");
+      expect(t.batang.map((h) => h.hariTercatat)).toEqual([30, 30, 29]);
+      for (const p of [m, b, t]) {
         expect(p.porsiBelumDihitung).toBe(0);
         expect(p.total.untung).toBeGreaterThan(0);
         expect(p.tambahan).toBeGreaterThan(0);
