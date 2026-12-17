@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
-import { TandaLogo } from "@/components/logo";
+import { TandaLogo, TulisanLogo } from "@/components/logo";
 import { BadgeStatus, IkonCentang, IkonKembali, IkonLanjut, IkonUntung, Rupiah, kelasTombol } from "@/components/ui";
 import { ambilUser } from "@/lib/supabase/sesi";
 import { FormMasuk } from "./form-masuk";
@@ -25,9 +25,9 @@ export default function HalamanMasuk() {
         />
 
         <header className="relative flex items-center justify-between">
-          <Link href="/" className="inline-flex items-center gap-2 rounded-kontrol text-xl font-bold tracking-tight">
-            <TandaLogo ukuran={32} />
-            CekCuan
+          <Link href="/" className="inline-flex items-center gap-2 rounded-kontrol text-xl">
+            <TandaLogo ukuran={36} />
+            <TulisanLogo />
           </Link>
           <Link href="/" className={kelasTombol("hantu", "kecil")}>
             <IkonKembali ukuran={18} />
@@ -36,9 +36,7 @@ export default function HalamanMasuk() {
         </header>
 
         <main className="relative mx-auto flex w-full max-w-sm flex-1 flex-col justify-center py-10">
-          <span className="mx-auto inline-flex size-16 items-center justify-center rounded-kartu bg-langit shadow-[0_10px_24px_-12px_rgb(23_103_168/0.6)]">
-            <TandaLogo ukuran={40} terang />
-          </span>
+          <TandaLogo ukuran={72} className="mx-auto border-2 border-garis shadow-[0_10px_24px_-12px_rgb(23_103_168/0.6)]" />
           <h1 className="mt-5 text-center text-2xl font-bold tracking-tight md:text-3xl">Masuk ke CekCuan</h1>
           <p className="mt-2 mb-8 text-center text-base text-tinta-redup">Menu dan harga kamu tersimpan, buka lagi kapan saja.</p>
 

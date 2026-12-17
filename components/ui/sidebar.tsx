@@ -48,7 +48,7 @@ export function DenganSidebar({
           aria-label="CekCuan, Beranda"
           className="rounded-kontrol focus-visible:outline-tinta"
         >
-          <TandaLogo ukuran={48} terang />
+          <TandaLogo ukuran={48} className="shadow-[0_6px_14px_-8px_rgb(11_37_69/0.6)]" />
         </Link>
         {/* Alamat halaman ber-id baru diketahui saat dibuka, jadi penanda aktifnya menyusul. */}
         <Suspense fallback={<Menu dasar={dasar} alamat="" akun={akun} />}>
