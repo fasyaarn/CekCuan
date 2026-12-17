@@ -211,7 +211,7 @@ function Hasil({
         </div>
 
         {/* Skala sama: batang promo lebih pendek sebesar diskonnya. */}
-        <div className="mt-4 flex flex-col gap-4 border-t border-garis pt-4">
+        <div className="mt-4 flex flex-col gap-4 pt-4">
           <div>
             <p className="mb-2 text-sm font-semibold">Tanpa promo</p>
             <BatangHarga rincian={tanpaPromo} status={tanpaPromo.status} skala={skala} legenda={false} />
@@ -222,7 +222,7 @@ function Hasil({
           </div>
         </div>
 
-        <dl className="mt-4 flex flex-col gap-2 border-t border-garis pt-4 text-base">
+        <dl className="mt-4 flex flex-col gap-2 pt-4 text-base">
           <BarisRincian label="Harga normal">
             <Rupiah nilai={hasil.hargaJual} />
           </BarisRincian>

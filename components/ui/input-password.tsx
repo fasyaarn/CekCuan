@@ -22,7 +22,7 @@ export function InputPassword({ label, petunjuk, galat, id, className, ...props 
 
   return (
     <Bidang id={idInput} label={label} petunjuk={petunjuk} galat={galat}>
-      <div className={gabung(kelasKotakInput, galat ? "border-merah" : "border-garis-tegas")}>
+      <div className={gabung(kelasKotakInput, galat ? "ring-2 ring-merah" : undefined)}>
         <input
           id={idInput}
           type={terlihat ? "text" : "password"}
@@ -44,7 +44,7 @@ export function InputPassword({ label, petunjuk, galat, id, className, ...props 
           onClick={() => setTerlihat((v) => !v)}
           aria-label={terlihat ? "Sembunyikan password" : "Lihat password"}
           aria-pressed={terlihat}
-          className="inline-flex size-11 shrink-0 items-center justify-center rounded-kontrol text-tinta-redup transition-colors hover:text-nila focus-visible:outline-2 focus-visible:outline-nila"
+          className="inline-flex size-11 shrink-0 items-center justify-center rounded-kontrol text-tinta-redup transition-colors hover:text-nila-tua focus-visible:outline-2 focus-visible:outline-nila"
         >
           {terlihat ? <IkonMataTertutup /> : <IkonMata />}
         </button>

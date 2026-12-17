@@ -17,7 +17,7 @@ export function Pilihan({
   const id = useId();
   return (
     <Bidang id={id} label={label} petunjuk={petunjuk} galat={galat}>
-      <div className={gabung(kelasKotakInput, "relative", galat ? "border-merah" : "border-garis-tegas")}>
+      <div className={gabung(kelasKotakInput, "relative", galat ? "ring-2 ring-merah" : undefined)}>
         <select
           id={id}
           aria-invalid={galat ? true : undefined}
@@ -85,7 +85,7 @@ export function KonfirmasiHapus({
     );
   }
   return (
-    <div className="flex flex-col gap-3 rounded-kartu border border-merah/40 bg-merah-muda p-4" role="alert">
+    <div className="flex flex-col gap-3 rounded-kartu bg-merah-muda p-4" role="alert">
       <p className="font-semibold text-merah">{pertanyaan}</p>
       <div className="flex gap-2">
         <Tombol varian="bahaya" onClick={onHapus} disabled={sibuk} className="flex-1">

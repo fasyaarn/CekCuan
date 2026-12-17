@@ -4,7 +4,7 @@ import { KerangkaHalaman, Memuat } from "@/components/ui";
 import { ambilDataHarga } from "@/lib/supabase/harga";
 import { buatClientServer } from "@/lib/supabase/server";
 import { wajibMasuk } from "@/lib/supabase/sesi";
-import { gantiHargaBahan } from "./aksi";
+import { simpanBahanLaluSegarkan } from "../menu/aksi";
 
 export const metadata = { title: "Simulasi" };
 
@@ -27,5 +27,5 @@ export default function HalamanSimulasi() {
 async function IsiSimulasi() {
   await wajibMasuk();
   const supabase = await buatClientServer();
-  return <Simulasi data={await ambilDataHarga(supabase)} dasar="/app" simpanBahan={gantiHargaBahan} />;
+  return <Simulasi data={await ambilDataHarga(supabase)} dasar="/app" simpanBahan={simpanBahanLaluSegarkan} />;
 }

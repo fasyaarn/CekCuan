@@ -5,7 +5,7 @@ import { formatTanggal, type BatangUntung } from "@/lib/demo/catatan";
 import { formatAngka, formatPendek } from "@/lib/format";
 
 /** Tinggi bidang batang, dibagi untung (atas garis nol) dan rugi (bawah garis nol). */
-const TINGGI = 144;
+const TINGGI = 250;
 /** Ruang untuk angka di ujung batang. */
 const RUANG_LABEL = 24;
 
@@ -22,6 +22,7 @@ const utc = (tanggal: string) => new Date(`${tanggal}T00:00:00Z`);
 export function GrafikUntung({ batang, dasar }: { batang: BatangUntung[]; dasar: string }) {
   const atas = Math.max(0, ...batang.map((h) => h.untung));
   const bawah = Math.max(0, ...batang.map((h) => -h.untung));
+  const puncak = atas > 0 ? batang.findIndex((h) => h.untung === atas) : -1;
   const rentang = atas + bawah || 1;
   const tinggiAtas = (atas / rentang) * TINGGI + RUANG_LABEL;
   const tinggiBawah = bawah > 0 ? (bawah / rentang) * TINGGI + RUANG_LABEL : 0;
@@ -53,20 +54,24 @@ export function GrafikUntung({ batang, dasar }: { batang: BatangUntung[]; dasar:
                 <>
                   {label}
                   <span
-                    className="w-3/5 max-w-10 rounded-t-[4px] bg-nila transition-[height] duration-200 ease-out"
+                    className={gabung(
+                      "rounded-full transition-[height,background-color] duration-200 ease-out",
+                      // Yang paling untung lebih tebal dan lebih tua; lainnya biru biasa.
+                      i === puncak ? "w-3/5 max-w-10 bg-nila-tua" : "w-2/5 max-w-6 bg-nila group-hover:bg-nila-tua",
+                    )}
                     style={{ height: tinggi }}
                   />
                 </>
               )}
-              {!tercatat && <span className="mb-1.5 h-0.5 w-3 rounded-full bg-garis-tegas" />}
+              {!tercatat && <span className="mb-1.5 h-0.5 w-3 rounded-full bg-garis" />}
             </span>
-            <span className="h-px w-full bg-garis-tegas" />
+            <span className="h-px w-full bg-garis" />
             {bawah > 0 && (
               <span className="flex w-full flex-col items-center" style={{ height: tinggiBawah }}>
                 {rugi && (
                   <>
                     <span
-                      className="w-3/5 max-w-10 rounded-b-[4px] bg-merah transition-[height] duration-200 ease-out"
+                      className="w-2/5 max-w-6 rounded-full bg-merah transition-[height] duration-200 ease-out"
                       style={{ height: tinggi }}
                     />
                     {label}
@@ -79,7 +84,7 @@ export function GrafikUntung({ batang, dasar }: { batang: BatangUntung[]; dasar:
               aria-hidden="true"
               className={gabung(
                 "mt-1.5 text-center text-sm leading-tight",
-                terakhir ? "font-bold text-nila" : "text-tinta-redup",
+                terakhir ? "font-bold text-nila-tua" : "text-tinta-redup",
               )}
             >
               {namaPendek}
@@ -98,7 +103,7 @@ export function GrafikUntung({ batang, dasar }: { batang: BatangUntung[]; dasar:
             <span
               aria-hidden="true"
               className={gabung(
-                "pointer-events-none absolute bottom-full z-10 mb-1 hidden w-max rounded-kontrol border border-garis bg-permukaan px-3 py-2 text-sm group-hover:block group-focus-visible:block",
+                "pointer-events-none absolute bottom-full z-10 mb-1 hidden w-max rounded-kontrol bg-kertas px-3 py-2 text-sm shadow-[0_8px_20px_-6px_rgb(13_71_161/0.35)] group-hover:block group-focus-visible:block",
                 i < batang.length / 3 ? "left-0" : i >= (batang.length * 2) / 3 ? "right-0" : "left-1/2 -translate-x-1/2",
               )}
             >
@@ -119,7 +124,7 @@ export function GrafikUntung({ batang, dasar }: { batang: BatangUntung[]; dasar:
             {harian ? (
               <Link
                 href={`${dasar}/catat?tanggal=${h.awal}`}
-                className={gabung(kelas, "transition-colors hover:bg-nila-muda/60")}
+                className={gabung(kelas, "transition-colors hover:bg-kertas/70")}
               >
                 {isi}
               </Link>

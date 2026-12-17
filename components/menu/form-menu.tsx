@@ -218,7 +218,7 @@ export function FormMenu({
                 )}
 
                 {bahanBaru ? (
-                  <div className="rounded-kontrol border border-garis bg-kertas p-4">
+                  <div className="rounded-kontrol bg-kertas p-4">
                     <p className="mb-3 font-bold">Bahan baru</p>
                     <FormBahan
                       daftarBahan={semuaBahan}
@@ -256,7 +256,7 @@ export function FormMenu({
                         <Rupiah nilai={biayaLain} />
                       </dd>
                     </div>
-                    <div className="mt-1 flex items-baseline justify-between gap-3 border-t border-garis pt-2.5 font-semibold">
+                    <div className="mt-1 flex items-baseline justify-between gap-3 pt-2.5 font-semibold">
                       <dt>Total</dt>
                       <dd>
                         <Rupiah nilai={modalBahan + biayaLain} ukuran="sedang" />
@@ -272,7 +272,7 @@ export function FormMenu({
             <GalatSimpan pesan={galatSimpan} />
 
             {awal && (
-              <div className="mt-2 border-t border-garis pt-5">
+              <div className="mt-2 pt-5">
                 <KonfirmasiHapus
                   pertanyaan={`Hapus ${awal.nama}? Harga dan catatan jualan menu ini ikut hilang.`}
                   labelTombol="Hapus menu"

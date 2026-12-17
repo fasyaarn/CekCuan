@@ -1,25 +1,27 @@
 @import "tailwindcss";
 
 /*
- * Token desain CekCuan. Pakai lewat kelas Tailwind, mis. bg-kertas, text-nila,
+ * Token desain CekCuan. Pakai lewat kelas Tailwind, mis. bg-kertas, text-nila-tua,
  * rounded-kartu. Jangan menulis hex langsung di komponen.
  *
- * Warna utama nila (pewarna batik) sengaja bukan hijau/kuning/merah,
+ * Tema terang berpalet biru: latar putih, kartu biru muda. Tanpa border dan tanpa gradasi,
+ * bidang dibedakan oleh warna isinya. Biru sengaja bukan hijau/kuning/merah,
  * supaya tidak tertukar dengan warna status harga.
  */
 @theme {
   /* Dasar */
-  --color-kertas: #f4f5f1; /* latar halaman, seperti kertas nota */
-  --color-permukaan: #ffffff; /* kartu, input */
-  --color-tinta: #1b2140; /* teks utama */
-  --color-tinta-redup: #5b6280; /* teks pendukung */
-  --color-garis: #dadde5; /* garis tepi */
-  --color-garis-tegas: #b9bdcc; /* garis input, hover */
+  --color-kertas: #ffffff; /* latar halaman, isi input di dalam kartu */
+  --color-permukaan: #e3f2fd; /* kartu, isi input di luar kartu */
+  --color-tinta: #0d47a1; /* teks utama */
+  --color-tinta-redup: #3a6496; /* teks pendukung, 6,1:1 di atas putih */
+  --color-garis: #90caf9; /* sumbu grafik, kerangka pemuatan */
+  --color-garis-tegas: #2196f3;
 
-  /* Utama */
-  --color-nila: #2e3e9e;
-  --color-nila-tua: #23307d;
-  --color-nila-muda: #e6e9f7;
+  /* Biru */
+  --color-nila: #2196f3; /* grafik dan penanda; terlalu terang untuk teks kecil */
+  --color-nila-tua: #0d47a1; /* tombol utama, sidebar, teks yang menonjol */
+  --color-nila-sedang: #90caf9; /* tombol kedua, ikon di sidebar */
+  --color-nila-muda: #e3f2fd; /* sorotan lembut */
 
   /* Status harga: teks/ikon, lalu latar lembutnya */
   --color-hijau: #1d7a48;
@@ -31,8 +33,8 @@
   --color-merah-muda: #fbe6e3;
 
   /* Radius: makin besar wadahnya, makin besar radiusnya */
-  --radius-kontrol: 0.75rem; /* tombol, input */
-  --radius-kartu: 1.25rem; /* kartu */
+  --radius-kontrol: 0.75rem; /* input, daftar */
+  --radius-kartu: 1.5rem; /* kartu */
 }
 
 @theme inline {
@@ -49,10 +51,17 @@ body {
   font-family: var(--font-sans);
 }
 
-/* Fokus keyboard selalu terlihat */
-:focus-visible {
-  outline: 3px solid var(--color-nila);
-  outline-offset: 2px;
+::selection {
+  background: var(--color-nila-sedang);
+  color: var(--color-tinta);
+}
+
+/* Di layer base supaya kelas outline-* bisa menimpanya (mis. di atas sidebar biru tua). */
+@layer base {
+  :focus-visible {
+    outline: 3px solid var(--color-nila-tua);
+    outline-offset: 2px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

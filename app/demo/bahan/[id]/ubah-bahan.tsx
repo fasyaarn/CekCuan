@@ -18,11 +18,10 @@ export function UbahBahan() {
         if (!baru && !bahan) return <TidakDitemukan judul="Ubah bahan" apa="Bahan" kembaliKe={KE_DAFTAR} />;
         return (
           <HalamanBahan
-            daftarBahan={data.bahan}
-            daftarMenu={data.menu}
+            data={data}
             awal={bahan}
-            kembaliKe={KE_DAFTAR}
-            simpanBahan={async (b) => tulisDemo(simpanBahan(data, b)) ?? router.push(KE_DAFTAR)}
+            dasar="/demo"
+            simpanBahan={async (b) => tulisDemo(simpanBahan(data, b))}
             hapusBahan={async (bahanId) => tulisDemo(hapusBahan(data, bahanId)) ?? router.push(KE_DAFTAR)}
           />
         );

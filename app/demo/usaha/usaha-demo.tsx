@@ -72,12 +72,12 @@ function GantiContoh() {
   const [yakin, setYakin] = useState(false);
 
   return (
-    <section className="mt-2 flex flex-col gap-3 border-t border-garis pt-5">
+    <section className="mt-2 flex flex-col gap-3 pt-5">
       <p className="text-sm leading-relaxed text-tinta-redup">
         Data demo tersimpan di browser ini saja. Kalau riwayat browser dihapus, datanya ikut hilang.
       </p>
       {yakin ? (
-        <div className="flex flex-col gap-3 rounded-kartu border border-merah/40 bg-merah-muda p-4" role="alert">
+        <div className="flex flex-col gap-3 rounded-kartu bg-merah-muda p-4" role="alert">
           <p className="font-semibold text-merah">Hapus data demo ini? Angka yang sudah kamu ubah ikut hilang.</p>
           <div className="flex gap-2">
             <Tombol varian="bahaya" onClick={hapusDemo} className="flex-1">

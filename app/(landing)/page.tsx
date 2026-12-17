@@ -67,7 +67,7 @@ export default function HalamanLanding() {
             keterangan="Untung per porsi, target Rp3.000"
             className="md:p-6"
           >
-            <ul className="-mx-4 divide-y divide-garis sm:-mx-5 md:-mx-6">
+            <ul className="-mx-4 sm:-mx-5 md:-mx-6">
               {cekSemuaKanal.map(({ kanal, rincian }) => (
                 <li
                   key={kanal.id}
@@ -84,7 +84,7 @@ export default function HalamanLanding() {
                 </li>
               ))}
             </ul>
-            <KunciBatang className="border-t border-garis pt-3" />
+            <KunciBatang className="pt-3" />
           </Kartu>
         </section>
 
@@ -118,7 +118,7 @@ export default function HalamanLanding() {
               <BarisNota label="Yang kamu terima" nilai={rincianOjol.diterima} tebal garisAtas />
               <BarisNota titik="modal" label="Modal per porsi" nilai={-rincianOjol.hpp} />
               <BarisNota titik="kemasan" label="Kemasan" nilai={-rincianOjol.kemasan} />
-              <div className="mt-1 flex items-center justify-between gap-3 border-t-2 border-dashed border-garis-tegas pt-3.5">
+              <div className="mt-1 flex items-center justify-between gap-3 pt-3.5">
                 <dt className="font-bold">Untung</dt>
                 <dd className="flex items-center gap-3">
                   <BadgeStatus status={cekSemuaKanal[2].rincian.status} />
@@ -149,7 +149,7 @@ export default function HalamanLanding() {
           }
         >
           <Kartu judul="Harga minimal geprek" keterangan="Target untung Rp3.000 per porsi" className="md:p-6">
-            <ul className="-mx-4 divide-y divide-garis sm:-mx-5 md:-mx-6">
+            <ul className="-mx-4 sm:-mx-5 md:-mx-6">
               {hargaMinimalKanal.map(({ kanal, persis, saran }) => (
                 <li key={kanal.id} className="flex items-end justify-between gap-3 px-4 py-3.5 sm:px-5 md:px-6">
                   <div className="min-w-0">
@@ -160,7 +160,7 @@ export default function HalamanLanding() {
                       </p>
                     )}
                   </div>
-                  <Rupiah nilai={saran} ukuran="sedang" className="text-nila" />
+                  <Rupiah nilai={saran} ukuran="sedang" className="text-nila-tua" />
                 </li>
               ))}
             </ul>
@@ -168,7 +168,7 @@ export default function HalamanLanding() {
         </Bagian>
 
         {/* Kepercayaan data (T4) */}
-        <section className="border-y border-garis bg-permukaan">
+        <section className="bg-permukaan">
           <div className="mx-auto grid w-full max-w-5xl xl:max-w-6xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-2 md:py-16">
             <div>
               <h2 className="text-2xl font-extrabold tracking-tight">Datamu tetap di HP kamu</h2>
@@ -201,7 +201,7 @@ export default function HalamanLanding() {
         </section>
       </main>
 
-      <footer className="border-t border-garis">
+      <footer>
         <div className="mx-auto flex w-full max-w-5xl xl:max-w-6xl flex-col gap-2 px-4 py-6 text-sm text-tinta-redup sm:px-6">
           <Logo />
           <p>Angka komisi di halaman ini hanya contoh. Cek tarif terbaru di aplikasi mitra kamu.</p>
@@ -243,7 +243,7 @@ function BarisNota({
     <div
       className={
         "flex items-baseline justify-between gap-3" +
-        (garisAtas ? " border-t border-garis pt-2.5" : "") +
+        (garisAtas ? " pt-2.5" : "") +
         (tebal ? " font-semibold" : "")
       }
     >
@@ -266,7 +266,7 @@ function Langkah({ nomor, judul, children }: { nomor: number; judul: string; chi
   return (
     <li className="flex gap-4">
       <span
-        className="flex size-9 shrink-0 items-center justify-center rounded-full bg-nila text-base font-bold text-white tabular-nums"
+        className="flex size-9 shrink-0 items-center justify-center rounded-full bg-nila-tua text-base font-bold text-white tabular-nums"
         aria-hidden="true"
       >
         {nomor}

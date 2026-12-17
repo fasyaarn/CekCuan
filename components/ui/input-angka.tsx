@@ -79,7 +79,7 @@ export function InputAngka({
 
   return (
     <Bidang id={idInput} label={label} petunjuk={petunjuk} galat={galat}>
-      <div className={gabung(kelasKotakInput, galat ? "border-merah" : "border-garis-tegas")}>
+      <div className={gabung(kelasKotakInput, galat ? "ring-2 ring-merah" : undefined)}>
         {jenis === "rupiah" && (
           <span className="pl-3.5 text-base font-semibold text-tinta-redup" aria-hidden="true">
             Rp

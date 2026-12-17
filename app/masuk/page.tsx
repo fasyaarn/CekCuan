@@ -24,7 +24,7 @@ export default function HalamanMasuk() {
       </Kartu>
       <p className="text-center text-sm text-tinta-redup">
         Cuma mau lihat-lihat?{" "}
-        <Link href="/demo" className="font-semibold text-nila">
+        <Link href="/demo" className="font-semibold text-nila-tua">
           Coba demo tanpa daftar
         </Link>
       </p>

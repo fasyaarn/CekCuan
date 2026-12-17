@@ -40,7 +40,7 @@ export function KartuMenuHarga({
     >
       {form || (
         <>
-          <ul className="-mx-4 divide-y divide-garis border-y border-garis sm:-mx-5">
+          <ul className="-mx-4 sm:-mx-5">
             {menu.kanal.map((b) => (
               <BarisHarga key={b.kanal.id} baris={b} />
             ))}
@@ -50,7 +50,7 @@ export function KartuMenuHarga({
       )}
 
       <details className="group -mx-4 -mb-4 sm:-mx-5 sm:-mb-5">
-        <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-4 text-sm font-semibold text-nila sm:px-5 [&::-webkit-details-marker]:hidden">
+        <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-4 text-sm font-semibold text-nila-tua sm:px-5 [&::-webkit-details-marker]:hidden">
           Rincian modal
           <IkonBuka ukuran={18} className="shrink-0 transition-transform group-open:rotate-180" />
         </summary>
@@ -70,7 +70,7 @@ export function KartuMenuHarga({
             />
           ))}
           <BarisRincian label="Biaya tersembunyi" nilai={menu.tersembunyi} />
-          <div className="mt-1 border-t border-garis pt-2.5 font-semibold">
+          <div className="mt-1 pt-2.5 font-semibold">
             <BarisRincian label="Modal per porsi" nilai={menu.hpp} />
           </div>
         </dl>
@@ -104,9 +104,9 @@ function BarisHarga({ baris }: { baris: BarisKanal }) {
 
       {terpasang && <BatangHarga rincian={terpasang.rincian} status={terpasang.status} className="mt-3" />}
 
-      <p className={kurang ? "mt-2 text-sm font-semibold text-nila" : "mt-2 text-sm text-tinta-redup"}>
+      <p className={kurang ? "mt-2 text-sm font-semibold text-nila-tua" : "mt-2 text-sm text-tinta-redup"}>
         {kurang ? "Naikkan ke minimal " : "Harga minimal "}
-        <Rupiah nilai={hargaMinimal} className={kurang ? "text-nila" : undefined} />
+        <Rupiah nilai={hargaMinimal} className={kurang ? "text-nila-tua" : undefined} />
       </p>
     </li>
   );

@@ -51,14 +51,14 @@ export function DaftarMenuBahan({
           {menu.length === 0 ? (
             <p className="text-base text-tinta-redup">Belum ada menu. Tambahkan menu pertamamu di bawah.</p>
           ) : (
-            <ul className="-mx-4 divide-y divide-garis border-t border-garis sm:-mx-5">
+            <ul className="-mx-4 sm:-mx-5">
               {menu.map((m) => {
                 const modal = modalBahan(m, bahan);
                 return (
                   <li key={m.id}>
                     <Link
                       href={`${dasar}/menu/${m.id}`}
-                      className="flex min-h-16 items-center justify-between gap-3 px-4 py-3 hover:bg-nila-muda/60 sm:px-5"
+                      className="flex min-h-16 items-center justify-between gap-3 px-4 py-3 hover:bg-kertas/70 sm:px-5"
                     >
                       <span className="min-w-0">
                         <span className="block font-semibold">{m.nama}</span>
@@ -72,7 +72,7 @@ export function DaftarMenuBahan({
                           )}
                         </span>
                       </span>
-                      <span className="shrink-0 text-sm font-semibold text-nila">Ubah</span>
+                      <span className="shrink-0 text-sm font-semibold text-nila-tua">Ubah</span>
                     </Link>
                   </li>
                 );
@@ -94,14 +94,14 @@ export function DaftarMenuBahan({
           {bahanUrut.length === 0 ? (
             <p className="text-base text-tinta-redup">Belum ada bahan. Bahan juga bisa ditambahkan saat membuat menu.</p>
           ) : (
-            <ul className="-mx-4 divide-y divide-garis border-t border-garis sm:-mx-5">
+            <ul className="-mx-4 sm:-mx-5">
               {bahanUrut.map((b) => {
                 const dipakai = menuPemakai({ menu }, b.id).length;
                 return (
                   <li key={b.id}>
                     <Link
                       href={`${dasar}/bahan/${b.id}`}
-                      className="flex min-h-14 items-center justify-between gap-3 px-4 py-3 hover:bg-nila-muda/60 sm:px-5"
+                      className="flex min-h-14 items-center justify-between gap-3 px-4 py-3 hover:bg-kertas/70 sm:px-5"
                     >
                       <span className="min-w-0">
                         <span className="block font-semibold">{b.nama}</span>
@@ -110,7 +110,7 @@ export function DaftarMenuBahan({
                           {dipakai === 0 ? ", belum dipakai" : ""}
                         </span>
                       </span>
-                      <span className="shrink-0 text-sm font-semibold text-nila">Ubah</span>
+                      <span className="shrink-0 text-sm font-semibold text-nila-tua">Ubah</span>
                     </Link>
                   </li>
                 );

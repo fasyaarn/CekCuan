@@ -49,9 +49,9 @@ export function ContohForm() {
         <InputAngka label="Harga yang kamu pasang" nilai={hargaPasang} onUbah={setHargaPasang} />
 
         {saran !== null && (
-          <div className="rounded-kontrol bg-nila-muda p-4">
-            <p className="text-sm font-semibold text-nila">Pasang minimal</p>
-            <Rupiah nilai={saran} ukuran="besar" className="text-nila" />
+          <div className="rounded-kontrol bg-kertas p-4">
+            <p className="text-sm font-semibold text-nila-tua">Pasang minimal</p>
+            <Rupiah nilai={saran} ukuran="besar" className="text-nila-tua" />
           </div>
         )}
 

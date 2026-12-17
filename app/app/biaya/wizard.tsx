@@ -412,7 +412,7 @@ function SejauhIni({ daftar }: { daftar: BiayaTetap[] }) {
       ) : (
         <>
           <Rupiah nilai={total} ukuran="besar" />
-          <ul className="mt-4 flex flex-col divide-y divide-garis border-t border-garis">
+          <ul className="mt-4 flex flex-col ">
             {terhitung.map((b) => (
               <Baris key={b.id} label={labelBiaya(b)}>
                 <Rupiah nilai={totalPerPorsi([b]) ?? 0} />
@@ -439,7 +439,7 @@ function Ringkasan({ daftar }: { daftar: BiayaTetap[] }) {
     <Kartu>
       <p className="text-base text-tinta-redup">Biaya tersembunyi per porsi</p>
       <Rupiah nilai={total} ukuran="besar" />
-      <ul className="mt-4 flex flex-col divide-y divide-garis border-t border-garis">
+      <ul className="mt-4 flex flex-col ">
         {daftar.map((b) => (
           <Baris key={b.id} label={labelBiaya(b)}>
             <Rupiah nilai={totalPerPorsi([b]) ?? 0} />

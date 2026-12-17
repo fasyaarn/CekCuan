@@ -200,9 +200,19 @@ export function mundurHari(tanggal: string, n: number): string {
   return d.toISOString().slice(0, 10);
 }
 
-export type Periode = "7hari" | "4minggu";
+/**
+ * Rentang rekapan beranda: `batang` batang grafik, masing-masing `hari` hari.
+ * Tiga bulan = tiga blok 30 hari, bukan bulan kalender, supaya semua batang sama panjang.
+ */
+export const PERIODE = {
+  "7hari": { batang: 7, hari: 1, pilihan: "Per hari", sebut: "7 hari", judul: "Untung tiap hari" },
+  "4minggu": { batang: 4, hari: 7, pilihan: "Per minggu", sebut: "4 minggu", judul: "Untung tiap minggu" },
+  "3bulan": { batang: 3, hari: 30, pilihan: "Per bulan", sebut: "3 bulan", judul: "Untung tiap bulan" },
+} as const;
 
-/** Satu batang grafik: satu hari, atau tujuh hari untuk periode 4 minggu. */
+export type Periode = keyof typeof PERIODE;
+
+/** Satu batang grafik: satu hari, satu minggu, atau 30 hari, sesuai periodenya. */
 export interface BatangUntung {
   awal: string;
   /** Sama dengan `awal` kalau batangnya satu hari. */
@@ -235,7 +245,7 @@ export function rataPerPorsi(untung: Rupiah, porsi: number): Rupiah | null {
 
 /** Rekapan beranda. Empat minggu, bukan sebulan, supaya jumlah akhir pekannya selalu sama. */
 export function ringkasPeriode(data: DataCatat, hariTerakhir: string, periode: Periode): RingkasanPeriode {
-  const [jumlahBatang, hariPerBatang] = periode === "7hari" ? [7, 1] : [4, 7];
+  const { batang: jumlahBatang, hari: hariPerBatang } = PERIODE[periode];
   const panjang = jumlahBatang * hariPerBatang;
 
   const rentang = (awal: string, akhir: string) => {
