@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { Logo, TandaLogo } from "@/components/logo";
+import { Logo, TandaLogo, TulisanLogo } from "@/components/logo";
 import {
   BadgeStatus,
   BatangHarga,
@@ -47,9 +47,9 @@ export default function HalamanLanding() {
       <div className="bg-langit [--color-tinta-redup:#1d3f63]">
       <header className="mx-auto flex w-full max-w-5xl xl:max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
         <Link href="/" className="rounded-kontrol focus-visible:outline-tinta" aria-label="CekCuan, halaman depan">
-          <span className="inline-flex items-center gap-2 text-xl font-bold tracking-tight">
-            <TandaLogo terang ukuran={32} />
-            CekCuan
+          <span className="inline-flex items-center gap-2 text-xl">
+            <TandaLogo ukuran={36} />
+            <TulisanLogo />
           </span>
         </Link>
         <Link href="/masuk" className={kelasTombol("hantu", "kecil") + " bg-kertas px-5 text-tinta hover:bg-langit-muda"}>

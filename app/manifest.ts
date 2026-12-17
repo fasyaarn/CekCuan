@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 
 /**
- * Supaya CekCuan bisa dipasang di layar utama HP. Ikon PNG dibuat dari app/icon.svg;
+ * Supaya CekCuan bisa dipasang di layar utama HP. Ikon PNG dibuat dari public/logo-cekcuan.png (simbol logo resmi);
  * versi maskable latarnya penuh, karena Android memotong sendiri bentuk ikonnya.
  * Sengaja tanpa service worker: tidak ada cache yang bisa menampilkan versi lama.
  */
