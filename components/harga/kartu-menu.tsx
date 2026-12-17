@@ -31,6 +31,7 @@ export function KartuMenuHarga({
   return (
     <Kartu
       judul={menu.nama}
+      keteranganTampil
       keterangan={
         <>
           Modal per porsi <Rupiah nilai={menu.hpp} />
@@ -40,7 +41,7 @@ export function KartuMenuHarga({
     >
       {form || (
         <>
-          <ul className="-mx-4 sm:-mx-5">
+          <ul className="-mx-4 divide-y-2 divide-dashed divide-garis sm:-mx-6">
             {menu.kanal.map((b) => (
               <BarisHarga key={b.kanal.id} baris={b} />
             ))}
@@ -49,12 +50,12 @@ export function KartuMenuHarga({
         </>
       )}
 
-      <details className="group -mx-4 -mb-4 sm:-mx-5 sm:-mb-5">
-        <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-4 text-sm font-semibold text-nila-tua sm:px-5 [&::-webkit-details-marker]:hidden">
+      <details className="group -mx-4 -mb-4 sm:-mx-6 sm:-mb-6">
+        <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-4 text-sm font-semibold text-langit-tua sm:px-6 [&::-webkit-details-marker]:hidden">
           Rincian modal
           <IkonBuka ukuran={18} className="shrink-0 transition-transform group-open:rotate-180" />
         </summary>
-        <dl className="flex flex-col gap-2 px-4 pb-4 text-base sm:px-5 sm:pb-5">
+        <dl className="flex flex-col gap-2 px-4 pb-4 text-base sm:px-6 sm:pb-6">
           {menu.bahan.map((b, i) => (
             <BarisRincian
               key={i}
@@ -84,7 +85,7 @@ function BarisHarga({ baris }: { baris: BarisKanal }) {
   const kurang = terpasang && terpasang.harga < hargaMinimal;
 
   return (
-    <li className="px-4 py-4 sm:px-5">
+    <li className="px-4 py-4 sm:px-6">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="font-semibold">{kanal.nama}</p>
@@ -104,9 +105,9 @@ function BarisHarga({ baris }: { baris: BarisKanal }) {
 
       {terpasang && <BatangHarga rincian={terpasang.rincian} status={terpasang.status} className="mt-3" />}
 
-      <p className={kurang ? "mt-2 text-sm font-semibold text-nila-tua" : "mt-2 text-sm text-tinta-redup"}>
+      <p className={kurang ? "mt-2 text-sm font-semibold text-langit-tua" : "mt-2 text-sm text-tinta-redup"}>
         {kurang ? "Naikkan ke minimal " : "Harga minimal "}
-        <Rupiah nilai={hargaMinimal} className={kurang ? "text-nila-tua" : undefined} />
+        <Rupiah nilai={hargaMinimal} className={kurang ? "text-langit-tua" : undefined} />
       </p>
     </li>
   );

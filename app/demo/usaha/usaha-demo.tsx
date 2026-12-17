@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
-import { Kartu, KerangkaHalaman, Kisi, Rupiah, Tombol, kelasTombol } from "@/components/ui";
+import { IkonBiaya, IkonKanal, IkonMenu, Kartu, KerangkaHalaman, Kisi, Rupiah, Tombol, kelasTombol } from "@/components/ui";
 import type { DataDemo } from "@/lib/demo/contoh";
 import { hapusDemo } from "@/lib/demo/penyimpanan";
 import { rincianBiayaLain } from "@/lib/demo/ringkasan";
@@ -22,7 +22,8 @@ export function UsahaDemo() {
         >
           <Kisi>
             <Kartu
-              judul="Menu dan bahan"
+              ikon={IkonMenu}
+            judul="Menu dan bahan"
               keterangan={data.menu.map((m) => m.nama).join(", ") || "Belum ada menu."}
               aksi={
                 <Link href="/demo/menu" className={kelasTombol("kedua", "kecil")}>
@@ -35,24 +36,26 @@ export function UsahaDemo() {
               </p>
             </Kartu>
 
-            <Kartu judul="Biaya tersembunyi per porsi" keterangan="Dibagi rata ke semua menu.">
-              <ul className="flex flex-col gap-3">
+            <Kartu ikon={IkonBiaya}
+            judul="Biaya tersembunyi per porsi" keterangan="Dibagi rata ke semua menu.">
+              <ul className="flex flex-col divide-y-2 divide-dashed divide-garis">
                 {rincianBiayaLain(data.biayaTetap).map(({ biaya, perPorsi }) => (
-                  <li key={biaya.id} className="flex items-baseline justify-between gap-4">
-                    <div className="min-w-0">
-                      <p className="font-semibold">{namaBiaya(biaya)}</p>
-                      <p className="text-sm text-tinta-redup">{asalBiaya(biaya)}</p>
-                    </div>
+                  <li key={biaya.id} className="flex items-center justify-between gap-4 py-3 first:pt-0 last:pb-0">
+                    <p className="min-w-0 font-semibold">
+                      {namaBiaya(biaya)}
+                      <span className="sr-only">, {asalBiaya(biaya)}</span>
+                    </p>
                     <Rupiah nilai={perPorsi} className="shrink-0" />
                   </li>
                 ))}
               </ul>
             </Kartu>
 
-            <Kartu judul="Potongan tiap kanal" keterangan="Angka komisi hanya contoh. Cek tarif terbaru di aplikasi mitra kamu.">
-              <ul className="flex flex-col gap-3">
+            <Kartu ikon={IkonKanal}
+            judul="Potongan tiap kanal" keterangan="Angka komisi hanya contoh. Cek tarif terbaru di aplikasi mitra kamu.">
+              <ul className="flex flex-col divide-y-2 divide-dashed divide-garis">
                 {data.kanal.map((k) => (
-                  <li key={k.id}>
+                  <li key={k.id} className="py-3 first:pt-0 last:pb-0">
                     <p className="font-semibold">{k.nama}</p>
                     <p className="text-sm text-tinta-redup">{potonganKanal(k)}</p>
                   </li>

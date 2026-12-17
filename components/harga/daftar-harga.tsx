@@ -47,9 +47,9 @@ export function DaftarHarga({
   return (
     <>
       {!adaBiaya && (
-        <p className="rounded-kartu bg-nila-muda px-4 py-3 text-base">
+        <p className="rounded-kartu bg-langit-muda px-4 py-3 text-base">
           Biaya gas, listrik, dan tenaga belum dihitung, jadi modalnya masih kekecilan.{" "}
-          <Link href={`${dasar}/biaya`} className="font-semibold text-nila-tua underline underline-offset-2">
+          <Link href={`${dasar}/biaya`} className="font-semibold text-langit-tua underline underline-offset-2">
             Hitung biaya tersembunyi
           </Link>
         </p>

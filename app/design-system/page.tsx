@@ -36,15 +36,15 @@ const kanal: Kanal[] = [
 ];
 
 const warna = [
-  ["kertas", "bg-kertas", "Latar halaman, isi input di kartu"],
-  ["permukaan", "bg-permukaan", "Kartu"],
-  ["tinta", "bg-tinta", "Teks utama"],
+  ["meja", "bg-meja", "Latar halaman"],
+  ["kertas", "bg-kertas", "Kartu, isi input, lembar nota"],
+  ["tinta", "bg-tinta", "Teks utama, tinta pulpen"],
   ["tinta-redup", "bg-tinta-redup", "Teks pendukung"],
-  ["garis", "bg-garis", "Sumbu grafik, kerangka pemuatan"],
-  ["nila", "bg-nila", "Grafik, penanda"],
-  ["nila-tua", "bg-nila-tua", "Tombol utama, sidebar, teks menonjol"],
-  ["nila-sedang", "bg-nila-sedang", "Tombol kedua, ikon sidebar"],
-  ["nila-muda", "bg-nila-muda", "Sorotan lembut"],
+  ["garis", "bg-garis", "Tepi kartu, garis pemisah baris"],
+  ["garis-tegas", "bg-garis-tegas", "Tepi input, sumbu grafik"],
+  ["langit", "bg-langit", "Stabilo: tombol utama, tab aktif, angka utama"],
+  ["langit-tua", "bg-langit-tua", "Tautan, teks menonjol, grafik"],
+  ["langit-muda", "bg-langit-muda", "Sorotan lembut, isi ikon duotone"],
   ["hijau", "bg-hijau", "Status aman"],
   ["kuning-terang", "bg-kuning-terang", "Status tipis"],
   ["merah", "bg-merah", "Status rugi, galat"],
@@ -68,11 +68,11 @@ export default function HalamanDesignSystem() {
       </Kartu>
 
       <Kartu judul="Ayam geprek, Rp17.000 di semua kanal" keterangan="Contoh kartu hasil cek kesehatan harga.">
-        <ul className="-mx-4 sm:-mx-5">
+        <ul className="-mx-4 divide-y-2 divide-dashed divide-garis sm:-mx-6">
           {kanal.map((k) => {
             const cek = cekKesehatanHarga(17_000, HPP, k, TARGET);
             return (
-              <li key={k.id} className="flex items-center justify-between gap-3 px-4 py-3 sm:px-5">
+              <li key={k.id} className="flex items-center justify-between gap-3 px-4 py-3 sm:px-6">
                 <div className="min-w-0">
                   <p className="font-semibold">{k.nama}</p>
                   <p className="text-sm text-tinta-redup">
@@ -170,10 +170,10 @@ export default function HalamanDesignSystem() {
         </ul>
       </Kartu>
 
-      <Kartu judul="Huruf" keterangan="Plus Jakarta Sans (OFL), satu keluarga untuk semua.">
+      <Kartu judul="Huruf" keterangan="Poppins (OFL), satu keluarga untuk semua.">
         <div className="flex flex-col gap-2">
-          <p className="text-2xl font-extrabold tracking-tight">Judul halaman 24/800</p>
-          <p className="text-lg font-bold">Judul kartu 18/700</p>
+          <p className="text-2xl font-bold tracking-tight">Judul halaman 24/700</p>
+          <p className="text-lg font-semibold">Judul kartu 18/600</p>
           <p className="text-base">Teks isi 16/400. Minimal 16px supaya terbaca di HP murah.</p>
           <p className="text-sm text-tinta-redup">Teks pendukung 14/400</p>
         </div>

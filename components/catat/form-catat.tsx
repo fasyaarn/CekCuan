@@ -221,7 +221,7 @@ function FormCatat({
                         <button
                           type="button"
                           onClick={() => bukaTanggal(r.tanggal)}
-                          className="flex min-h-11 w-full items-center justify-between gap-3 rounded-kontrol px-2 py-2 text-left hover:bg-nila-muda"
+                          className="flex min-h-11 w-full items-center justify-between gap-3 rounded-kontrol px-2 py-2 text-left hover:bg-langit-muda"
                         >
                           <span className="min-w-0">
                             <span className="block font-semibold">{formatTanggal(r.tanggal)}</span>

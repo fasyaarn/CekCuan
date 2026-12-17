@@ -121,7 +121,7 @@ export function SimulatorBahan({
                 value={Math.min(100, Math.max(0, persen))}
                 onChange={(e) => ubahHarga(hargaNaik(bahan.hargaBeli, Number(e.target.value)))}
                 aria-valuetext={`${formatAngka(Math.round(persen))} persen`}
-                className="h-11 w-full cursor-pointer accent-nila-tua"
+                className="h-11 w-full cursor-pointer accent-langit-tua"
               />
             </div>
 
@@ -182,13 +182,14 @@ function KartuDampak({ menu }: { menu: DampakMenu }) {
   return (
     <Kartu
       judul={menu.nama}
+      keteranganTampil
       keterangan={
         <>
           Modal <Rupiah nilai={menu.modalSebelum} /> jadi <Rupiah nilai={menu.modalSesudah} />
         </>
       }
     >
-      <ul className="-mx-4 -mb-4 sm:-mx-5 sm:-mb-5">
+      <ul className="-mx-4 -mb-4 divide-y-2 divide-dashed divide-garis sm:-mx-6 sm:-mb-6">
         {menu.kanal.map((k) => (
           <BarisDampak key={k.sebelum.kanal.id} dampak={k} />
         ))}
@@ -202,7 +203,7 @@ function BarisDampak({ dampak: { sebelum, sesudah } }: { dampak: DampakKanal }) 
   const baru = sesudah.terpasang;
   const kurang = baru && baru.harga < sesudah.hargaMinimal;
   return (
-    <li className="px-4 py-3.5 sm:px-5">
+    <li className="px-4 py-3.5 sm:px-6">
       <p className="font-semibold">{sebelum.kanal.nama}</p>
       {lama && baru ? (
         <>
@@ -223,8 +224,8 @@ function BarisDampak({ dampak: { sebelum, sesudah } }: { dampak: DampakKanal }) 
       ) : (
         <p className="text-sm text-tinta-redup">Belum ada harga</p>
       )}
-      <p className={kurang ? "mt-1 text-sm font-semibold text-nila-tua" : "mt-1 text-sm text-tinta-redup"}>
-        Harga minimal baru <Rupiah nilai={sesudah.hargaMinimal} className={kurang ? "text-nila-tua" : undefined} />
+      <p className={kurang ? "mt-1 text-sm font-semibold text-langit-tua" : "mt-1 text-sm text-tinta-redup"}>
+        Harga minimal baru <Rupiah nilai={sesudah.hargaMinimal} className={kurang ? "text-langit-tua" : undefined} />
       </p>
     </li>
   );

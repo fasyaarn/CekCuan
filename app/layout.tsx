@@ -1,11 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Poppins } from "next/font/google";
 import "./globals.css";
 
-// Plus Jakarta Sans: lisensi OFL, boleh dipakai bebas (aturan lomba: aset berlisensi bebas).
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
+// Poppins: lisensi OFL, boleh dipakai bebas (aturan lomba: aset berlisensi bebas).
+// Huruf bulat dan lebar, mudah dibaca di layar HP dan di bawah sinar matahari.
+const poppins = Poppins({
+  variable: "--font-poppins",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
@@ -18,14 +20,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: "#f3f9fe",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     // suppressHydrationWarning: ekstensi browser suka menambah atribut ke <html>
     // (mis. jd-enabled) sebelum React jalan. Hanya berlaku untuk atribut <html> ini, bukan isinya.
-    <html lang="id" className={`${jakarta.variable} h-full antialiased`} suppressHydrationWarning>
+    <html lang="id" className={`${poppins.variable} h-full antialiased`} suppressHydrationWarning>
       <body className="flex min-h-full flex-col">{children}</body>
     </html>
   );

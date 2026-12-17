@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { LangkahAwal } from "@/components/beranda/langkah";
 import { RingkasanBeranda } from "@/components/beranda/ringkasan";
-import { KerangkaHalaman, Memuat } from "@/components/ui";
+import { IkonPengguna, KerangkaHalaman, Memuat, TautanKepala } from "@/components/ui";
 import { ambilCatatan } from "@/lib/supabase/catatan";
 import { ambilDataHarga } from "@/lib/supabase/harga";
 import { buatClientServer } from "@/lib/supabase/server";
@@ -13,7 +13,12 @@ export const metadata = { title: "Beranda" };
 // ada di dalam <Suspense>, sesuai aturan Cache Components di next.config.ts.
 export default function BerandaApp() {
   return (
-    <KerangkaHalaman judul="Beranda" tab={{ dasar: "/app", aktif: "beranda" }} lebar>
+    <KerangkaHalaman
+      judul="Beranda"
+      tab={{ dasar: "/app", aktif: "beranda" }}
+      aksiKepala={<TautanKepala href="/app/akun" label="Akun" Ikon={IkonPengguna} />}
+      lebar
+    >
       <Suspense fallback={<Memuat teks="Memuat ringkasan kamu" baris={4} />}>
         <IsiBeranda />
       </Suspense>

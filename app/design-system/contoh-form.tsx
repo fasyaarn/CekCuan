@@ -50,8 +50,8 @@ export function ContohForm() {
 
         {saran !== null && (
           <div className="rounded-kontrol bg-kertas p-4">
-            <p className="text-sm font-semibold text-nila-tua">Pasang minimal</p>
-            <Rupiah nilai={saran} ukuran="besar" className="text-nila-tua" />
+            <p className="text-sm font-semibold text-langit-tua">Pasang minimal</p>
+            <Rupiah nilai={saran} ukuran="besar" className="text-langit-tua" />
           </div>
         )}
 

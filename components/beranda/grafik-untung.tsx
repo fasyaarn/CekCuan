@@ -55,9 +55,9 @@ export function GrafikUntung({ batang, dasar }: { batang: BatangUntung[]; dasar:
                   {label}
                   <span
                     className={gabung(
-                      "rounded-full transition-[height,background-color] duration-200 ease-out",
-                      // Yang paling untung lebih tebal dan lebih tua; lainnya biru biasa.
-                      i === puncak ? "w-3/5 max-w-10 bg-nila-tua" : "w-2/5 max-w-6 bg-nila group-hover:bg-nila-tua",
+                      "rounded-t-full transition-[height,background-color] duration-200 ease-out",
+                      // Yang paling untung lebih tebal dan paling gelap; lainnya biru tua.
+                      i === puncak ? "w-3/5 max-w-10 bg-tinta" : "w-2/5 max-w-7 bg-langit-tua group-hover:bg-tinta",
                     )}
                     style={{ height: tinggi }}
                   />
@@ -71,7 +71,7 @@ export function GrafikUntung({ batang, dasar }: { batang: BatangUntung[]; dasar:
                 {rugi && (
                   <>
                     <span
-                      className="w-2/5 max-w-6 rounded-full bg-merah transition-[height] duration-200 ease-out"
+                      className="w-2/5 max-w-6 rounded-b-full bg-merah transition-[height] duration-200 ease-out"
                       style={{ height: tinggi }}
                     />
                     {label}
@@ -84,7 +84,7 @@ export function GrafikUntung({ batang, dasar }: { batang: BatangUntung[]; dasar:
               aria-hidden="true"
               className={gabung(
                 "mt-1.5 text-center text-sm leading-tight",
-                terakhir ? "font-bold text-nila-tua" : "text-tinta-redup",
+                terakhir ? "font-bold text-langit-tua" : "text-tinta-redup",
               )}
             >
               {namaPendek}
@@ -103,7 +103,7 @@ export function GrafikUntung({ batang, dasar }: { batang: BatangUntung[]; dasar:
             <span
               aria-hidden="true"
               className={gabung(
-                "pointer-events-none absolute bottom-full z-10 mb-1 hidden w-max rounded-kontrol bg-kertas px-3 py-2 text-sm shadow-[0_8px_20px_-6px_rgb(13_71_161/0.35)] group-hover:block group-focus-visible:block",
+                "pointer-events-none absolute bottom-full z-10 mb-1 hidden w-max rounded-kontrol bg-kertas px-3 py-2 text-sm shadow-[0_8px_20px_-6px_rgb(11_37_69/0.35)] group-hover:block group-focus-visible:block",
                 i < batang.length / 3 ? "left-0" : i >= (batang.length * 2) / 3 ? "right-0" : "left-1/2 -translate-x-1/2",
               )}
             >
