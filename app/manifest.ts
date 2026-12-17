@@ -15,9 +15,9 @@ export default function manifest(): MetadataRoute.Manifest {
     // Halaman depan, bukan /app: tetap terbuka tanpa login dan tanpa database.
     start_url: "/",
     display: "standalone",
-    // Latar sama dengan --color-kertas, bilah atas sama dengan --color-nila-tua di globals.css.
-    background_color: "#ffffff",
-    theme_color: "#0d47a1",
+    // Latar dan bilah atas sama dengan --color-meja di globals.css.
+    background_color: "#f3f9fe",
+    theme_color: "#f3f9fe",
     icons: [
       { src: "/ikon-192.png", sizes: "192x192", type: "image/png" },
       { src: "/ikon-512.png", sizes: "512x512", type: "image/png" },

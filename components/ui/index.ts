@@ -16,7 +16,7 @@ export { Memuat } from "./memuat";
 export { Pilihan } from "./pilihan";
 export { Dropdown } from "./dropdown";
 export { DenganSidebar } from "./sidebar";
-export { KeteranganSamping, TautanSamping, kelasSamping } from "./samping";
+export { KeteranganSamping, TautanKepala, TautanSamping, kelasSamping } from "./samping";
 export { type IdTab, type PropsTab } from "./tab";
 export { InputPassword } from "./input-password";
 export {
@@ -33,6 +33,14 @@ export {
   IkonSimulasi,
   IkonUsaha,
   IkonKeluar,
+  IkonKunci,
   IkonPengguna,
+  IkonLanjut,
+  IkonCatat,
+  IkonMenu,
+  IkonKanal,
+  IkonBiaya,
+  IkonEtalase,
+  IkonUntung,
 } from "./ikon";
 export { gabung } from "./gabung";

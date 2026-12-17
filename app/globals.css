@@ -1,67 +1,88 @@
 @import "tailwindcss";
 
 /*
- * Token desain CekCuan. Pakai lewat kelas Tailwind, mis. bg-kertas, text-nila-tua,
+ * Token desain CekCuan. Pakai lewat kelas Tailwind, mis. bg-kertas, text-langit-tua,
  * rounded-kartu. Jangan menulis hex langsung di komponen.
  *
- * Tema terang berpalet biru: latar putih, kartu biru muda. Tanpa border dan tanpa gradasi,
- * bidang dibedakan oleh warna isinya. Biru sengaja bukan hijau/kuning/merah,
- * supaya tidak tertukar dengan warna status harga.
+ * Dunia "buku tulis warung": kertas putih, garis biru langit seperti buku tulis, tinta pulpen
+ * biru tua. Biru pastel dipakai seperti stabilo: bidang aksi utama dan angka terpenting,
+ * selalu dengan teks tinta gelap, supaya tetap terbaca di bawah sinar matahari.
+ * Biru sengaja bukan hijau/kuning/merah, supaya tidak tertukar dengan warna status harga.
  */
 @theme {
   /* Dasar */
-  --color-kertas: #ffffff; /* latar halaman, isi input di dalam kartu */
-  --color-permukaan: #e3f2fd; /* kartu, isi input di luar kartu */
-  --color-tinta: #0d47a1; /* teks utama */
-  --color-tinta-redup: #3a6496; /* teks pendukung, 6,1:1 di atas putih */
-  --color-garis: #90caf9; /* sumbu grafik, kerangka pemuatan */
-  --color-garis-tegas: #2196f3;
+  --color-meja: #f3f9fe; /* latar halaman, biru langit yang sangat pucat */
+  --color-kertas: #ffffff; /* kartu, isi input, lembar nota */
+  --color-permukaan: #ffffff; /* alias kartu, dipakai kerangka pemuatan */
+  --color-tinta: #0b2545; /* teks utama, tinta pulpen; 15:1 di atas putih */
+  --color-tinta-redup: #42607f; /* teks pendukung; 6,5:1 di atas putih, 6,2:1 di atas meja */
+  --color-garis: #cde7fa; /* garis buku tulis: tepi kartu, pemisah baris */
+  --color-garis-tegas: #6fb6e6; /* tepi input, sumbu grafik */
 
-  /* Biru */
-  --color-nila: #2196f3; /* grafik dan penanda; terlalu terang untuk teks kecil */
-  --color-nila-tua: #0d47a1; /* tombol utama, sidebar, teks yang menonjol */
-  --color-nila-sedang: #90caf9; /* tombol kedua, ikon di sidebar */
-  --color-nila-muda: #e3f2fd; /* sorotan lembut */
+  /* Biru langit (pastel) */
+  --color-langit: #8ed1fc; /* biru pastel: tombol utama, tab aktif, bidang angka utama. Teks di atasnya selalu tinta, 9,4:1 */
+  --color-langit-tua: #1767a8; /* tautan, teks yang menonjol, batang grafik; 5,9:1 di atas putih */
+  --color-langit-muda: #e3f3fe; /* sorotan lembut, tombol kedua, isi ikon duotone */
 
   /* Status harga: teks/ikon, lalu latar lembutnya */
-  --color-hijau: #1d7a48;
-  --color-hijau-muda: #e3f3ea;
-  --color-kuning: #8a5800;
-  --color-kuning-terang: #e0a21b;
-  --color-kuning-muda: #fdf1d6;
-  --color-merah: #b83227;
-  --color-merah-muda: #fbe6e3;
+  --color-hijau: #17703f;
+  --color-hijau-muda: #def3e6;
+  --color-kuning: #7d5000;
+  --color-kuning-terang: #e9a520;
+  --color-kuning-muda: #fdf0d2;
+  --color-merah: #b22a20;
+  --color-merah-muda: #fce4e0;
 
   /* Radius: makin besar wadahnya, makin besar radiusnya */
-  --radius-kontrol: 0.75rem; /* input, daftar */
+  --radius-kontrol: 0.875rem; /* input, daftar */
   --radius-kartu: 1.5rem; /* kartu */
 }
 
 @theme inline {
-  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
 }
 
 html {
-  background: var(--color-kertas);
+  background: var(--color-meja);
   color: var(--color-tinta);
   -webkit-tap-highlight-color: transparent;
+  scrollbar-color: var(--color-garis-tegas) transparent;
 }
 
 body {
   font-family: var(--font-sans);
+  font-variant-numeric: lining-nums;
 }
 
 ::selection {
-  background: var(--color-nila-sedang);
+  background: var(--color-langit);
   color: var(--color-tinta);
 }
 
-/* Di layer base supaya kelas outline-* bisa menimpanya (mis. di atas sidebar biru tua). */
+input,
+textarea {
+  caret-color: var(--color-langit-tua);
+}
+
+/* Di layer base supaya kelas outline-* bisa menimpanya. */
 @layer base {
   :focus-visible {
-    outline: 3px solid var(--color-nila-tua);
+    outline: 3px solid var(--color-langit-tua);
     outline-offset: 2px;
   }
+
+  a {
+    text-underline-offset: 0.2em;
+  }
+}
+
+/* Halaman bergaris seperti buku tulis. Hanya untuk satu bidang hiasan per layar. */
+@utility bergaris {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 calc(2rem - 1px),
+    var(--color-garis) calc(2rem - 1px) 2rem
+  );
 }
 
 @media (prefers-reduced-motion: reduce) {

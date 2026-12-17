@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { Kartu, KerangkaHalaman, Kisi, Memuat, Rupiah, Tombol, kelasTombol } from "@/components/ui";
+import { IkonBiaya, IkonEtalase, IkonKanal, IkonMenu, Kartu, KerangkaHalaman, Kisi, Memuat, Rupiah, kelasTombol } from "@/components/ui";
 import { formatAngka } from "@/lib/format";
 import { hitungBiayaTersembunyi } from "@/lib/pricing";
 import { ambilBiayaTetap } from "@/lib/supabase/biaya";
@@ -8,7 +8,6 @@ import { ambilProfilKanal } from "@/lib/supabase/kanal";
 import { ambilMenuDanBahan } from "@/lib/supabase/menu";
 import { buatClientServer } from "@/lib/supabase/server";
 import { wajibMasuk } from "@/lib/supabase/sesi";
-import { keluar } from "../aksi";
 
 export const metadata = { title: "Usaha" };
 
@@ -30,7 +29,7 @@ export default function HalamanUsaha() {
 }
 
 async function IsiUsaha() {
-  const user = await wajibMasuk();
+  await wajibMasuk();
   const supabase = await buatClientServer();
   const [biaya, profil, { menu, bahan }] = await Promise.all([
     ambilBiayaTetap(supabase),
@@ -46,6 +45,7 @@ async function IsiUsaha() {
       <Kisi className="*:h-full">
         {menu.length > 0 ? (
           <Kartu
+            ikon={IkonMenu}
             judul="Menu dan bahan"
             keterangan={menu.map((m) => m.nama).join(", ")}
             aksi={
@@ -60,6 +60,7 @@ async function IsiUsaha() {
           </Kartu>
         ) : (
           <Kartu
+            ikon={IkonMenu}
             judul="Tulis menu dan bahannya"
             keterangan="Takaran bahan tiap porsi jadi dasar modal. Dari sini harga minimal tiap kanal dihitung."
           >
@@ -71,6 +72,7 @@ async function IsiUsaha() {
 
         {biaya.length > 0 ? (
           <Kartu
+            ikon={IkonBiaya}
             judul="Biaya tersembunyi"
             keterangan="Gas, listrik, tenaga, dan alat, sudah dibagi per porsi."
             aksi={
@@ -84,6 +86,7 @@ async function IsiUsaha() {
           </Kartu>
         ) : (
           <Kartu
+            ikon={IkonBiaya}
             judul="Hitung biaya tersembunyi"
             keterangan="Gas, listrik, tenaga kamu, dan alat jarang masuk hitungan. Jawab beberapa pertanyaan, CekCuan yang menghitung per porsinya."
           >
@@ -95,6 +98,7 @@ async function IsiUsaha() {
 
         {profil.kanal.length > 0 ? (
           <Kartu
+            ikon={IkonKanal}
             judul="Kanal jualan"
             keterangan={profil.kanal.map((k) => k.nama).join(", ")}
             aksi={
@@ -109,6 +113,7 @@ async function IsiUsaha() {
           </Kartu>
         ) : (
           <Kartu
+            ikon={IkonKanal}
             judul="Atur kanal jualan"
             keterangan="Jual langsung, lewat WA, atau ojol: potongannya beda-beda. Isi komisi dan kemasan tiap kanal supaya harganya bisa dihitung."
           >
@@ -119,7 +124,8 @@ async function IsiUsaha() {
         )}
 
         {profil.kanal.length > 0 && (
-          <Kartu judul="Etalase" keterangan="Bagikan halaman menu kamu, pembeli memesan lewat WhatsApp.">
+          <Kartu ikon={IkonEtalase}
+            judul="Etalase" keterangan="Bagikan halaman menu kamu, pembeli memesan lewat WhatsApp.">
             <Link href="/app/etalase" className={kelasTombol("kedua", "normal", true)}>
               Atur etalase
             </Link>
@@ -127,12 +133,7 @@ async function IsiUsaha() {
         )}
       </Kisi>
 
-      <form action={keluar} className="flex flex-wrap items-center justify-between gap-3">
-        <p className="min-w-0 text-sm break-words text-tinta-redup">Masuk sebagai {user.email ?? "pengguna"}</p>
-        <Tombol type="submit" varian="kedua">
-          Keluar
-        </Tombol>
-      </form>
+
     </>
   );
 }

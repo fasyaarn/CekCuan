@@ -1,7 +1,19 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { Logo } from "@/components/logo";
-import { BadgeStatus, BatangHarga, Kartu, KunciBatang, Rupiah, TitikBagian, kelasTombol } from "@/components/ui";
+import { Logo, TandaLogo } from "@/components/logo";
+import {
+  BadgeStatus,
+  BatangHarga,
+  IkonCatat,
+  IkonHarga,
+  IkonLanjut,
+  IkonPengguna,
+  Kartu,
+  KunciBatang,
+  Rupiah,
+  TitikBagian,
+  kelasTombol,
+} from "@/components/ui";
 import {
   HARGA_RATA_GEPREK,
   HPP_GEPREK,
@@ -31,23 +43,25 @@ const hargaMinimalKanal = KANAL_CONTOH.map((k) => ({
 export default function HalamanLanding() {
   return (
     <div className="flex flex-1 flex-col">
+      {/* Bidang biru langit: kepala dan hero jadi satu, nota contoh menempel di atasnya. */}
+      <div className="bg-langit [--color-tinta-redup:#1d3f63]">
       <header className="mx-auto flex w-full max-w-5xl xl:max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
-        <Logo />
-        <div className="flex items-center gap-1">
-          <Link href="/masuk" className={kelasTombol("hantu", "kecil")}>
-            Masuk
-          </Link>
-          <Link href={URL_DEMO} className={kelasTombol("kedua", "kecil")}>
-            Coba demo
-          </Link>
-        </div>
+        <Link href="/" className="rounded-kontrol focus-visible:outline-tinta" aria-label="CekCuan, halaman depan">
+          <span className="inline-flex items-center gap-2 text-xl font-bold tracking-tight">
+            <TandaLogo terang ukuran={32} />
+            CekCuan
+          </span>
+        </Link>
+        <Link href="/masuk" className={kelasTombol("hantu", "kecil") + " bg-kertas px-5 text-tinta hover:bg-langit-muda"}>
+          Masuk
+        </Link>
       </header>
 
       <main className="flex flex-col">
         {/* Hero: masalahnya langsung dalam angka */}
-        <section className="mx-auto grid w-full max-w-5xl xl:max-w-6xl gap-8 px-4 pt-6 pb-14 sm:px-6 md:grid-cols-[1.15fr_1fr] md:items-center md:gap-12 md:pt-12 md:pb-20">
+        <section className="mx-auto grid w-full max-w-5xl xl:max-w-6xl gap-8 px-4 pt-6 pb-12 sm:px-6 md:grid-cols-[1.1fr_1fr] md:items-center md:gap-12 md:pt-10 md:pb-20">
           <div>
-            <h1 className="text-[2.5rem] leading-[1.05] font-extrabold tracking-tight text-balance sm:text-5xl md:text-6xl">
+            <h1 className="text-[2.5rem] leading-[1.08] font-bold tracking-tight text-balance sm:text-5xl md:text-6xl">
               Jual Rp17.000 di ojol, untungnya tinggal Rp100.
             </h1>
             <p className="mt-5 max-w-[34rem] text-lg leading-relaxed text-tinta-redup">
@@ -55,23 +69,25 @@ export default function HalamanLanding() {
               minimal untuk tiap kanal jualan dari modal yang lengkap, sebelum harga kamu pasang.
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <Link href={URL_DEMO} className={kelasTombol("utama", "normal") + " sm:px-8"}>
+              <Link href={URL_DEMO} className={kelasTombol("tinta", "normal") + " sm:px-8"}>
                 Coba demo
+                <IkonLanjut ukuran={20} />
               </Link>
-              <p className="text-sm text-tinta-redup">Tanpa daftar. Pakai menu contoh, lalu ganti dengan menumu.</p>
+              <p className="text-base text-tinta-redup">Tanpa daftar. Pakai menu contoh, lalu ganti dengan menumu.</p>
             </div>
           </div>
 
           <Kartu
             judul={<>Ayam geprek, Rp17.000 di semua kanal</>}
             keterangan="Untung per porsi, target Rp3.000"
-            className="md:p-6"
+            ikon={IkonCatat}
+            className="border-0 shadow-[0_24px_48px_-24px_rgb(11_37_69/0.55)] md:-rotate-1"
           >
-            <ul className="-mx-4 sm:-mx-5 md:-mx-6">
+            <ul className="-mx-4 divide-y-2 divide-dashed divide-garis sm:-mx-6">
               {cekSemuaKanal.map(({ kanal, rincian }) => (
                 <li
                   key={kanal.id}
-                  className="px-4 py-3.5 sm:px-5 md:px-6"
+                  className="px-4 py-3.5 sm:px-6"
                 >
                   <div className="flex items-center justify-between gap-3">
                     <div className="min-w-0">
@@ -87,6 +103,10 @@ export default function HalamanLanding() {
             <KunciBatang className="pt-3" />
           </Kartu>
         </section>
+      </main>
+      </div>
+
+      <main className="flex flex-col">
 
         {/* Kenapa bisa begitu: rincian seperti nota */}
         <Bagian
@@ -105,7 +125,7 @@ export default function HalamanLanding() {
             </>
           }
         >
-          <Kartu judul="Satu porsi geprek lewat ojol" className="md:p-6">
+          <Kartu judul="Satu porsi geprek lewat ojol" ikon={IkonCatat}>
             <BatangHarga
               rincian={rincianOjol}
               status={cekSemuaKanal[2].rincian.status}
@@ -118,7 +138,7 @@ export default function HalamanLanding() {
               <BarisNota label="Yang kamu terima" nilai={rincianOjol.diterima} tebal garisAtas />
               <BarisNota titik="modal" label="Modal per porsi" nilai={-rincianOjol.hpp} />
               <BarisNota titik="kemasan" label="Kemasan" nilai={-rincianOjol.kemasan} />
-              <div className="mt-1 flex items-center justify-between gap-3 pt-3.5">
+              <div className="mt-1 flex items-center justify-between gap-3 border-t-2 border-tinta pt-3.5">
                 <dt className="font-bold">Untung</dt>
                 <dd className="flex items-center gap-3">
                   <BadgeStatus status={cekSemuaKanal[2].rincian.status} />
@@ -148,10 +168,10 @@ export default function HalamanLanding() {
             </ol>
           }
         >
-          <Kartu judul="Harga minimal geprek" keterangan="Target untung Rp3.000 per porsi" className="md:p-6">
-            <ul className="-mx-4 sm:-mx-5 md:-mx-6">
+          <Kartu judul="Harga minimal geprek" keterangan="Target untung Rp3.000 per porsi" ikon={IkonHarga}>
+            <ul className="-mx-4 divide-y-2 divide-dashed divide-garis sm:-mx-6">
               {hargaMinimalKanal.map(({ kanal, persis, saran }) => (
-                <li key={kanal.id} className="flex items-end justify-between gap-3 px-4 py-3.5 sm:px-5 md:px-6">
+                <li key={kanal.id} className="flex items-end justify-between gap-3 px-4 py-3.5 sm:px-6">
                   <div className="min-w-0">
                     <p className="font-semibold">{kanal.nama}</p>
                     {persis !== saran && (
@@ -160,7 +180,7 @@ export default function HalamanLanding() {
                       </p>
                     )}
                   </div>
-                  <Rupiah nilai={saran} ukuran="sedang" className="text-nila-tua" />
+                  <Rupiah nilai={saran} ukuran="sedang" className="text-langit-tua" />
                 </li>
               ))}
             </ul>
@@ -168,17 +188,23 @@ export default function HalamanLanding() {
         </Bagian>
 
         {/* Kepercayaan data (T4) */}
-        <section className="bg-permukaan">
-          <div className="mx-auto grid w-full max-w-5xl xl:max-w-6xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-2 md:py-16">
+        <section className="border-y-2 border-garis bg-kertas">
+          <div className="mx-auto grid w-full max-w-5xl xl:max-w-6xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-2 md:gap-12 md:py-16">
             <div>
-              <h2 className="text-2xl font-extrabold tracking-tight">Datamu tetap di HP kamu</h2>
+              <span className="inline-flex size-12 items-center justify-center rounded-kontrol bg-langit-muda [--ikon-isi:var(--color-kertas)]">
+                <IkonPengguna ukuran={26} />
+              </span>
+              <h2 className="mt-4 text-2xl font-bold tracking-tight">Datamu tetap di HP kamu</h2>
               <p className="mt-3 leading-relaxed text-tinta-redup">
                 Mode demo tidak butuh akun. Angka modal dan harga yang kamu isi tersimpan di browser HP
                 kamu sendiri, tidak dikirim ke mana-mana.
               </p>
             </div>
             <div>
-              <h2 className="text-2xl font-extrabold tracking-tight">Bukan aplikasi kasir</h2>
+              <span className="inline-flex size-12 items-center justify-center rounded-kontrol bg-langit-muda [--ikon-isi:var(--color-kertas)]">
+                <IkonHarga ukuran={26} />
+              </span>
+              <h2 className="mt-4 text-2xl font-bold tracking-tight">Bukan aplikasi kasir</h2>
               <p className="mt-3 leading-relaxed text-tinta-redup">
                 Tidak ada struk, pembayaran, atau pembukuan. CekCuan hanya membantu satu keputusan:
                 harga berapa yang aman dipasang di tiap kanal.
@@ -188,16 +214,21 @@ export default function HalamanLanding() {
         </section>
 
         {/* Ajakan terakhir */}
-        <section className="mx-auto w-full max-w-5xl xl:max-w-6xl px-4 py-14 sm:px-6 md:py-20">
-          <h2 className="max-w-xl text-3xl font-extrabold tracking-tight text-balance md:text-4xl">
-            Cek harga menumu sebelum jualan besok.
-          </h2>
-          <p className="mt-3 max-w-xl text-lg text-tinta-redup">
-            Mulai dari menu contoh geprek, kopi, atau seblak, lalu sesuaikan dengan dapurmu.
-          </p>
-          <Link href={URL_DEMO} className={kelasTombol("utama", "normal") + " mt-6 w-full sm:w-auto sm:px-8"}>
-            Coba demo
-          </Link>
+        <section className="mx-auto w-full max-w-5xl xl:max-w-6xl px-4 py-12 sm:px-6 md:py-20">
+          <div className="rounded-kartu bg-langit p-6 [--color-tinta-redup:#1d3f63] sm:p-10 md:flex md:items-end md:justify-between md:gap-10">
+            <div>
+              <h2 className="max-w-xl text-3xl font-bold tracking-tight text-balance md:text-4xl">
+                Cek harga menumu sebelum jualan besok.
+              </h2>
+              <p className="mt-3 max-w-xl text-lg text-tinta-redup">
+                Mulai dari menu contoh geprek, kopi, atau seblak, lalu sesuaikan dengan dapurmu.
+              </p>
+            </div>
+            <Link href={URL_DEMO} className={kelasTombol("tinta", "normal") + " mt-6 w-full sm:w-auto sm:px-8 md:mt-0"}>
+              Coba demo
+              <IkonLanjut ukuran={20} />
+            </Link>
+          </div>
         </section>
       </main>
 
@@ -215,7 +246,7 @@ function Bagian({ judul, isi, children }: { judul: string; isi: ReactNode; child
   return (
     <section className="mx-auto grid w-full max-w-5xl xl:max-w-6xl gap-6 px-4 py-12 sm:px-6 md:grid-cols-2 md:items-center md:gap-12 md:py-16">
       <div>
-        <h2 className="text-3xl font-extrabold tracking-tight md:text-4xl">{judul}</h2>
+        <h2 className="text-3xl font-bold tracking-tight text-balance md:text-4xl">{judul}</h2>
         <div className="mt-4 flex max-w-[34rem] flex-col gap-3 text-lg leading-relaxed text-tinta-redup">
           {isi}
         </div>
@@ -243,7 +274,7 @@ function BarisNota({
     <div
       className={
         "flex items-baseline justify-between gap-3" +
-        (garisAtas ? " pt-2.5" : "") +
+        (garisAtas ? " border-t-2 border-dashed border-garis pt-2.5" : "") +
         (tebal ? " font-semibold" : "")
       }
     >
@@ -266,7 +297,7 @@ function Langkah({ nomor, judul, children }: { nomor: number; judul: string; chi
   return (
     <li className="flex gap-4">
       <span
-        className="flex size-9 shrink-0 items-center justify-center rounded-full bg-nila-tua text-base font-bold text-white tabular-nums"
+        className="flex size-9 shrink-0 items-center justify-center rounded-full bg-langit text-base font-bold text-tinta tabular-nums"
         aria-hidden="true"
       >
         {nomor}
