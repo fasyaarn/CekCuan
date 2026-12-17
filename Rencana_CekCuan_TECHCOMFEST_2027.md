@@ -62,7 +62,7 @@ Banyak UMKM kuliner rumahan rugi tanpa sadar saat masuk ojol dan marketplace:
 
 - **Pengguna:** UMKM kuliner rumahan (geprek, seblak, kopi) yang baru atau akan masuk ojol, belum pakai POS, dan mencatat di buku atau tidak mencatat sama sekali.
 - **Pertanyaan yang dijawab:** "Sebelum saya pasang harga di GoFood, harga berapa supaya tetap untung?"
-- **Bukan POS.** POS adalah sistem kasir: mencatat per transaksi saat terjadi, menerima pembayaran, dan mengeluarkan struk. CekCuan tidak melakukan ketiganya. Fitur catat jualan hanya rekap harian, dan bot Telegram hanya jalur input. **Jangan pakai kata "POS"** di landing page, video, dan presentasi.
+- **Bukan POS.** POS adalah sistem kasir: mencatat per transaksi saat terjadi, menerima pembayaran, dan mengeluarkan struk. CekCuan tidak melakukan ketiganya. Fitur catat jualan hanya rekap harian. **Jangan pakai kata "POS"** di landing page, video, dan presentasi.
 
 ### Perbandingan dengan solusi yang ada
 
@@ -134,8 +134,7 @@ Contoh dengan ayam geprek:
 ### Tambahan (urut prioritas, masuk lewat feature flag)
 1. **Catat Cepat (web/PWA).** Satu layar: daftar menu × kolom jumlah per kanal → simpan → ringkasan untung riil.
 2. **Simulator promo.**
-3. **Bot Telegram untuk catat jualan & belanja bahan.** Hanya kalau semua di atas sudah stabil, paling lambat 14 Des. Input utama tetap di web.
-4. Ringkasan untung ke WA (tombol `wa.me`), alert margin saat harga bahan naik.
+3. Ringkasan untung ke WA (tombol `wa.me`), alert margin saat harga bahan naik.
 
 ### Ditunda
 - Baca nota belanja dengan AI (paling rawan bug, menambah tanggung jawab keamanan data)
@@ -144,10 +143,8 @@ Contoh dengan ayam geprek:
 ### Sengaja tidak dikerjakan
 Kasir per transaksi, pembayaran, struk, stok detail, multi-outlet, laba rugi, pajak, integrasi langsung ke GoFood/GrabFood.
 
-### Bot Telegram: kenapa dan risikonya
-- **Kenapa Telegram:** Bot API gratis, sedangkan WhatsApp Business API berbayar.
-- **Jawaban kalau juri tanya "kenapa bukan WA":** Telegram dipakai sebagai jalur input cepat tambahan karena API-nya gratis. Input utama tetap di web.
-- **Risiko:** banyak UMKM tidak pakai Telegram; juri menilai web app; bot mati saat dicoba bisa menurunkan nilai.
+### Dibatalkan: bot Telegram (F10)
+Diputuskan 17 Des 2026: catat jualan hanya lewat web (Catat Cepat, F8). Alasannya, banyak UMKM tidak memakai Telegram, juri menilai web app, dan bot yang mati saat dicoba bisa menurunkan nilai. **Jangan sebut bot Telegram** di video dan presentasi. Kalau juri bertanya soal input lewat chat, jawab: input utama sengaja satu jalur di web supaya stabil; jalur chat bisa ditambah pasca-lomba.
 
 ---
 
@@ -162,7 +159,6 @@ Kasir per transaksi, pembayaran, struk, stok detail, multi-outlet, laba rugi, pa
 | Database & auth | Supabase (Postgres + Auth + RLS) | Gratis; RLS memastikan data usaha hanya bisa dibaca pemiliknya (menjawab T4) |
 | Hosting | Vercel | Deploy otomatis dari GitHub |
 | PWA | Web manifest + service worker (mis. Serwist) | Bisa dipasang di layar utama HP |
-| Bot (opsional) | grammY di `/api/telegram` (webhook) | Tanpa server terpisah |
 | Testing | Vitest untuk modul harga | Bagian paling kritis |
 
 **Kenapa tidak Rust/Go:** beban aplikasi ringan (CRUD + aritmetika), juri tidak menilai bahasa backend, dan pilihan itu berarti dua project, dua deploy, serta waktu belajar. Bisa dipertimbangkan pasca-lomba kalau memang ada kebutuhan.
@@ -173,8 +169,7 @@ cekcuan/
 ├── app/
 │   ├── (landing)/            # landing + tombol "Coba Demo"
 │   ├── app/                  # menu, biaya, harga per kanal, catat jualan
-│   ├── toko/[slug]/          # etalase publik (statis)
-│   └── api/telegram/         # webhook bot (Tambahan)
+│   └── toko/[slug]/          # etalase publik (statis)
 ├── lib/
 │   ├── types.ts              # kontrak data bersama
 │   ├── pricing/              # HPP, harga minimal, status, promo + test
@@ -226,7 +221,7 @@ Tiap orang memegang fitur **dari ujung ke ujung**: tampilan, logika, dan tabel d
 | F7 | Etalase digital + pesan via WA | Inti | **Zikri** |
 | F8 | Catat Cepat (web/PWA) + ringkasan untung riil | Tambahan 1 | **Zikri** |
 | F9 | Simulator promo | Tambahan 2 | **Fasya** |
-| F10 | Bot Telegram catat jualan (opsional) | Tambahan 3 | **Fasya** |
+| ~~F10~~ | ~~Bot Telegram catat jualan~~ (dibatalkan 17 Des, lihat bagian 5) | – | – |
 | – | PWA + optimasi Lighthouse > 90 (lintas fitur) | Polishing | **Zikri** |
 | – | Keep-alive Supabase (GitHub Actions) | Polishing | **Fasya** |
 
@@ -264,7 +259,7 @@ Ketergantungan: F6 dan F9 butuh F4 + F5 (sama-sama di Fasya, jadi tidak saling m
 **13 – 15 Des: tambahan + polishing**
 - [ ] Zikri: F8 Catat Cepat + ringkasan untung, PWA, Lighthouse > 90, cek di HP murah
 - [ ] Fasya: F9 Simulator promo
-- [ ] 14 Des: keputusan F10 bot Telegram, lanjut hanya kalau semua stabil
+- [x] Keputusan F10 bot Telegram: dibatalkan (17 Des)
 - [ ] **15 Des: feature freeze**, setelah itu hanya perbaikan bug
 - [ ] 15–16 Des: bug bash (input kosong, negatif, komisi 100%, layar kecil)
 - [ ] 16–17 Des: rekam & edit video demo
@@ -317,7 +312,6 @@ Ketergantungan: F6 dan F9 butuh F4 + F5 (sama-sama di Fasya, jadi tidak saling m
 | Supabase dijeda saat penilaian | Keep-alive GitHub Actions + demo tanpa database |
 | Dianggap "cuma kalkulator" / "mirip POS" | Kalimat posisi, catat jualan → untung riil, kualitas teknis (test, RLS, PWA, Lighthouse) |
 | Klaim keunikan dipatahkan juri | Akui fitur Majoo, tekankan pengguna pra-POS dan hitung mundur sebelum pasang harga |
-| Bot Telegram gagal | Opsional, bukan input utama |
 | Tidak bisa menjelaskan kode di final | Saling review PR, catat bagian yang dibantu AI |
 | Hasil vibecoding dua orang tidak seragam / bentrok | Kontrak data `lib/types.ts`, satu file aturan AI, branch per fitur, hitungan hanya lewat `lib/pricing` |
 
