@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { RingkasanBeranda } from "@/components/beranda/ringkasan";
-import { Kartu, KerangkaHalaman, Memuat, Rupiah, Tombol, kelasTombol } from "@/components/ui";
+import { IkonPengguna, Kartu, KerangkaHalaman, Memuat, Rupiah, TautanKepala, Tombol, kelasTombol } from "@/components/ui";
 import { hariIni } from "@/lib/demo/catatan";
 import { DAFTAR_CONTOH, mulaiContoh, type DataDemo, type IdContoh } from "@/lib/demo/contoh";
 import { simpanDemo } from "@/lib/demo/penyimpanan";
@@ -51,7 +51,7 @@ function PilihContoh() {
         {DAFTAR_CONTOH.map((c) => (
           <label
             key={c.id}
-            className="group flex min-h-16 cursor-pointer items-center gap-3.5 rounded-kartu bg-permukaan px-4 py-3.5 transition-colors hover:bg-nila-sedang/50 has-checked:bg-nila-tua has-checked:text-white"
+            className="group flex min-h-16 cursor-pointer items-center gap-3.5 rounded-kartu border-2 border-garis bg-kertas px-4 py-3.5 transition-colors hover:border-langit has-checked:border-langit has-checked:bg-langit-muda"
           >
             <input
               type="radio"
@@ -59,11 +59,11 @@ function PilihContoh() {
               value={c.id}
               checked={pilihan === c.id}
               onChange={() => setPilihan(c.id)}
-              className="size-5 shrink-0 accent-nila-tua group-has-checked:accent-white"
+              className="size-5 shrink-0 accent-langit-tua"
             />
             <span className="min-w-0">
               <span className="block font-bold">{c.label}</span>
-              <span className="block text-sm text-tinta-redup group-has-checked:text-white">{c.keterangan}</span>
+              <span className="block text-sm text-tinta-redup ">{c.keterangan}</span>
             </span>
           </label>
         ))}
@@ -95,6 +95,7 @@ function BerandaDemo({ data }: { data: DataDemo }) {
       }
       kembaliKe="/"
       tab={{ dasar: "/demo", aktif: "beranda" }}
+      aksiKepala={<TautanKepala href="/masuk" label="Masuk atau daftar" Ikon={IkonPengguna} />}
       lebar
     >
       {data.menu.length === 0 ? (

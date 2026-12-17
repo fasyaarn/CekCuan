@@ -13,7 +13,7 @@ export function InputTeks({ label, petunjuk, galat, id, className, ...props }: P
   const idInput = id ?? idOtomatis;
   return (
     <Bidang id={idInput} label={label} petunjuk={petunjuk} galat={galat}>
-      <div className={gabung(kelasKotakInput, galat ? "ring-2 ring-merah" : undefined)}>
+      <div className={gabung(kelasKotakInput, galat ? "border-merah focus-within:border-merah focus-within:ring-merah/20" : undefined)}>
         <input
           id={idInput}
           aria-invalid={galat ? true : undefined}

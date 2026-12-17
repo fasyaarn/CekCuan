@@ -25,6 +25,7 @@ export function KerangkaHalaman({
   aksiBawah,
   lebar = false,
   tab,
+  aksiKepala,
   children,
 }: {
   judul: ReactNode;
@@ -39,6 +40,8 @@ export function KerangkaHalaman({
    * tanpa tab, supaya tombol simpan tidak pernah tertutup.
    */
   tab?: PropsTab;
+  /** Tautan kecil di kanan kepala, mis. ikon Akun di HP. */
+  aksiKepala?: ReactNode;
   children: ReactNode;
 }) {
   const wadah = gabung(
@@ -48,26 +51,30 @@ export function KerangkaHalaman({
 
   return (
     <div className="flex min-h-full flex-1 flex-col">
-      <header className={gabung(wadah, "flex items-start gap-2 pt-5 pb-4 md:pt-8 md:pb-6")}>
+      <header className={gabung(wadah, "flex items-start gap-3 pt-5 pb-5 md:pt-8 md:pb-7")}>
         {kembaliKe && (
           <Link
             href={kembaliKe}
             aria-label="Kembali"
-            className="-ml-2 inline-flex size-10 shrink-0 items-center justify-center rounded-full text-tinta hover:bg-nila-muda"
+            className="inline-flex size-11 shrink-0 items-center justify-center rounded-full border-2 border-garis bg-kertas text-tinta hover:border-langit"
           >
             <IkonKembali ukuran={22} />
           </Link>
         )}
-        <div className="min-w-0 pt-1">
-          <h1 className="text-2xl font-semibold leading-tight tracking-tight md:text-3xl">{judul}</h1>
-          {keterangan && <p className="mt-1 text-sm text-tinta-redup">{keterangan}</p>}
+        <div className="min-w-0 flex-1 pt-1">
+          <h1 className="text-2xl leading-tight font-bold tracking-tight text-balance md:text-3xl">
+            {judul}
+          </h1>
+          {/* Keterangan halaman hanya untuk pembaca layar, supaya kepala halaman tetap ringkas. */}
+          {keterangan && <p className="sr-only">{keterangan}</p>}
         </div>
+        {aksiKepala && <div className="shrink-0">{aksiKepala}</div>}
       </header>
 
       <main className={gabung(wadah, "flex flex-1 flex-col gap-4 pb-8 md:gap-6 md:pb-12")}>{children}</main>
 
       {aksiBawah && (
-        <div className="sticky bottom-0 bg-kertas shadow-[0_-8px_16px_-8px_rgb(13_71_161/0.18)]">
+        <div className="sticky bottom-0 border-t-2 border-garis bg-kertas">
           <div className={gabung(wadah, "pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]")}>
             {/* Di layar lebar tombolnya tidak ikut melar. */}
             <div className={lebar ? "md:ml-auto md:max-w-sm" : undefined}>{aksiBawah}</div>

@@ -16,7 +16,7 @@ export function LangkahAwal({ langkah }: { langkah: Langkah[] }) {
   const berikut = langkah.findIndex((l) => !l.selesai);
   const selesai = langkah.filter((l) => l.selesai).length;
   return (
-    <Kartu judul="Siapkan usaha kamu" keterangan={`${formatAngka(selesai)} dari ${formatAngka(langkah.length)} langkah selesai.`}>
+    <Kartu judul="Siapkan usaha kamu" keteranganTampil keterangan={`${formatAngka(selesai)} dari ${formatAngka(langkah.length)} langkah selesai.`}>
       <ol className="flex flex-col gap-5">
         {langkah.map((l, i) => (
           <li key={l.judul} className="flex gap-3">
@@ -24,7 +24,7 @@ export function LangkahAwal({ langkah }: { langkah: Langkah[] }) {
               aria-hidden="true"
               className={gabung(
                 "inline-flex size-8 shrink-0 items-center justify-center rounded-full text-base font-bold tabular-nums",
-                l.selesai ? "bg-nila-tua text-white" : i === berikut ? "bg-nila-sedang text-tinta" : "bg-nila-muda text-tinta-redup",
+                l.selesai ? "bg-langit text-tinta" : i === berikut ? "border-2 border-langit bg-kertas text-tinta" : "border-2 border-garis bg-kertas text-tinta-redup",
               )}
             >
               {l.selesai ? <IkonCentang ukuran={18} strokeWidth={3} /> : i + 1}

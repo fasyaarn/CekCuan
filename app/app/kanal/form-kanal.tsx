@@ -100,7 +100,7 @@ export function FormKanal({ awal, masihContoh }: { awal: IsianProfil; masihConto
       }
     >
       {masihContoh && (
-        <p className="rounded-kartu bg-nila-muda px-4 py-3 text-base">
+        <p className="rounded-kartu bg-langit-muda px-4 py-3 text-base">
           Ini angka contoh. Ganti dengan potongan yang benar-benar kamu kena, karena tarif tiap platform berbeda dan bisa
           berubah.
         </p>

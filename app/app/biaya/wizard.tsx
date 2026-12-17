@@ -377,14 +377,14 @@ function Kemajuan({ ke, dari }: { ke: number; dari: number }) {
         Langkah {ke} dari {dari}
       </p>
       <div
-        className="h-1.5 overflow-hidden rounded-full bg-nila-muda"
+        className="h-1.5 overflow-hidden rounded-full bg-langit-muda"
         role="progressbar"
         aria-valuemin={1}
         aria-valuemax={dari}
         aria-valuenow={ke}
         aria-label="Kemajuan isian"
       >
-        <div className="h-full rounded-full bg-nila transition-[width]" style={{ width: `${(ke / dari) * 100}%` }} />
+        <div className="h-full rounded-full bg-langit transition-[width]" style={{ width: `${(ke / dari) * 100}%` }} />
       </div>
     </div>
   );
@@ -394,7 +394,7 @@ function Kemajuan({ ke, dari }: { ke: number; dari: number }) {
 function Pratinjau({ label, nilai }: { label: string; nilai: number | null }) {
   if (nilai === null) return null;
   return (
-    <div className="flex items-baseline justify-between gap-3 rounded-kartu bg-nila-muda px-4 py-3" aria-live="polite">
+    <div className="flex items-baseline justify-between gap-3 rounded-kartu bg-langit-muda px-4 py-3" aria-live="polite">
       <span className="text-base">{label} per porsi</span>
       <Rupiah nilai={nilai} ukuran="sedang" />
     </div>

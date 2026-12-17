@@ -79,7 +79,7 @@ export function FormEtalase({
               label="Alamat etalase"
               value={isian.slug}
               onChange={(e) => ubah("slug", e.target.value.toLowerCase().replace(/\s+/g, "-"))}
-              petunjuk={`Jadinya /toko/${isian.slug || "nama-usaha"}`}
+              petunjuk={<>Jadinya /toko/{isian.slug || "nama-usaha"}</>}
               galat={galat.slug}
               autoCapitalize="none"
             />

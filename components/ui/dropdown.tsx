@@ -95,7 +95,7 @@ export function Dropdown<T extends string>({
         }}
         className={gabung(
           "flex h-11 min-w-36 cursor-pointer items-center justify-between gap-3 rounded-kontrol pr-3 pl-3.5 text-base transition-colors duration-200",
-          terbuka ? "bg-nila-sedang" : "bg-[var(--isi-input,var(--color-permukaan))] hover:bg-nila-sedang/50",
+          terbuka ? "border-2 border-langit-tua bg-langit-muda" : "border-2 border-garis-tegas bg-kertas hover:bg-langit-muda",
         )}
       >
         <span>
@@ -117,7 +117,7 @@ export function Dropdown<T extends string>({
           aria-label={label}
           aria-activedescendant={`${id}-${aktif}`}
           onKeyDown={tekan}
-          className="absolute top-full right-0 z-20 mt-2 w-max min-w-full rounded-kontrol bg-kertas p-1.5 text-tinta shadow-[0_14px_32px_-8px_rgb(13_71_161/0.4)]"
+          className="absolute top-full right-0 z-20 mt-2 w-max min-w-full rounded-kontrol border-2 border-garis bg-kertas p-1.5 text-tinta shadow-[0_14px_32px_-8px_rgb(11_37_69/0.35)]"
           // Aturan fokus global di globals.css mengalahkan kelas outline; baris yang disorot yang menandai fokus.
           style={{ outline: "none" }}
         >
@@ -131,12 +131,12 @@ export function Dropdown<T extends string>({
               onMouseEnter={() => setAktif(i)}
               className={gabung(
                 "flex h-11 cursor-pointer items-center justify-between gap-4 rounded-md px-3 text-base",
-                i === aktif && "bg-nila-muda",
+                i === aktif && "bg-langit-muda",
                 i === terpilih && "font-semibold",
               )}
             >
               {o.label}
-              {i === terpilih && <IkonCentang ukuran={18} className="text-nila-tua" />}
+              {i === terpilih && <IkonCentang ukuran={18} className="text-langit-tua" />}
             </li>
           ))}
         </ul>

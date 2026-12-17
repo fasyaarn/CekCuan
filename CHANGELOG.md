@@ -14,6 +14,7 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/).
 ## [Belum Dirilis]
 
 ### Ditambahkan
+- Halaman Akun (`/app/akun`): lihat email, nama usaha, dan alamat etalase, ganti password (password lama dicek dulu), dan keluar. Dibuka dari ikon orang di bawah sidebar (desktop) atau di kanan atas Beranda (HP); tombol Keluar pindah ke sini. `DESIGN.md` mencatat sistem tampilan "buku tulis warung". (Zikri)
 - Peringatan bahan naik: setelah bahan disimpan dengan harga lebih mahal atau isi lebih sedikit, langsung terlihat harga mana yang jadi Tipis atau Rugi beserta harga minimal barunya, dengan tombol Ubah harga. Ada di akun dan mode demo. (Fasya)
 - Beranda menjadi dashboard rekapan 7 hari atau 4 minggu: untung, uang dari pembeli, porsi terjual, grafik untung, ke mana uangnya pergi, untung per kanal dan per menu, harga yang perlu dinaikkan, dan perkiraan untung yang bisa ditambah. Akun baru melihat langkah persiapannya. (Zikri)
 - Simulasi bahan naik: lihat harga mana yang jadi tipis atau rugi kalau satu bahan naik, sebelum mengubah data. (Zikri)
@@ -45,6 +46,7 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/).
 - F7 Etalase digital: atur nama usaha, alamat, nomor WhatsApp, dan kanal harga di `/app/etalase`, lalu bagikan `/toko/[alamat]`. Pembeli tanpa login memilih jumlah, melihat total, dan mengirim pesanan lewat WhatsApp. Etalase mati sampai diaktifkan, dan yang terbaca publik hanya nama usaha, nomor WA, nama menu, dan harga jual (lewat fungsi database `ambil_etalase`). **Perlu menerapkan migrasi `etalase`.** Dikerjakan Fasya, menggantikan Zikri.
 
 ### Diubah
+- Tampilan baru "buku tulis warung": biru pastel yang lembut dan tetap terbaca di bawah sinar matahari, kartu putih bergaris tepi seperti halaman buku, huruf Poppins, ikon duotone, status Aman/Tipis/Rugi seperti cap stempel, tombol lebih besar, dan kartu tanpa teks penjelas yang panjang. Beranda dibuka dengan satu bidang biru berisi untung periode ini, panah naik/turun, tiga angka pendukung, dan status harga. Catat jualan pindah ke tombol bulat di tengah tab bawah (HP) dan ikon sidebar (desktop). Donat "Uangnya ke mana" bisa disorot per bagian. Halaman depan, logo, dan ikon aplikasi ikut diperbarui. (Zikri)
 - Rentang rekapan Beranda sekarang dipilih lewat dropdown di kartu grafik: per hari (7 hari), per minggu (4 minggu), atau per bulan (3 bulan, tiap bulan 30 hari). Seluruh rekapan di halaman ikut berubah. (Fasya)
 - Tampilan baru bertema terang berpalet biru: latar putih, kartu biru muda, tanpa border dan tanpa gradasi. Di desktop ada sidebar ikon di dalam bingkai biru tua (Beranda, Harga, Simulasi, Usaha, dan keluar); di HP navigasinya di bawah. Beranda punya empat kartu angka dengan untung di kartu biru tua, grafik untung dengan batang datar, dan donat "Uangnya ke mana". Jalan pintas ke menu, biaya, kanal, dan etalase ada di halaman Usaha. (Fasya)
 - Navigasi utama Beranda, Harga, Simulasi, dan Usaha: di bawah layar pada HP, di atas pada desktop. Pengaturan menu, biaya, kanal, dan etalase pindah ke Usaha. `/app/promo` menjadi `/app/simulasi`. (Zikri)

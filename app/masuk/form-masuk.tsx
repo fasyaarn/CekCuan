@@ -38,7 +38,7 @@ function IsiForm({ mode, gantiMode }: { mode: Mode; gantiMode: () => void }) {
         minLength={8}
         required
         autoComplete={daftar ? "new-password" : "current-password"}
-        petunjuk={daftar ? "Minimal 8 karakter, ada huruf besar, huruf kecil, dan angka." : undefined}
+        petunjuk={daftar ? <>Minimal 8 karakter, ada huruf besar, huruf kecil, dan angka.</> : undefined}
       />
 
       {hasil?.galat && (

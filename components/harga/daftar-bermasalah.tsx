@@ -1,12 +1,20 @@
-import { BadgeStatus, Rupiah } from "@/components/ui";
+import { BadgeStatus, Rupiah, gabung } from "@/components/ui";
 import type { HargaBermasalah } from "@/lib/demo/catatan";
 
-/** Harga yang perlu dinaikkan: menu, kanal, harga sekarang, dan harga minimalnya. Ditaruh di dalam Kartu. */
-export function DaftarBermasalah({ harga }: { harga: HargaBermasalah[] }) {
+/**
+ * Harga yang perlu dinaikkan: menu, kanal, harga sekarang, dan harga minimalnya. Ditaruh di dalam Kartu.
+ * `mendatar`: di desktop berjajar ke samping, untuk kartu selebar penuh.
+ */
+export function DaftarBermasalah({ harga, mendatar = false }: { harga: HargaBermasalah[]; mendatar?: boolean }) {
   return (
-    <ul className="-mx-4 sm:-mx-5">
+    <ul
+      className={gabung(
+        "-mx-4 divide-y-2 divide-dashed divide-garis sm:-mx-6",
+        mendatar && "lg:grid lg:grid-cols-3 lg:divide-x-2 lg:divide-y-0",
+      )}
+    >
       {harga.map((h) => (
-        <li key={`${h.menuId}|${h.kanalId}`} className="flex items-start justify-between gap-3 px-4 py-3 sm:px-5">
+        <li key={`${h.menuId}|${h.kanalId}`} className="flex items-start justify-between gap-3 px-4 py-3 sm:px-6">
           <div className="min-w-0">
             <p className="font-semibold break-words">{h.menuNama}</p>
             <p className="text-sm text-tinta-redup">{h.kanalNama}</p>
