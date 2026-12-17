@@ -1,5 +1,6 @@
 "use server";
 
+import { refresh } from "next/cache";
 import { redirect } from "next/navigation";
 import { adaGalat, menuPemakai, periksaBahan, periksaMenu } from "@/lib/demo/ubah";
 import { ambilMenuDanBahan } from "@/lib/supabase/menu";
@@ -9,7 +10,7 @@ import { pastikanUsaha } from "@/lib/supabase/usaha";
 import type { Bahan, Menu } from "@/lib/types";
 
 // Semua aksi mengembalikan teks galat kalau gagal. Kalau berhasil, pindah ke daftar menu
-// (kecuali simpanBahan dari form menu, yang tetap di layar menu).
+// (kecuali simpan bahan: layarnya yang menentukan lanjut ke mana).
 
 const KE_DAFTAR = "/app/menu";
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -70,11 +71,11 @@ export async function simpanBahan(bahan: Bahan): Promise<string | void> {
   return simpanBahanSaja(bahan);
 }
 
-/** Dari halaman bahan: simpan, lalu kembali ke daftar. */
-export async function simpanBahanLaluKembali(bahan: Bahan): Promise<string | void> {
+/** Dari halaman bahan dan simulasi: simpan, lalu muat ulang data supaya semua layar memakai harga baru. */
+export async function simpanBahanLaluSegarkan(bahan: Bahan): Promise<string | void> {
   const galat = await simpanBahanSaja(bahan);
   if (galat) return galat;
-  redirect(KE_DAFTAR);
+  refresh();
 }
 
 export async function hapusBahan(id: string): Promise<string | void> {

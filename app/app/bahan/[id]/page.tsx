@@ -1,10 +1,10 @@
 import { Suspense } from "react";
 import { HalamanBahan } from "@/components/menu/halaman-bahan";
 import { KerangkaHalaman, Memuat } from "@/components/ui";
-import { ambilMenuDanBahan } from "@/lib/supabase/menu";
+import { ambilDataHarga } from "@/lib/supabase/harga";
 import { buatClientServer } from "@/lib/supabase/server";
 import { wajibMasuk } from "@/lib/supabase/sesi";
-import { hapusBahan, simpanBahanLaluKembali } from "../../menu/aksi";
+import { hapusBahan, simpanBahanLaluSegarkan } from "../../menu/aksi";
 import { TidakAda } from "../../menu/tidak-ada";
 
 export const metadata = { title: "Ubah bahan" };
@@ -27,18 +27,17 @@ async function IsiUbahBahan({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   await wajibMasuk();
   const supabase = await buatClientServer();
-  const { menu, bahan } = await ambilMenuDanBahan(supabase);
+  const data = await ambilDataHarga(supabase);
 
-  const awal = bahan.find((b) => b.id === id);
+  const awal = data.bahan.find((b) => b.id === id);
   if (id !== "baru" && !awal) return <TidakAda apa="Bahan" />;
 
   return (
     <HalamanBahan
-      daftarBahan={bahan}
-      daftarMenu={menu}
+      data={data}
       awal={awal}
-      kembaliKe="/app/menu"
-      simpanBahan={simpanBahanLaluKembali}
+      dasar="/app"
+      simpanBahan={simpanBahanLaluSegarkan}
       hapusBahan={hapusBahan}
     />
   );

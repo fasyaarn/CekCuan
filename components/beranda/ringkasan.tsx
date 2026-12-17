@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useMemo, useState, useSyncExternalStore } from "react";
-import { BadgeStatus, DuaKolom, Kartu, Kisi, Memuat, Pilihan, Rupiah, kelasTombol } from "@/components/ui";
+import { DaftarBermasalah } from "@/components/harga/daftar-bermasalah";
+import { DuaKolom, Kartu, Kisi, Memuat, Pilihan, Rupiah, kelasTombol } from "@/components/ui";
 import {
   hargaBermasalah,
   hariIni,
@@ -119,20 +120,7 @@ function PerluDilakukan({ masalah, dasar }: { masalah: HargaBermasalah[]; dasar:
   }
   return (
     <Kartu judul="Naikkan harga ini dulu" keterangan="Untung per porsinya paling jauh dari target.">
-      <ul className="-mx-4 divide-y divide-garis border-y border-garis sm:-mx-5">
-        {masalah.slice(0, MAKS_SARAN).map((h) => (
-          <li key={`${h.menuId}|${h.kanalId}`} className="flex items-start justify-between gap-3 px-4 py-3 sm:px-5">
-            <div className="min-w-0">
-              <p className="font-semibold break-words">{h.menuNama}</p>
-              <p className="text-sm text-tinta-redup">{h.kanalNama}</p>
-              <p className="mt-1 text-base">
-                <Rupiah nilai={h.harga} /> jadi <Rupiah nilai={h.hargaMinimal} />
-              </p>
-            </div>
-            <BadgeStatus status={h.status} className="mt-0.5 shrink-0" />
-          </li>
-        ))}
-      </ul>
+      <DaftarBermasalah harga={masalah.slice(0, MAKS_SARAN)} />
       <Link href={`${dasar}/harga`} className={kelasTombol("kedua", "normal", true) + " mt-4"}>
         {masalah.length > MAKS_SARAN ? `Lihat ${formatAngka(masalah.length)} harga` : "Ubah harga"}
       </Link>

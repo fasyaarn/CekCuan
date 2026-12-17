@@ -40,7 +40,7 @@ export function SimulatorBahan({
   const [sibuk, mulai] = useTransition();
   const idGeser = useId();
 
-  const hasil = useMemo(() => (bahan && harga ? simulasiBahan(data, bahan.id, harga) : null), [data, bahan, harga]);
+  const hasil = useMemo(() => (bahan && harga ? simulasiBahan(data, { ...bahan, hargaBeli: harga }) : null), [data, bahan, harga]);
 
   if (data.kanal.length === 0) {
     return (
@@ -154,7 +154,7 @@ export function SimulatorBahan({
       kanan={
         hasil ? (
           <>
-            <Kartu judul={kalimatDampak(hasil.memburuk, berubah)} aria-live="polite">
+            <Kartu judul={kalimatDampak(hasil.memburuk.length, berubah)} aria-live="polite">
               <p className="text-base text-tinta-redup">
                 {formatAngka(hasil.menu.length)} menu memakai {bahan.nama}. Harga di bawah ini yang sekarang kamu pasang.
               </p>

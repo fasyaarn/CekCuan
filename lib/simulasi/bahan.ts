@@ -1,9 +1,11 @@
 /**
- * Simulasi bahan naik: apa yang terjadi pada modal dan status harga kalau satu bahan berubah harga.
- * Tanpa rumus baru: ringkasUsaha() dijalankan dua kali, dengan harga lama dan harga baru.
+ * Dampak satu bahan berubah (harga, isi, atau satuannya) pada modal dan status harga.
+ * Dipakai simulasi bahan naik dan peringatan setelah bahan disimpan.
+ * Tanpa rumus baru: ringkasUsaha() dijalankan dua kali, dengan bahan lama dan bahan baru.
  */
+import { hargaBermasalah, type HargaBermasalah } from "../demo/catatan";
 import { ringkasUsaha, type BarisKanal, type DataRingkasan, type RingkasanUsaha } from "../demo/ringkasan";
-import type { Rupiah } from "../types";
+import type { Bahan, Rupiah } from "../types";
 
 export interface DampakKanal {
   sebelum: BarisKanal;
@@ -23,18 +25,18 @@ export interface HasilBahan {
   /** Hanya menu yang memakai bahan ini dan modalnya bisa dihitung. */
   menu: DampakMenu[];
   /** Harga terpasang yang tadinya aman lalu jadi tipis atau rugi, atau tipis jadi rugi. */
-  memburuk: number;
+  memburuk: HargaBermasalah[];
 }
 
 const PARAH = { hijau: 0, kuning: 1, merah: 2 };
 
-export function simulasiBahan(data: DataRingkasan, bahanId: string, hargaBaru: Rupiah): HasilBahan {
+export function simulasiBahan(data: DataRingkasan, bahanBaru: Bahan): HasilBahan {
   const sebelum = ringkasUsaha(data);
   const sesudah = ringkasUsaha({
     ...data,
-    bahan: data.bahan.map((b) => (b.id === bahanId ? { ...b, hargaBeli: hargaBaru } : b)),
+    bahan: data.bahan.map((b) => (b.id === bahanBaru.id ? bahanBaru : b)),
   });
-  const pemakai = new Set(data.menu.filter((m) => m.resep.some((r) => r.bahanId === bahanId)).map((m) => m.id));
+  const pemakai = new Set(data.menu.filter((m) => m.resep.some((r) => r.bahanId === bahanBaru.id)).map((m) => m.id));
 
   const menu = sebelum.menu.flatMap((a, i): DampakMenu[] => {
     const b = sesudah.menu[i];
@@ -50,12 +52,17 @@ export function simulasiBahan(data: DataRingkasan, bahanId: string, hargaBaru: R
     ];
   });
 
-  const memburuk = menu
-    .flatMap((m) => m.kanal)
-    .filter(
-      ({ sebelum: a, sesudah: b }) =>
-        a.terpasang && b.terpasang && PARAH[b.terpasang.status] > PARAH[a.terpasang.status],
-    ).length;
+  const turun = new Set(
+    menu.flatMap((m) =>
+      m.kanal
+        .filter(
+          ({ sebelum: a, sesudah: b }) =>
+            a.terpasang && b.terpasang && PARAH[b.terpasang.status] > PARAH[a.terpasang.status],
+        )
+        .map((k) => `${m.id}|${k.sebelum.kanal.id}`),
+    ),
+  );
+  const memburuk = hargaBermasalah(sesudah).filter((h) => turun.has(`${h.menuId}|${h.kanalId}`));
 
   return { sesudah, menu, memburuk };
 }

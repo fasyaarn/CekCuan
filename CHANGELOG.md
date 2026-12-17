@@ -14,6 +14,7 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/).
 ## [Belum Dirilis]
 
 ### Ditambahkan
+- Peringatan bahan naik: setelah bahan disimpan dengan harga lebih mahal atau isi lebih sedikit, langsung terlihat harga mana yang jadi Tipis atau Rugi beserta harga minimal barunya, dengan tombol Ubah harga. Ada di akun dan mode demo. (Fasya)
 - Beranda menjadi dashboard rekapan 7 hari atau 4 minggu: untung, uang dari pembeli, porsi terjual, grafik untung, ke mana uangnya pergi, untung per kanal dan per menu, harga yang perlu dinaikkan, dan perkiraan untung yang bisa ditambah. Akun baru melihat langkah persiapannya. (Zikri)
 - Simulasi bahan naik: lihat harga mana yang jadi tipis atau rugi kalau satu bahan naik, sebelum mengubah data. (Zikri)
 - Mode demo: contoh langsung berisi catatan empat minggu, harga per kanal bisa diubah, dan simulasi promo tersedia. (Zikri)
