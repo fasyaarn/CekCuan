@@ -14,6 +14,7 @@ export { Bidang } from "./bidang";
 export { DuaKolom, KerangkaHalaman, Kisi } from "./halaman";
 export { Memuat } from "./memuat";
 export { Pilihan } from "./pilihan";
+export { Dropdown } from "./dropdown";
 export { DenganSidebar } from "./sidebar";
 export { KeteranganSamping, TautanSamping, kelasSamping } from "./samping";
 export { type IdTab, type PropsTab } from "./tab";

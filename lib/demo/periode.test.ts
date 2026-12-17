@@ -95,6 +95,22 @@ describe("rekapan", () => {
     ]);
   });
 
+  it("batang 3 bulan masing-masing 30 hari, berurutan tanpa celah, dan jumlahnya sama dengan total", () => {
+    const data = {
+      ...salinContoh("geprek"),
+      catatan: [catat("2026-09-17", "offline", 1), catat("2026-10-20", "offline", 2), catat(HARI, "offline", 3), catat("2026-09-16", "offline", 99)],
+    };
+    const { batang, total, hariTercatat } = ringkasPeriode(data, HARI, "3bulan");
+    expect(batang.map((b) => [b.awal, b.akhir])).toEqual([
+      ["2026-09-17", "2026-10-16"],
+      ["2026-10-17", "2026-11-15"],
+      ["2026-11-16", "2026-12-15"],
+    ]);
+    expect(batang.map((b) => b.porsi)).toEqual([1, 2, 3]);
+    expect(batang.reduce((n, b) => n + b.untung, 0)).toBe(total.untung);
+    expect(hariTercatat).toBe(3);
+  });
+
   it("periode sebelumnya sama panjang dan tepat sebelum periode ini", () => {
     const data = {
       ...salinContoh("geprek"),

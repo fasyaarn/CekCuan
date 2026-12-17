@@ -34,7 +34,8 @@ Katalog hidup ada di `/design-system` (jalankan `npm run dev`). Cek di sana sebe
 | `tab` di `KerangkaHalaman` | Navigasi bawah (biru tua) di HP dan tablet. Hanya untuk Beranda, Harga, Simulasi, Usaha. Layar isian memakai `kembaliKe` dan `aksiBawah`, tanpa tab |
 | `DenganSidebar` | Bingkai biru tua berisi sidebar ikon dan panel putih di desktop, dipasang sekali di `app/app/layout.tsx` dan `app/demo/layout.tsx`. Ikon tambahan lewat `TautanSamping` atau `KeteranganSamping` |
 | `Memuat` | Kerangka saat data dimuat. Jangan menulis "Memuat..." sendiri |
-| `Pilihan` | Pindah antara 2–3 tampilan setara, mis. periode 7 hari / 4 minggu |
+| `Pilihan` | Pindah antara 2–3 tampilan setara, mis. jenis simulasi Promo / Bahan naik |
+| `Dropdown` | Pilihan kecil di kepala kartu (mis. rentang grafik Beranda): tombol + daftar melayang. Isian form tetap select native |
 | `Kisi`, `DuaKolom` | Susunan isi layar `lebar`. `Kisi` untuk kartu setara, `DuaKolom` untuk form + ringkasan. Di HP otomatis satu kolom |
 | `Kartu` | Wadah konten. Biru muda, tanpa garis tepi dan tanpa bayangan. `gelap` untuk kartu biru tua |
 | `Tombol`, `kelasTombol()` | Tombol, dan `<Link>` yang tampil seperti tombol. Satu tombol `utama` per layar |
